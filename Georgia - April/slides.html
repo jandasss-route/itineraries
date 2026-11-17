@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>Georgia: Soviet Traces &amp; Caucasus — Carousel</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0A0A0C;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 32px; padding: 40px 0 80px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ── PRESET 03 — NEUTRAL INDUSTRIAL ── */
+  .slide {
+    width: 1080px; height: 1350px;
+    position: relative; overflow: hidden; flex-shrink: 0;
+    --bg: #111315;
+    --bg2: #141416;
+    --text: #F4F4F5;
+    --text-muted: #8A8E92;
+    --accent: #E5A93C;
+    --accent2: #8D99AE;
+    background-color: var(--bg);
+  }
+  .safe {
+    position: absolute;
+    top: 96px; left: 72px; right: 72px; bottom: 96px;
+    display: flex; flex-direction: column;
+  }
+
+  /*
+   * ── FOTO ──────────────────────────────────────────────────
+   * foto1 → cover   : Tbilisi skyline o facciata Bank of Georgia
+   * foto2 → slide 3 : Bank of Georgia / Skybridge / Chronicles of Georgia
+   * foto3 → slide 4 : mosaico sovietico, murale o Dezerter Bazaar
+   * foto4 → slide 5 : Didgori Battle Memorial (o Dashbashi Canyon)
+   * foto5 → slide 6 : scultura Peace o Sighnaghi
+   * foto6 → slide 7 : Friendship Monument a Gudauri
+   * foto7 → slide 8 : cooking class khinkali / khachapuri
+   * Altezza foto e overlay: tarati per l'altezza del testo di ogni slide.
+   * Se cambi il testo, riduci/aumenta .photo-bg di conseguenza.
+   * ─────────────────────────────────────────────────────── */
+  .foto1 { background-image: url('img/foto1.jpg'); }
+  .foto2 { background-image: url('img/foto2.jpg'); }
+  .foto3 { background-image: url('img/foto3.jpg'); }
+  .foto4 { background-image: url('img/foto4.jpg'); }
+  .foto5 { background-image: url('img/foto5.jpg'); }
+  .foto6 { background-image: url('img/foto6.jpg'); }
+  .foto7 { background-image: url('img/foto7.jpg'); }
+
+  .photo-bg {
+    position: absolute; top: 0; left: 0; right: 0;
+    background-color: #16181B; background-size: cover; background-position: center;
+  }
+  .photo-label {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: rgba(229,169,60,.28); text-align: center;
+    pointer-events: none; white-space: nowrap;
+  }
+  .photo-overlay { position: absolute; bottom: 0; left: 0; right: 0; pointer-events: none; }
+
+  /* ── TIPOGRAFIA ── */
+  .tag {
+    font-family: 'Space Mono', monospace; font-size: 20px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent);
+    display: inline-block; padding: 6px 16px;
+  }
+  .tag-inverted {
+    font-family: 'Space Mono', monospace; font-size: 20px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--text); border: 1px solid var(--text);
+    background-color: var(--accent);
+    display: inline-block; padding: 6px 16px;
+  }
+  .counter {
+    font-family: 'Space Mono', monospace; font-size: 18px; font-weight: 700;
+    letter-spacing: .1em; color: var(--text-muted);
+  }
+  .counter-inverted {
+    font-family: 'Space Mono', monospace; font-size: 18px; font-weight: 700;
+    letter-spacing: .1em; color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid var(--text);
+    padding-left: 1%; padding-right: 1%;
+  }
+  .title-display {
+    font-family: 'Space Mono', monospace; font-size: 88px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .03em; line-height: 1.0; color: var(--text);
+  }
+  .title-large {
+    font-family: 'Space Mono', monospace; font-size: 68px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .03em; line-height: 1.05; color: var(--text);
+  }
+  .title-medium {
+    font-family: 'Space Mono', monospace; font-size: 50px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .03em; line-height: 1.1; color: var(--text);
+  }
+  .section-label {
+    font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .06em; color: var(--accent);
+  }
+  .body-text {
+    font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 400;
+    line-height: 1.65; color: var(--text);
+  }
+  .body-text strong { font-weight: 700; }
+  .data-text {
+    font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700;
+    letter-spacing: .06em; color: var(--accent);
+  }
+  .subtitle {
+    font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 400;
+    color: var(--text); opacity: .5; letter-spacing: .04em;
+  }
+
+  /* ── LAYOUT ── */
+  .row   { display: flex; align-items: center; justify-content: space-between; }
+  .col   { display: flex; flex-direction: column; }
+  .gap-8  { gap: 8px; }  .gap-10 { gap: 10px; } .gap-12 { gap: 12px; }
+  .gap-14 { gap: 14px; } .gap-16 { gap: 16px; } .gap-20 { gap: 20px; }
+  .gap-24 { gap: 24px; } .gap-28 { gap: 28px; } .gap-32 { gap: 32px; }
+  .gap-40 { gap: 40px; } .gap-48 { gap: 48px; }
+  .mt-auto { margin-top: auto; }
+  .divider        { width:100%; height:1px; background:var(--accent); opacity:.28; }
+  .divider-strong { width:100%; height:1px; background:var(--accent); opacity:.65; }
+
+  /* ── ROUTE LIST ── */
+  .day-row {
+    display: grid; grid-template-columns: 200px 1fr; gap: 16px;
+    padding: 22px 0; border-bottom: 1px solid rgba(229,169,60,.16); align-items: baseline;
+  }
+  .day-row:first-child { border-top: 1px solid rgba(229,169,60,.16); }
+  .day-date {
+    font-family: 'Space Mono', monospace; font-size: 21px; font-weight: 700;
+    letter-spacing: .08em; color: var(--accent);
+  }
+  .day-text {
+    font-family: 'Inter', sans-serif; font-size: 26px; line-height: 1.4; color: var(--text);
+  }
+  .day-text strong { font-weight: 700; }
+
+  /* ── FIELD NOTES ── */
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; }
+  .field-cell {
+    border: 1px solid rgba(229,169,60,.2); padding: 24px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .field-label {
+    font-family: 'Space Mono', monospace; font-size: 17px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+  }
+  .field-value {
+    font-family: 'Space Mono', monospace; font-size: 25px; font-weight: 700;
+    color: var(--text); line-height: 1.45;
+  }
+
+  /* ── BUDGET ── */
+  .budget-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0; border-bottom: 1px solid rgba(229,169,60,.16); gap: 24px;
+  }
+  .budget-row:first-child { border-top: 1px solid rgba(229,169,60,.16); }
+  .budget-label { font-family:'Inter',sans-serif; font-size:23px; font-weight:400; color:var(--text); opacity:.8; flex:1; }
+  .budget-amount { font-family:'Space Mono',monospace; font-size:24px; font-weight:700; color:var(--accent); text-align:right; min-width:170px; }
+  .budget-total {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:24px; background:var(--bg2);
+    border:1px solid rgba(229,169,60,.4); margin-top:14px;
+  }
+  .budget-total-label { font-family:'Space Mono',monospace; font-size:20px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--text); }
+  .budget-total-amount { font-family:'Space Mono',monospace; font-size:34px; font-weight:700; color:var(--accent); }
+
+  /* ── QR ── */
+  .qr-box {
+    border: 1px solid rgba(229,169,60,.4);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    background-color: var(--bg2);
+    background-image: var(--qr-url, url('img/qrcode.png'));
+    background-size: contain; background-repeat: no-repeat; background-position: center;
+  }
+  .qr-label {
+    font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: rgba(229,169,60,.34); text-align: center; line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 01 — COVER
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-01">
+  <div class="photo-bg foto1" style="height:1350px;">
+  </div>
+  <div style="position:absolute;bottom:0;left:0;right:0;height:920px;
+    background:linear-gradient(to top,#111315 55%,rgba(17,19,21,.75) 80%,transparent);">
+  </div>
+  <div class="safe col">
+    <div class="row">
+      <span class="tag-inverted">[SOVIET · READ]</span>
+      <span class="counter-inverted">01 / 10</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;">
+      <div style="font-family:'Space Mono',monospace;font-size:22px;font-weight:700;
+        letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">
+        SAKARTVELO
+      </div>
+      <div class="title-display">SOVIET<br>TRACES &amp;<br>CAUCASUS</div>
+      <div style="font-family:'Space Mono',monospace;font-size:32px;font-weight:700;
+        letter-spacing:.08em;text-transform:uppercase;color:var(--accent);opacity:.7;margin-top:8px;">
+        READ.
+      </div>
+      <div class="subtitle" style="margin-top:12px;">Tbilisi · Didgori · Kakheti · Gudauri · 8 days · Apr 2027</div>
+    </div>
+    <div class="col gap-16 mt-auto" style="margin-top:48px;">
+      <div class="divider-strong"></div>
+      <div class="row">
+        <div class="data-text">MXP → TBS · 07:00</div>
+        <div class="data-text">~€690–1,220 / PERSON</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 02 — ROUTE
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-02">
+  <div class="safe col gap-32">
+    <div class="row">
+      <span class="tag">[ROUTE]</span>
+      <span class="counter">02 / 10</span>
+    </div>
+    <div class="section-label" style="font-size:26px;">8 DAYS · ONE BASE IN TBILISI</div>
+    <div class="col">
+      <div class="day-row">
+        <div class="day-date">THU 08 APR</div>
+        <div class="day-text"><strong>Land TBS 13:10</strong> · Abanotubani · first dinner</div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">FRI 09 APR</div>
+        <div class="day-text">Printing House Museum · Kartlis Deda · Sameba · <strong>Dezerter Bazaar</strong></div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">SAT 10 APR</div>
+        <div class="day-text"><strong>Soviet Tbilisi</strong>: Bank of Georgia · Skybridge · Chronicles of Georgia</div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">SUN 11 APR</div>
+        <div class="day-text"><strong>Didgori</strong> Battle Memorial</div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">MON 12 APR</div>
+        <div class="day-text"><strong>Dashbashi</strong> Canyon · Diamond Bridge</div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">TUE 13 APR</div>
+        <div class="day-text"><strong>Kakheti</strong>: Peace sculpture · Sighnaghi</div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">WED 14 APR</div>
+        <div class="day-text"><strong>Military Road</strong>: Ananuri · Friendship Monument · Kazbegi if open</div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">THU 15 APR</div>
+        <div class="day-text">Free morning · <strong>TBS 14:10 → MXP 16:45</strong></div>
+      </div>
+    </div>
+    <div class="body-text" style="font-size:24px;opacity:.75;">
+      Everything outside the city is a day trip. Mountain days depend on
+      road and weather: the order can change.
+    </div>
+    <div class="mt-auto col gap-16">
+      <div class="divider-strong"></div>
+      <div class="data-text">1 BASE · 7 NIGHTS · 4 DAY TRIPS</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 03 — SOVIET TBILISI
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-03">
+  <div class="photo-bg foto2" style="height:771px;">
+  </div>
+  <div class="photo-overlay" style="height:875px;
+    background:linear-gradient(to top,#111315 68.0%,transparent);">
+  </div>
+  <div class="safe col">
+    <div class="row">
+      <span class="tag-inverted">[BRUTALISM]</span>
+      <span class="counter-inverted">03 / 10</span>
+    </div>
+    <div class="col gap-24 mt-auto">
+      <div class="title-large">TBILISI<br>BRUTALIST</div>
+      <div class="body-text">
+        <strong>Bank of Georgia HQ</strong>, the former Ministry of Highway
+        Construction (1975): interlocking concrete volumes.
+        <strong>Nutsubidze Skybridge</strong> is an inhabited housing complex —
+        look from outside, never enter private areas.
+        <strong>Chronicles of Georgia</strong>: Zurab Tsereteli's 16 pillars, up
+        to 35 m high, begun in 1985 and never finished. Go late afternoon.
+      </div>
+      <div class="divider"></div>
+      <div class="data-text">SAT APR 10 · LINK FAR STOPS BY TAXI</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 04 — MOSAICS, MURALS & UNDERGROUND
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-04">
+  <div class="photo-bg foto3" style="height:771px;">
+  </div>
+  <div class="photo-overlay" style="height:875px;
+    background:linear-gradient(to top,#111315 68.0%,transparent);">
+  </div>
+  <div class="safe col">
+    <div class="row">
+      <span class="tag-inverted">[MOSAICS · UNDERGROUND]</span>
+      <span class="counter-inverted">04 / 10</span>
+    </div>
+    <div class="col gap-24 mt-auto">
+      <div class="title-large">UNDERGROUND<br>&amp; MOSAICS</div>
+      <div class="body-text">
+        The <strong>Underground Printing House Museum</strong> is a clandestine
+        press hidden below ground in the early 1900s. Then Kartlis Deda,
+        Narikala, Sameba and the mural at 61 Davit Aghmashenebeli Avenue.
+        The mosaic <strong>Fire is in Good Hands</strong> sits on an operating
+        site: view it from outside. End at <strong>Dezerter Bazaar</strong> for
+        spices, cheese and dried fruit.
+      </div>
+      <div class="divider"></div>
+      <div class="data-text">FRI APR 9 · BAZAAR IS BEST IN THE MORNING</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 05 — OUT OF TBILISI: DIDGORI + DASHBASHI
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-05">
+  <div class="photo-bg foto4" style="height:619px;">
+  </div>
+  <div class="photo-overlay" style="height:1027px;
+    background:linear-gradient(to top,#111315 72.7%,transparent);">
+  </div>
+  <div class="safe col">
+    <div class="row">
+      <span class="tag-inverted">[OUT OF TOWN]</span>
+      <span class="counter-inverted">05 / 10</span>
+    </div>
+    <div class="col gap-24 mt-auto">
+      <div class="title-large">OUT OF<br>TBILISI</div>
+      <div class="col gap-12">
+        <div class="section-label">SUN APR 11 — DIDGORI BATTLE MEMORIAL</div>
+        <div class="body-text" style="font-size:23px;">
+          Hilltop memorial to the Battle of Didgori (1121), where David IV
+          defeated the Seljuk army. Isolated, no practical public transport:
+          hire a car or a driver and be back by evening.
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="col gap-12">
+        <div class="section-label">MON APR 12 — DASHBASHI CANYON</div>
+        <div class="body-text" style="font-size:23px;">
+          Gorge in the Tsalka region with a panoramic bridge known as Diamond
+          Bridge. A full day with transfer and walking: check prices, hours
+          and path conditions first, wear sturdy shoes.
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="data-text">OPPOSITE DIRECTIONS · ONE DAY EACH</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 06 — KAKHETI
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-06">
+  <div class="photo-bg foto5" style="height:771px;">
+  </div>
+  <div class="photo-overlay" style="height:875px;
+    background:linear-gradient(to top,#111315 68.0%,transparent);">
+  </div>
+  <div class="safe col">
+    <div class="row">
+      <span class="tag">[KAKHETI]</span>
+      <span class="counter-inverted">06 / 10</span>
+    </div>
+    <div class="col gap-24 mt-auto">
+      <div class="title-large">PEACE &amp;<br>SIGHNAGHI</div>
+      <div class="body-text">
+        <strong>Peace</strong>, a sculpture attributed to Nugzar
+        Manjaparashvili, stands near Nukriani on the way to Sighnaghi:
+        confirm exact location and access before leaving. Then
+        <strong>Sighnaghi</strong>, a hill town inside 18th-century walls above
+        the Alazani valley. Add a tasting at a traditional winery and book
+        ahead for a guided visit.
+      </div>
+      <div class="divider"></div>
+      <div class="data-text">TUE APR 13 · CAR, DRIVER OR PRIVATE TOUR</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 07 — MILITARY ROAD
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-07">
+  <div class="photo-bg foto6" style="height:771px;">
+  </div>
+  <div class="photo-overlay" style="height:875px;
+    background:linear-gradient(to top,#111315 68.0%,transparent);">
+  </div>
+  <div class="safe col">
+    <div class="row">
+      <span class="tag-inverted">[MILITARY ROAD]</span>
+      <span class="counter-inverted">07 / 10</span>
+    </div>
+    <div class="col gap-24 mt-auto">
+      <div class="title-large">FRIENDSHIP<br>MONUMENT</div>
+      <div class="body-text">
+        Leave early for <strong>Ananuri Fortress</strong>, then the
+        <strong>Russia–Georgia Friendship Monument</strong> above Gudauri: a
+        semicircular concrete structure with mosaic panels, built in 1983 for
+        the 200th anniversary of the Treaty of Georgievsk. Kazbegi and
+        Gergeti Trinity Church only if road, weather and time allow. April
+        snow can still close the road: Plan B is a Tbilisi day.
+      </div>
+      <div class="divider"></div>
+      <div class="data-text">WED APR 14 · CHECK ROAD STATUS THE SAME DAY</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 08 — LOCAL EXPERIENCE: COOKING CLASS
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-08">
+  <div class="photo-bg foto7" style="height:771px;">
+  </div>
+  <div class="photo-overlay" style="height:875px;
+    background:linear-gradient(to top,#111315 68.0%,transparent);">
+  </div>
+  <div class="safe col">
+    <div class="row">
+      <span class="tag">[LOCAL · TASTE]</span>
+      <span class="counter-inverted">08 / 10</span>
+    </div>
+    <div class="col gap-24 mt-auto">
+      <div class="title-large">KHINKALI &amp;<br>KHACHAPURI</div>
+      <div class="body-text">
+        A hands-on class: fold <strong>khinkali</strong>, large dumplings
+        traditionally filled with meat and broth, and shape
+        <strong>khachapuri</strong>, the cheese-filled bread. The Adjaruli
+        version is a boat with cheese, butter and an egg. Group classes in
+        2026 ran about <strong>80–95 GEL</strong> for 2–2.5 hours. Check that
+        both dishes are covered and the language of the class.
+      </div>
+      <div class="divider"></div>
+      <div class="data-text">BOOK AHEAD · ~€27–40 · VERIFY 2027 PRICES</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 09 — FIELD NOTES
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-09">
+  <div class="safe col gap-40">
+    <div class="row">
+      <span class="tag">[FIELD NOTES]</span>
+      <span class="counter">09 / 10</span>
+    </div>
+    <div class="field-grid">
+      <div class="field-cell">
+        <div class="field-label">FLIGHT</div>
+        <div class="field-value">MXP↔TBS<br>€147.48 / pax<br>07:00 out · 14:10 back</div>
+      </div>
+      <div class="field-cell">
+        <div class="field-label">ENTRY</div>
+        <div class="field-value">Visa-free, IT passport<br>Up to 1 year<br>Verify official rules</div>
+      </div>
+      <div class="field-cell">
+        <div class="field-label">INSURANCE(MANDATORY)</div>
+        <div class="field-value">Health + accident<br>Min. 30,000 GEL<br>Verify 2027 rules</div>
+      </div>
+      <div class="field-cell">
+        <div class="field-label">CURRENCY</div>
+        <div class="field-value">GEL (lari)<br>Cards in town<br>Cash for markets</div>
+      </div>
+      <div class="field-cell">
+        <div class="field-label">TRANSIT</div>
+        <div class="field-value">Metro + bus 1 GEL<br>Per 90 min (2026)<br>Taxi: Yandex Go/Bolt</div>
+      </div>
+      <div class="field-cell">
+        <div class="field-label">WEATHER</div>
+        <div class="field-value">City mild, rain likely<br>Snow above Gudauri<br>Layers + waterproof</div>
+      </div>
+    </div>
+    <div class="mt-auto col gap-16">
+      <div class="divider-strong"></div>
+      <div class="data-text">SAVE EVERY STOP OFFLINE · ADDRESSES IN GEORGIAN + ENGLISH</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 10 — BUDGET + QR
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-10">
+  <div class="safe col gap-28">
+    <div class="row">
+      <span class="tag">[BUDGET · MAP]</span>
+      <span class="counter">10 / 10</span>
+    </div>
+    <div class="col gap-12">
+      <div class="title-medium">8-DAY<br>BREAKDOWN</div>
+      <div style="font-family:'Inter',sans-serif;font-size:20px;color:var(--text);opacity:.45;letter-spacing:.04em;">
+        Per person · only the flight is a confirmed price
+      </div>
+    </div>
+    <div class="col">
+      <div class="budget-row">
+        <div class="budget-label">Flight A/R</div>
+        <div class="budget-amount">€ 147.48</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-label">Accommodation, 7 nights</div>
+        <div class="budget-amount">€ 175–350</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-label">Food, coffee &amp; snacks</div>
+        <div class="budget-amount">€ 140–220</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-label">Urban transport &amp; taxi</div>
+        <div class="budget-amount">€ 25–55</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-label">Cooking class</div>
+        <div class="budget-amount">€ 27–40</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-label">Entries &amp; small expenses</div>
+        <div class="budget-amount">€ 25–60</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-label">Day trips (car or driver)</div>
+        <div class="budget-amount">€ 150–350+</div>
+      </div>
+      <div class="budget-total">
+        <div class="budget-total-label">TOTAL / PERSON</div>
+        <div class="budget-total-amount">€ 690–1,220</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:32px;margin-top:auto;">
+      <div class="qr-box" style="width:240px;height:240px;flex-shrink:0;">
+      </div>
+      <div class="col gap-16" style="flex:1;">
+        <div class="data-text">GEORGIA<br>SOVIET TRACES</div>
+        <div class="divider"></div>
+        <div class="body-text" style="font-size:20px;opacity:.55;">
+          Day trips are the big variable: rent a car with friends or driver.
+        </div>
+        <div style="font-family:'Space Mono',monospace;font-size:16px;
+          font-weight:700;letter-spacing:.1em;color:var(--text-muted);">
+          @jandasss.route
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
