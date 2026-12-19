@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEXEL: WIND, E-BIKE &amp; NORTH SEA — JANDASSS.ROUTE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;700&family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;overflow-x:hidden;--scale:.75;}
+:root{
+  --page-bg:#111315;
+  --page-accent:#E4513F;
+  --page-text:#F4EEE0;
+  --page-muted:#9DB4BC;
+  --grid-line:rgba(228, 81, 63,.06);
+  --grid-coord:rgba(228, 81, 63,.2);
+  --font-mono:'Space Mono',monospace;
+}
+body{background:var(--page-bg);color:var(--page-text);font-family:var(--font-mono);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.grid-bg::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,var(--grid-line) 0px,var(--grid-line) 1px,transparent 1px,transparent 80px);}
+.grid-bg::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,var(--grid-line) 0px,var(--grid-line) 1px,transparent 1px,transparent 80px);}
+.coord-label{position:absolute;font-family:var(--font-mono);font-size:9px;color:var(--grid-coord);letter-spacing:.08em;user-select:none;pointer-events:none;opacity:.5;}
+.site-header{position:relative;z-index:10;max-width:900px;margin:0 auto;padding:40px 24px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.back-link{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--page-muted);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color .15s;white-space:nowrap;}
+.back-link:hover{color:var(--page-accent);}
+.back-link::before{content:'←';font-size:14px;}
+.header-meta{text-align:right;}
+.header-title{font-family:var(--font-mono);font-size:clamp(12px,2vw,16px);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--page-accent);line-height:1.3;}
+.header-date{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--page-muted);margin-top:4px;}
+.header-divider{position:relative;z-index:10;max-width:900px;margin:0 auto 48px;padding:0 24px;}
+.header-divider-line{width:100%;height:1px;background:var(--page-accent);opacity:.25;}
+.gallery{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:40px;padding:0 0 80px;}
+/* frame = real scaled box in layout (no horizontal overflow); wrap = 1080px slide scaled inside it */
+.slide-frame{position:relative;width:calc(1080px * var(--scale));height:calc(1350px * var(--scale));overflow:hidden;flex-shrink:0;box-shadow:0 0 0 1px rgba(228, 81, 63,.15),0 32px 80px rgba(0,0,0,.5);}
+.slide-wrap{position:absolute;top:0;left:0;width:1080px;height:1350px;transform:scale(var(--scale));transform-origin:top left;}
+.slide-number{position:relative;z-index:1;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--page-muted);opacity:.7;width:calc(1080px * var(--scale));text-align:left;margin-bottom:-28px;}
+.site-footer{position:relative;z-index:10;max-width:900px;margin:0 auto;padding:32px 24px 48px;border-top:1px solid rgba(228, 81, 63,.18);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-brand{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--page-muted);opacity:.7;}
+.footer-ig{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--page-muted);opacity:.6;text-decoration:none;}
+.footer-ig:hover{opacity:.95;color:var(--page-accent);}
+.scroll-top{position:fixed;bottom:32px;right:32px;z-index:100;width:52px;height:52px;background:var(--page-accent);border:none;border-radius:0;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 4px 24px rgba(0,0,0,.4);}
+.scroll-top.visible{opacity:1;pointer-events:auto;}
+.scroll-top:hover{transform:translateY(-3px);}
+.scroll-top svg{width:20px;height:20px;flex-shrink:0;}
+@media(max-width:540px){.scroll-top{bottom:20px;right:20px;width:44px;height:44px;}}
+/* ── slide styles ── */
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── PRESET 08 — COASTAL / WIND / LIGHTHOUSE (custom) ──
+     Brand skeleton (dark base, bracket tags, Space Mono + Inter, 1px borders)
+     + Texel travel-book DNA: sea-teal base, lighthouse red, sand yellow,
+     paper cream, 5-colour flag strip, handwritten notes, outlined day numbers,
+     paper note with hard offset shadow. */
+  .slide {
+    width: 1080px; height: 1350px;
+    position: relative; overflow: hidden; flex-shrink: 0;
+    --bg: #0A1F2B;
+    --bg2: #0F2A39;
+    --text: #F4EEE0;
+    --text-muted: #9DB4BC;
+    --accent: #E4513F;
+    --accent2: #E2B23A;
+    --sea: #14506B;
+    --paper: #F4EEE0;
+    --ink: #1D2A30;
+    background-color: var(--bg);
+    background-image: radial-gradient(rgba(244,238,224,.05) .8px, transparent .8px);
+    background-size: 8px 8px;
+  }
+  .safe {
+    position: absolute;
+    top: 96px; left: 72px; right: 72px; bottom: 96px;
+    display: flex; flex-direction: column;
+  }
+
+  /* flag strip: Texel signature, 10px at the very top edge (outside safe area) */
+  .flag {
+    position: absolute; top: 0; left: 0; right: 0; height: 10px; z-index: 5;
+    display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 1.2fr;
+  }
+  .flag i:nth-child(1) { background: #C23B2E; }
+  .flag i:nth-child(2) { background: #F4EEE0; }
+  .flag i:nth-child(3) { background: #14506B; }
+  .flag i:nth-child(4) { background: #E2B23A; }
+  .flag i:nth-child(5) { background: #5E7E4F; }
+
+  /*
+   * ── FOTO ──────────────────────────────────────────────────
+   * foto1 → cover   : faro di Eierland o dune di Texel
+   * foto2 → slide 3 : molo di Den Helder / traghetto TESO / canale di Alkmaar
+   * foto3 → slide 4 : faro di Eierland, De Cocksdorp, dune
+   * foto4 → slide 6 : e-bike su pista ciclabile / diga
+   * La slide 5 è grafica (rosso + faro disegnato), senza foto.
+   * Altezza foto e overlay tarate sull'altezza del testo di ogni slide.
+   * ─────────────────────────────────────────────────────── */
+  .foto1 { background-image: url('img/foto1.jpg'); }
+  .foto2 { background-image: url('img/foto2.jpg'); }
+  .foto3 { background-image: url('img/foto3.jpg'); }
+  .foto4 { background-image: url('img/foto4.jpg'); }
+
+  .photo-bg {
+    position: absolute; top: 0; left: 0; right: 0;
+    background-color: #0F2A39; background-size: cover; background-position: center;
+  }
+  .photo-label {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: rgba(244,238,224,.25); text-align: center;
+    pointer-events: none; white-space: nowrap;
+  }
+  .photo-overlay { position: absolute; bottom: 0; left: 0; right: 0; pointer-events: none; }
+
+  /* ── TIPOGRAFIA ── */
+  .tag {
+    font-family: 'Space Mono', monospace; font-size: 20px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent);
+    display: inline-block; padding: 6px 16px;
+  }
+  .tag-inverted {
+    font-family: 'Space Mono', monospace; font-size: 20px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--text); border: 1px solid var(--text);
+    background-color: var(--accent);
+    display: inline-block; padding: 6px 16px;
+  }
+  .counter {
+    font-family: 'Space Mono', monospace; font-size: 18px; font-weight: 700;
+    letter-spacing: .1em; color: var(--text-muted);
+  }
+  .counter-inverted {
+    font-family: 'Space Mono', monospace; font-size: 18px; font-weight: 700;
+    letter-spacing: .1em; color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid var(--text);
+    padding-left: 1%; padding-right: 1%;
+  }
+  .title-hero {
+    font-family: 'Space Mono', monospace; font-size: 232px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .02em; line-height: .9; color: var(--text);
+  }
+  .title-hero span { color: var(--accent); }
+  .title-display {
+    font-family: 'Space Mono', monospace; font-size: 88px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .03em; line-height: 1.0; color: var(--text);
+  }
+  .title-large {
+    font-family: 'Space Mono', monospace; font-size: 66px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .03em; line-height: 1.05; color: var(--text);
+  }
+  .title-medium {
+    font-family: 'Space Mono', monospace; font-size: 50px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .03em; line-height: 1.1; color: var(--text);
+  }
+  .kicker {
+    font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+  }
+  .verb {
+    font-family: 'Space Mono', monospace; font-size: 36px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--accent); opacity: .9;
+  }
+  .section-label {
+    font-family: 'Space Mono', monospace; font-size: 20px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .06em; line-height: 1.4; color: var(--accent);
+  }
+  .body-text {
+    font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 400;
+    line-height: 1.6; color: var(--text);
+  }
+  .body-text strong { font-weight: 700; }
+  .data-text {
+    font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700;
+    letter-spacing: .06em; color: var(--accent);
+  }
+  .subtitle {
+    font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 400;
+    color: var(--text); opacity: .55; letter-spacing: .04em;
+  }
+  /* Texel DNA: handwritten margin note (max 1 per slide) */
+  .hand {
+    font-family: 'Caveat', cursive; font-weight: 600; font-size: 40px; line-height: 1.0;
+    color: var(--accent2); display: inline-block; transform: rotate(-2.5deg);
+  }
+  /* Texel DNA: serif italic pull quote */
+  .pull {
+    font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600;
+    font-size: 38px; line-height: 1.2; color: var(--text);
+  }
+  /* Texel DNA: outlined chapter / day number, kept in brand mono */
+  .daynum {
+    font-family: 'Space Mono', monospace; font-weight: 700; font-size: 96px; line-height: .85;
+    letter-spacing: .02em; color: transparent; -webkit-text-stroke: 2px var(--accent);
+  }
+  /* Texel DNA: paper note with hard offset shadow */
+  .paper {
+    background: var(--paper); color: var(--ink);
+    padding: 22px 26px; border: 1px solid var(--ink);
+    box-shadow: 9px 9px 0 var(--accent2); transform: rotate(-1deg);
+    margin: 4px 10px 10px 0;
+  }
+  .paper-label {
+    font-family: 'Space Mono', monospace; font-size: 16px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; color: #B8301F; margin-bottom: 8px;
+  }
+  .paper-text { font-family: 'Inter', sans-serif; font-size: 24px; line-height: 1.5; color: var(--ink); }
+
+  /* ── LAYOUT ── */
+  .row   { display: flex; align-items: center; justify-content: space-between; }
+  .col   { display: flex; flex-direction: column; }
+  .gap-8  { gap: 8px; }  .gap-10 { gap: 10px; } .gap-12 { gap: 12px; }
+  .gap-14 { gap: 14px; } .gap-16 { gap: 16px; } .gap-20 { gap: 20px; }
+  .gap-24 { gap: 24px; } .gap-28 { gap: 28px; } .gap-32 { gap: 32px; }
+  .gap-40 { gap: 40px; } .gap-48 { gap: 48px; }
+  .mt-auto { margin-top: auto; }
+  .divider        { width:100%; height:1px; background:var(--accent); opacity:.3; }
+  .divider-strong { width:100%; height:1px; background:var(--accent); opacity:.65; }
+  .divider-dash   { width:100%; height:0; border-top:1px dashed var(--accent); opacity:.6; }
+
+  /* ── ROUTE: stylised map + day list ── */
+  .map-frame {
+    width: 500px; flex-shrink: 0; background: #0B2F42;
+    border: 1px solid rgba(244,238,224,.35); padding: 16px;
+    box-shadow: 10px 10px 0 var(--accent2); transform: rotate(-1deg);
+    margin: 4px 0 10px 4px;
+  }
+  .map-frame svg { width: 100%; display: block; }
+  .map-caption {
+    display: flex; justify-content: space-between; gap: 10px; margin-top: 10px;
+    font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: .06em;
+    color: #CFE0E4;
+  }
+  .legend i { display: inline-block; width: 18px; border-top: 2px solid currentColor; margin: 0 4px 3px 4px; }
+  .legend .ferry { border-top-style: dashed; color: var(--accent2); }
+  .legend .bike  { border-top-style: dotted; color: var(--accent); border-top-width: 3px; }
+  .dl-row { padding: 16px 0; border-bottom: 1px solid rgba(244,238,224,.16); }
+  .dl-row:first-child { border-top: 1px solid rgba(244,238,224,.16); }
+  .dl-date {
+    font-family: 'Space Mono', monospace; font-size: 17px; font-weight: 700;
+    letter-spacing: .1em; color: var(--accent);
+  }
+  .dl-text { font-family: 'Inter', sans-serif; font-size: 24px; line-height: 1.4; color: var(--text); margin-top: 4px; }
+  .dl-text strong { font-weight: 700; }
+
+  /* ── FIELD NOTES ── */
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; }
+  .field-cell {
+    border: 1px solid rgba(228,81,63,.35); padding: 22px 24px; background: rgba(15,42,57,.55);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .field-label {
+    font-family: 'Space Mono', monospace; font-size: 16px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+  }
+  .field-value {
+    font-family: 'Space Mono', monospace; font-size: 21px; font-weight: 700;
+    color: var(--text); line-height: 1.4;
+  }
+
+  /* ── PACK LIST ── */
+  .pack-panel {
+    border: 1px solid rgba(244,238,224,.3); background: var(--bg2); padding: 20px 36px;
+    box-shadow: 10px 10px 0 var(--accent2); margin: 0 10px 10px 0;
+  }
+  .pack-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .check {
+    display: flex; align-items: center; gap: 16px; padding: 20px 0;
+    border-bottom: 1px dashed rgba(244,238,224,.25);
+    font-family: 'Inter', sans-serif; font-size: 27px; color: var(--text);
+  }
+  .check::before {
+    content: ""; width: 20px; height: 20px; border: 1px solid var(--accent2); flex-shrink: 0;
+  }
+
+  /* ── BUDGET ── */
+  .budget-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0; border-bottom: 1px solid rgba(244,238,224,.16); gap: 24px;
+  }
+  .budget-row:first-child { border-top: 1px solid rgba(244,238,224,.16); }
+  .budget-label { font-family:'Inter',sans-serif; font-size:23px; font-weight:400; color:var(--text); opacity:.85; flex:1; }
+  .budget-amount { font-family:'Space Mono',monospace; font-size:24px; font-weight:700; color:var(--accent); text-align:right; min-width:170px; }
+  .budget-total {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:24px; background:#0B2F42; border:1px solid rgba(244,238,224,.4);
+    box-shadow: 9px 9px 0 var(--accent2); margin: 16px 9px 9px 0;
+  }
+  .budget-total-label { font-family:'Space Mono',monospace; font-size:20px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--text); }
+  .budget-total-amount { font-family:'Space Mono',monospace; font-size:36px; font-weight:700; color:var(--accent2); }
+  .extra-box { border: 1px solid rgba(244,238,224,.3); padding: 22px 26px; background: rgba(15,42,57,.55); }
+
+  /* ── QR ── */
+  .qr-box {
+    border: 1px solid rgba(244,238,224,.4);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      background-image: var(--qr-url, url('img/qrcode.png'));
+    background-size: contain; background-repeat: no-repeat; background-position: center;
+  }
+  .qr-label {
+    font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: rgba(244,238,224,.35); text-align: center; line-height: 1.6;
+  }
+
+</style>
+</head>
+<body>
+<div class="grid-bg" id="grid-bg" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="back-link" href="../index.html">JANDASSS.ROUTE</a>
+  <div class="header-meta">
+    <div class="header-title">TEXEL: WIND, E-BIKE &amp; NORTH SEA</div>
+    <div class="header-date">MAY 29 – JUN 2, 2027</div>
+  </div>
+</header>
+<div class="header-divider"><div class="header-divider-line"></div></div>
+<main class="gallery" id="gallery">
+<!-- ══════════════════════════════════════════════
+     SLIDE 01 — COVER
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-01">
+  <div class="flag"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="photo-bg foto1" style="height:1350px;">
+  </div>
+  <div style="position:absolute;bottom:0;left:0;right:0;height:980px;
+    background:linear-gradient(to top,#0A1F2B 56%,rgba(10,31,43,.78) 80%,transparent);">
+  </div>
+  <div class="safe col">
+    <div class="row">
+      <span class="tag-inverted">[ISLAND · CYCLE]</span>
+      <span class="counter-inverted">01 / 10</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;">
+      <div class="kicker">NOORD-HOLLAND · NORTH SEA</div>
+      <div class="title-hero">T<span>E</span>XEL</div>
+      <div class="row" style="align-items:flex-end;margin-top:4px;">
+        <div class="verb">CYCLE.</div>
+        <div class="hand">Amsterdam we cross.<br>Texel we live.</div>
+      </div>
+      <div class="pull" style="margin-top:14px;opacity:.92;">
+        Wind in your face, e-bike under your feet, a red lighthouse at the end of the road.
+      </div>
+    </div>
+    <div class="col gap-16 mt-auto" style="margin-top:44px;">
+      <div class="divider-dash"></div>
+      <div class="row">
+        <div class="data-text">MAY 29 – JUN 2, 2027</div>
+        <div class="data-text">~€700–925 / PERSON</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 02 — ROUTE (stylised map)
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-02">
+  <div class="flag"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="safe col gap-32">
+    <div class="row">
+      <span class="tag">[ROUTE]</span>
+      <span class="counter">02 / 10</span>
+    </div>
+    <div class="row" style="align-items:flex-start;gap:44px;">
+      <div class="map-frame">
+<!-- sample rectangle -->
+  <svg viewBox="0 0 560 700" role="img" aria-label="Stylised map: Amsterdam, Alkmaar, Den Helder, Texel">
+    <defs>
+      <pattern id="w" width="42" height="20" patternUnits="userSpaceOnUse">
+        <path d="M0 10Q10 3 21 10T42 10" fill="none" stroke="#CFE0E4" stroke-opacity=".22"/>
+      </pattern>
+    </defs>
+
+    <!-- Sea -->
+    <rect width="560" height="700" fill="#14506B"/>
+    <rect width="560" height="700" fill="url(#w)"/>
+
+    <!-- Mainland – shape closer to the paint sketch -->
+  <path d="
+    M 0 367
+    L 59 234
+    L 79 237
+    Q 92 238 96 254
+    L 101 266
+    Q 107 273 118 264
+    L 130 251
+    Q 143 245 157 252
+    L 180 262
+    L 187 263
+    L 181 269
+    L 182 287
+    Q 187 305 207 314
+    L 229 318
+    L 249 318
+    L 250 348
+    L 253 375
+    Q 231 365 210 378
+    Q 190 388 178 407
+    Q 169 426 166 457
+    L 165 522
+    L 0 522
+    Z" fill="#F4EEE0" transform="translate(-1.8 -4.1) scale(1.6541 1.35)"/>
+
+    <!-- Texel – higher and clearly separated -->
+    <path d="M 340 25
+             C 385 5 450 15 485 55
+             C 520 100 510 165 475 210
+             C 440 255 385 265 350 235
+             C 315 205 300 145 315 95
+             C 325 60 320 40 340 25
+             Z" fill="#EBE3D1" stroke="#F4EEE0" stroke-width="4" transform="translate(-244 9)"/>
+
+
+<!-- TRAIN: Amsterdam -> Alkmaar -> Den Helder -->
+<path d="
+  M 152 586
+  Q 140 530 132 463
+  Q 145 405 172 360
+"
+fill="none"
+stroke="#14506B"
+stroke-width="6"
+stroke-linecap="round"/>
+
+<!-- FERRY: Den Helder -> Texel -->
+<path d="
+  M 172 360
+  Q 145 310 105 245
+"
+fill="none"
+stroke="#E2B23A"
+stroke-width="5"
+stroke-dasharray="10 10"
+stroke-linecap="round"/>
+
+<!-- E-BIKE: Texel route -->
+<path d="
+  M 105 245
+  Q 120 195 150 145
+  Q 175 90 160 50
+  M 150 145
+  Q 190 175 205 215
+"
+fill="none"
+stroke="#C23B2E"
+stroke-width="5"
+stroke-dasharray="3 11"
+stroke-linecap="round"/>
+
+
+<!-- CITY DOTS -->
+<g fill="#C23B2E" stroke="#F4EEE0" stroke-width="3">
+
+  <!-- Mainland -->
+  <circle cx="152" cy="586" r="9"/>
+  <circle cx="132" cy="463" r="9"/>
+  <circle cx="172" cy="360" r="9"/>
+
+  <!-- Texel -->
+  <circle cx="160" cy="50" r="9"/>
+  <circle cx="150" cy="145" r="9"/>
+  <circle cx="205" cy="215" r="9"/>
+
+</g>
+
+
+<!-- CITY LABELS -->
+<g font-family="Fraunces,Georgia,serif"
+   font-weight="700"
+   fill="#F4EEE0"
+   stroke="#0B2F42"
+   stroke-width="6"
+   stroke-linejoin="round"
+   paint-order="stroke">
+
+  <!-- Mainland -->
+  <text x="170" y="595" font-size="26">Amsterdam</text>
+  <text x="150" y="470" font-size="26">Alkmaar</text>
+  <text x="190" y="365" font-size="26">Den Helder</text>
+
+  <!-- Texel -->
+  <text x="180" y="53" font-size="20">De Cocksdorp</text>
+  <text x="165" y="140" font-size="24">Den Burg</text>
+  <text x="218" y="225" font-size="20">Oudeschild</text>
+
+</g>
+
+<!-- Lighthouse -->
+<g transform="translate(125 30)">
+  <path d="M-8 28 8 28 14 72H-14Z" fill="#C23B2E"/>
+  <rect x="-13" y="45" width="26" height="7" fill="#F4EEE0"/>
+  <rect x="-12" y="62" width="24" height="7" fill="#F4EEE0"/>
+  <rect x="-16" y="20" width="32" height="10" fill="#0B2F42"/>
+  <rect x="-7" y="10" width="14" height="11"
+        fill="#E2B23A" stroke="#0B2F42" stroke-width="2"/>
+  <path d="M7 15 55 6" stroke="#E2B23A" stroke-width="3"/>
+</g>
+
+    <!-- North arrow -->
+    <g transform="translate(60 640)" fill="none" stroke="#CFE0E4" stroke-width="2">
+      <circle r="26"/>
+      <path d="M0-20 7 8 0 3-7 8Z" fill="#C23B2E" stroke="none"/>
+    </g>
+  </svg>
+        <div class="map-caption">
+          <span>Stylised · not to scale</span>
+          <span class="legend"><i style="color:#F4EEE0"></i>train<i class="ferry"></i>ferry<i class="bike"></i>e-bike</span>
+        </div>
+      </div>
+      <div class="col" style="flex:1;min-width:0;">
+        <div class="dl-row">
+          <div class="dl-date">SAT 29 MAY</div>
+          <div class="dl-text">Amsterdam → <strong>Alkmaar</strong>, night 1</div>
+        </div>
+        <div class="dl-row">
+          <div class="dl-date">SUN 30 MAY</div>
+          <div class="dl-text">Den Helder → TESO ferry → <strong>Texel</strong></div>
+        </div>
+        <div class="dl-row">
+          <div class="dl-date">MON 31 MAY</div>
+          <div class="dl-text">North: De Cocksdorp, <strong>Eierland lighthouse</strong></div>
+        </div>
+        <div class="dl-row">
+          <div class="dl-date">TUE 01 JUN</div>
+          <div class="dl-text">South: Den Hoorn, Oudeschild, Wadden Sea</div>
+        </div>
+        <div class="dl-row">
+          <div class="dl-date">WED 02 JUN</div>
+          <div class="dl-text">Ferry, train, <strong>Amsterdam</strong>, evening flight</div>
+        </div>
+      </div>
+    </div>
+    <div class="body-text" style="font-size:23px;opacity:.75;">
+      Car-free from the first train: rails to Den Helder, ferry to the island,
+      then e-bike. One night in Alkmaar, three on Texel.
+    </div>
+    <div class="mt-auto col gap-16">
+      <div class="divider-dash"></div>
+      <div class="data-text">5 DAYS · 4 NIGHTS · 0 CARS</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 03 — GATEWAY (days 1–2)
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-03">
+  <div class="flag"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="photo-bg foto2" style="height:653px;">
+  </div>
+  <div class="photo-overlay" style="height:993px;
+    background:linear-gradient(to top,#0A1F2B 71.8%,transparent);">
+  </div>
+  <div class="safe col">
+    <div class="row">
+      <span class="tag-inverted">[GATEWAY]</span>
+      <span class="counter-inverted">03 / 10</span>
+    </div>
+    <div class="col gap-24 mt-auto">
+      <div class="row" style="align-items:flex-end;">
+        <div class="row" style="justify-content:flex-start;gap:24px;align-items:flex-end;">
+          <div class="daynum">01–02</div>
+          <div class="section-label" style="padding-bottom:4px;">SAT 29 – SUN 30 MAY<br>AMSTERDAM → TEXEL</div>
+        </div>
+      </div>
+      <div class="title-large">THE MAINLAND<br>ENDS AT THE PIER</div>
+      <div class="body-text">
+        Land in Amsterdam and don't try to "do" the city: a few hours of canals
+        and architecture, no checklist, then the train north to <strong>Alkmaar</strong>
+        for the night. Next morning, train to <strong>Den Helder</strong> and the
+        TESO ferry: a short crossing that changes the geography. Pick up the
+        e-bikes on arrival. No car from here on.
+      </div>
+      <div class="hand" style="align-self:flex-end;">Amsterdam we cross, we don't collect.</div>
+      <div class="divider-dash"></div>
+      <div class="data-text">TESO FERRY €3 FOOT · €6 WITH BIKE, RETURN</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 04 — NORTH: EIERLAND LIGHTHOUSE (day 3)
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-04">
+  <div class="flag"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="photo-bg foto3" style="height:653px;">
+  </div>
+  <div class="photo-overlay" style="height:993px;
+    background:linear-gradient(to top,#0A1F2B 71.8%,transparent);">
+  </div>
+  <div class="safe col">
+    <div class="row">
+      <span class="tag-inverted">[NORTH · LIGHTHOUSE]</span>
+      <span class="counter-inverted">04 / 10</span>
+    </div>
+    <div class="col gap-24 mt-auto">
+      <div class="row" style="justify-content:flex-start;gap:24px;align-items:flex-end;">
+        <div class="daynum">03</div>
+        <div class="section-label" style="padding-bottom:4px;">MON 31 MAY<br>NORTH · DUNES · SEA</div>
+      </div>
+      <div class="title-large">WIND IN FACE,<br>LUNCH IN BAG</div>
+      <div class="body-text">
+        First big ride: north through dunes and open land to <strong>De Cocksdorp</strong>
+        and the <strong>Eierland lighthouse</strong>. Lunch stays simple on purpose:
+        something bought in the morning, a water bottle, a stop with the sea
+        in front. The lighthouse is the fixed point; everything else follows
+        the weather.
+      </div>
+      <div class="hand" style="align-self:flex-end;">If it's windy, we chose well.</div>
+      <div class="divider-dash"></div>
+      <div class="data-text">PACK THE PICNIC · HANDLEBAR BAG</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 05 — SOUTH: DAY WITHOUT A DESTINATION (accent slide, no photo)
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-05" style="--bg:#C23B2E;--text:#FFFFFF;--accent:#FFFFFF;--text-muted:rgba(255,255,255,.8);--accent2:#F4EEE0;background-color:#C23B2E;">
+  <div class="flag"><i></i><i></i><i></i><i></i><i></i></div>
+  <svg style="position:absolute;right:92px;top:170px;width:270px;height:414px;" viewBox="0 0 300 460" aria-hidden="true">
+    <polygon points="175,92 300,44 300,140" fill="#F4EEE0" opacity=".28"/>
+    <polygon points="125,92 0,44 0,140" fill="#F4EEE0" opacity=".28"/>
+    <clipPath id="twr"><polygon points="110,150 190,150 215,440 85,440"/></clipPath>
+    <polygon points="110,150 190,150 215,440 85,440" fill="#FFFFFF"/>
+    <g clip-path="url(#twr)">
+      <rect x="60" y="232" width="180" height="38" fill="#C23B2E"/>
+      <rect x="60" y="334" width="180" height="38" fill="#C23B2E"/>
+    </g>
+    <rect x="94" y="118" width="112" height="34" fill="#0B2F42"/>
+    <rect x="124" y="70" width="52" height="50" fill="#E2B23A" stroke="#0B2F42" stroke-width="5"/>
+    <polygon points="114,70 150,36 186,70" fill="#0B2F42"/>
+    <rect x="50" y="440" width="200" height="14" fill="#0B2F42"/>
+  </svg>
+  <div class="safe col">
+    <div class="row">
+      <span class="tag">[SOUTH · WADDEN SEA]</span>
+      <span class="counter">05 / 10</span>
+    </div>
+    <div class="col gap-24 mt-auto">
+      <div class="row" style="justify-content:flex-start;gap:24px;align-items:flex-end;">
+        <div class="daynum">04</div>
+        <div class="section-label" style="padding-bottom:4px;">TUE 01 JUN<br>DEN HOORN · OUDESCHILD</div>
+      </div>
+      <div class="title-large">A DAY WITHOUT<br>A DESTINATION</div>
+      <div class="body-text">
+        The lighthouse day is behind us. Second big ride: Den Hoorn, back roads,
+        the coast and <strong>Oudeschild</strong>. Less "target to target", more of a
+        loop: if the weather holds, stretch it; if it turns, cut it short.
+        That is exactly why the bike is the right tool.
+      </div>
+      <div class="hand" style="align-self:flex-end;color:#F4EEE0;">No-goals day.</div>
+      <div class="divider-dash"></div>
+      <div class="data-text">LEAVE ROOM FOR A LONG PAUSE AT THE HARBOUR</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 06 — LOCAL: E-BIKE
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-06">
+  <div class="flag"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="photo-bg foto4" style="height:635px;">
+  </div>
+  <div class="photo-overlay" style="height:1011px;
+    background:linear-gradient(to top,#0A1F2B 72.3%,transparent);">
+  </div>
+  <div class="safe col">
+    <div class="row">
+      <span class="tag-inverted">[LOCAL · E-BIKE]</span>
+      <span class="counter-inverted">06 / 10</span>
+    </div>
+    <div class="col gap-24 mt-auto">
+      <div class="title-large">THE ISLAND<br>RUNS ON E-BIKE</div>
+      <div class="body-text">
+        Three car-free days with the e-bike as the thread. Current rental lists
+        start at <strong>€25 a day</strong>; three days run <strong>€63 standard or €74
+        deluxe</strong>, with a €50 deposit. Book for two or three days and bring
+        a handlebar bag for the picnic.
+      </div>
+      <div class="paper">
+        <div class="paper-label">The rule</div>
+        <div class="paper-text">Don't build the trip as if sun were guaranteed. On Texel, the weather has a veto.</div>
+      </div>
+      <div class="divider-dash"></div>
+      <div class="data-text">FROM €25/DAY · 3 DAYS €63–74 · DEPOSIT €50</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 07 — FIELD NOTES
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-07">
+  <div class="flag"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="safe col gap-32">
+    <div class="row">
+      <span class="tag">[FIELD NOTES]</span>
+      <span class="counter">07 / 10</span>
+    </div>
+    <div class="field-grid">
+      <div class="field-cell">
+        <div class="field-label">FLIGHT</div>
+        <div class="field-value">€155 / pax return<br>Back Wed Jun 2, evening<br>Recheck times</div>
+      </div>
+      <div class="field-cell">
+        <div class="field-label">TRAINS</div>
+        <div class="field-value">NS: Alkmaar, Den Helder<br>Plan with 9292<br>No car needed</div>
+      </div>
+      <div class="field-cell">
+        <div class="field-label">FERRY</div>
+        <div class="field-value">TESO to Texel<br>€3 foot · €6 with bike<br>Return · recheck 2027</div>
+      </div>
+      <div class="field-cell">
+        <div class="field-label">E-BIKE</div>
+        <div class="field-value">From €25 / day<br>3 days: €63–74<br>Deposit €50</div>
+      </div>
+      <div class="field-cell">
+        <div class="field-label">WEATHER</div>
+        <div class="field-value">Mild, long days<br>Wind + rain flip plans<br>Check Buienradar</div>
+      </div>
+      <div class="field-cell">
+        <div class="field-label">MONEY</div>
+        <div class="field-value">EUR<br>Cards almost everywhere<br>Small cash reserve</div>
+      </div>
+      <div class="field-cell">
+        <div class="field-label">APPS</div>
+        <div class="field-value">NS · 9292<br>Google Maps<br>Buienradar · TESO</div>
+      </div>
+      <div class="field-cell">
+        <div class="field-label">PICNIC</div>
+        <div class="field-value">Lighthouse day: pack lunch<br>Fewer detours<br>More time on the trails</div>
+      </div>
+    </div>
+    <div class="mt-auto col gap-16">
+      <div class="divider-dash"></div>
+      <div class="data-text">ALL 2026 PRICES · RECHECK FOR 2027</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 08 — PACK LIGHT
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-08">
+  <div class="flag"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="safe col gap-40">
+    <div class="row">
+      <span class="tag">[PACK LIST]</span>
+      <span class="counter">08 / 10</span>
+    </div>
+    <div class="title-display">PACK<br>LIGHT.</div>
+    <div class="pack-panel">
+      <div class="pack-grid">
+        <div class="check">Rain shell</div>
+        <div class="check">Water bottle</div>
+        <div class="check">Light warm layer</div>
+        <div class="check">Power bank</div>
+        <div class="check">Comfortable shoes</div>
+        <div class="check">Sunglasses</div>
+        <div class="check">Small bike backpack</div>
+        <div class="check">Phone protection</div>
+      </div>
+    </div>
+    <div class="hand" style="align-self:flex-start;font-size:44px;">Handlebar bag. The picnic<br>is part of the plan.</div>
+    <div class="mt-auto col gap-16">
+      <div class="divider-dash"></div>
+      <div class="data-text">PREPARE FOR RAIN · DRESS FOR WIND · PACK THE PICNIC</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 09 — BUDGET
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-09">
+  <div class="flag"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="safe col gap-28">
+    <div class="row">
+      <span class="tag">[BUDGET]</span>
+      <span class="counter">09 / 10</span>
+    </div>
+    <div class="col gap-12">
+      <div class="title-medium">5-DAY<br>BREAKDOWN</div>
+      <div style="font-family:'Inter',sans-serif;font-size:20px;color:var(--text);opacity:.5;letter-spacing:.04em;">
+        Per person · 2 sharing rooms · no-frills meals · e-bike 2–3 days
+      </div>
+    </div>
+    <div class="col">
+      <div class="budget-row">
+        <div class="budget-label">Flight A/R</div>
+        <div class="budget-amount">€ 155</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-label">Accommodation, 4 nights</div>
+        <div class="budget-amount">€ 230–320</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-label">Food</div>
+        <div class="budget-amount">€ 175–225</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-label">Trains, TESO ferry &amp; local</div>
+        <div class="budget-amount">€ 45–70</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-label">E-bike</div>
+        <div class="budget-amount">€ 50–75</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-label">Extras &amp; margin</div>
+        <div class="budget-amount">€ 45–80</div>
+      </div>
+      <div class="budget-total">
+        <div class="budget-total-label">TOTAL / PERSON</div>
+        <div class="budget-total-amount">€ 700–925</div>
+      </div>
+    </div>
+    <div class="extra-box">
+      <div class="section-label" style="margin-bottom:10px;">[ONE MORE DAY] FLY BACK JUN 3</div>
+      <div class="body-text" style="font-size:22px;line-height:1.5;">
+        The flight drops from €155 to <strong>€111</strong> (−€44), but you add a
+        night, food and a day: net about <strong>+€75–125</strong> per person. Worth it
+        only for a second, shorter ride on Texel.
+      </div>
+    </div>
+    <div class="mt-auto col gap-16">
+      <div class="divider-dash"></div>
+      <div class="data-text">FLIGHT AS LISTED · ALL OTHER LINES ARE ESTIMATES</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 10 — QR MAP
+══════════════════════════════════════════════ -->
+<div class="slide" id="slide-10">
+  <div class="flag"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="safe col gap-48">
+    <div class="row">
+      <span class="tag">[MAP]</span>
+      <span class="counter">10 / 10</span>
+    </div>
+    <div class="col gap-16">
+      <div class="title-large">SCAN<br>THE MAP</div>
+      <div class="body-text">Every stop of the route saved on Google Maps. Open, save, go.</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:44px;">
+      <div class="qr-box" style="width:340px;height:340px;flex-shrink:0;">
+      </div>
+      <div class="col gap-24" style="flex:1;">
+        <div class="data-text">TEXEL<br>WIND · E-BIKE · NORTH SEA</div>
+        <div class="divider"></div>
+        <div class="body-text" style="font-size:21px;opacity:.55;">
+          Nothing booked but the flight: recheck ferry and e-bike prices for 2027.
+        </div>
+        <div style="font-family:'Space Mono',monospace;font-size:16px;
+          font-weight:700;letter-spacing:.1em;color:var(--text-muted);">
+          @jandasss.route
+        </div>
+      </div>
+    </div>
+    <div class="pull" style="font-size:44px;">“The road to the lighthouse is part of the lighthouse.”</div>
+    <div class="mt-auto col gap-16">
+      <div class="divider-dash"></div>
+      <div class="row">
+        <div class="data-text">JANDASSS.ROUTE</div>
+        <div class="counter">@jandasss.route</div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <span class="footer-brand">JANDASSS.ROUTE — PRESET 08 — COASTAL / LIGHTHOUSE</span>
+  <a class="footer-ig" href="https://instagram.com/jandasss.route" target="_blank" rel="noopener">@jandasss.route</a>
+</footer>
+<button class="scroll-top" id="scrollTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 15V5M10 5L5 10M10 5L15 10" stroke="var(--page-bg)" stroke-width="2" stroke-linecap="square"/>
+  </svg>
+</button>
+<script>
+/* 1. scale: unitless number computed here (no reliance on CSS length/length division) */
+(function(){
+  var root=document.documentElement;
+  function fit(){
+    var w=Math.min(860,document.documentElement.clientWidth-48);
+    root.style.setProperty('--scale',(Math.max(w,240)/1080).toFixed(4));
+  }
+  fit();
+  window.addEventListener('resize',fit);
+})();
+/* 2. wrap every slide: label + frame(wrap(slide)) */
+(function(){
+  var g=document.getElementById('gallery');
+  var slides=g.querySelectorAll('.slide');
+  slides.forEach(function(s,i){
+    var lbl=document.createElement('div');
+    lbl.className='slide-number';
+    lbl.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+    var frame=document.createElement('div');
+    frame.className='slide-frame';
+    var wrap=document.createElement('div');
+    wrap.className='slide-wrap';
+    s.parentNode.insertBefore(lbl,s);
+    s.parentNode.insertBefore(frame,s);
+    frame.appendChild(wrap);
+    wrap.appendChild(s);
+  });
+})();
+/* 3. coordinate grid (Texel area: 52.2-53.2N, 4.2-5.4E) */
+(function(){
+  var c=document.getElementById('grid-bg');
+  var S=80,W=window.innerWidth,H=Math.max(document.body.scrollHeight,window.innerHeight*3);
+  for(var r=0;r<=Math.floor(H/S)+2;r+=4){
+    for(var col=0;col<=Math.floor(W/S);col+=4){
+      var x=col*S,y=r*S;
+      var lat=(52.2+1.0*(1-y/H)).toFixed(2);
+      var lng=(4.2+1.2*(x/W)).toFixed(2);
+      var el=document.createElement('span');
+      el.className='coord-label';
+      el.textContent=(col%8===0)?lat+'°N':lng+'°E';
+      el.style.left=(x+3)+'px';el.style.top=(y+3)+'px';
+      c.appendChild(el);
+    }
+  }
+})();
+/* 4. scroll-to-top */
+(function(){
+  var btn=document.getElementById('scrollTop');
+  if(!btn)return;
+  window.addEventListener('scroll',function(){btn.classList.toggle('visible',window.scrollY>400);},{passive:true});
+})();
+</script>
+</body>
+</html>

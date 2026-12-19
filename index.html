@@ -61,6 +61,12 @@
       /* type */
       --font-mono: 'Space Mono', monospace;
       --font-body: 'Inter', sans-serif;
+
+      /* season tones */
+      --season-autumn: ;
+      --season-winter: ;
+      --season-spring: ;
+      --season-summer: ;
     }
 
     /* -----BASE -----*/
@@ -874,7 +880,7 @@
           target="_blank" 
           rel="noopener">
               <div class="item-inner">
-          <span class="item-index">06</span>
+          <span class="item-index">07</span>
           <div>
             <div class="item-meta">
               <span class="item-tag">[SILK ROAD · CAUCASUS]</span>
@@ -900,7 +906,7 @@
         <!-- GEORGIA: SOVIET TRACES & CAUCASUS
         <a class="itinerary-item" href="Georgia - April/index.html" target="_blank" rel="noopener">
           <div class="item-inner">
-            <span class="item-index">06</span>
+            <span class="item-index">08</span>
             <div>
               <div class="item-meta">
                 <span class="item-tag">[SOVIET · CAUCASUS]</span>
@@ -925,15 +931,17 @@
         </a>
         -->
 
-        <!-- TEXEL: WIND, E-BIKE & NORTH SEA 
+        <!-- TEXEL: WIND, E-BIKE & NORTH SEA
         <a class="itinerary-item"
-          href="texel/index.html"
+          href="Holland - June/index.html"
           target="_blank" rel="noopener">
           <div class="item-inner">
+            <span class="item-index">09</span>
             <div>
               <div class="item-meta">
                 <span class="item-tag">[ISLAND · NORTH SEA]</span>
                 <span class="item-date">MAY 29 – JUN 2, 2027</span>
+                <span class="item-season spring">SPRING</span>
               </div>
               <div class="item-title">TEXEL:<br>WIND, E-BIKE &amp; NORTH SEA</div>
               <div class="item-desc">
@@ -951,7 +959,8 @@
             </div>
           </div>
         </a>
-        -->
+         -->
+
         <!-- PLACEHOLDER – more coming -->
         <div class="itinerary-item item-soon">
           <div class="item-inner">
@@ -973,7 +982,7 @@
 
     <div class="divider-accent"></div>
 
-    <!-- â”€â”€ SOCIAL â”€â”€ -->
+    <!--  SOCIAL  -->
     <section class="social-section" aria-label="Social links">
       <div class="section-label">// Follow</div>
       <div class="social-links">
@@ -986,7 +995,7 @@
       </div>
     </section>
 
-    <!-- â”€â”€ FOOTER â”€â”€ -->
+    <!--  FOOTER  -->
     <footer>
       <div class="footer-inner">
         <span class="footer-brand">JANDASSS.ROUTE</span>
@@ -1002,7 +1011,7 @@
   </div><!-- /page -->
 
   <script>
-    /* â”€â”€ coordinate labels on grid intersections â”€â”€ */
+    /*  coordinate labels on grid intersections  */
     (function () {
       const container = document.getElementById('grid-bg');
       if (!container) return;
@@ -1054,7 +1063,7 @@
   </script>
 
   <script>
-    /* â”€â”€ scroll-to-top visibility â”€â”€ */
+    /*  scroll-to-top visibility  */
     (function () {
       const btn = document.getElementById('scrollTop');
       if (!btn) return;
@@ -1069,7 +1078,7 @@
   </script>
 
   <script>
-    /* â”€â”€ contrast QA (dev aid, per DESIGN.md Â§3.6) â”€â”€ */
+    /*  contrast QA (dev aid, per DESIGN.md 3.6)  */
     (function () {
       const root = getComputedStyle(document.documentElement);
       const tok = name => root.getPropertyValue(name).trim();
