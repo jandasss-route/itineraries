@@ -47,6 +47,15 @@ body { overflow-x: hidden; }
 .scroll-top:hover{transform:translateY(-3px);}
 .scroll-top svg{width:20px;height:20px;flex-shrink:0;}
 @media(max-width:540px){.scroll-top{bottom:20px;right:20px;width:44px;height:44px;}}
+/* ----- SEASONAL EFFECTS TOGGLE ----- */
+.season-toggle{position:fixed;bottom:32px;right:96px;z-index:100;width:52px;height:52px;background:var(--bg2,#1C1510);color:var(--page-accent,var(--accent,#C8924A));border:1px solid var(--page-accent,var(--accent,#C8924A));border-radius:0;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .25s,transform .25s;}
+.season-toggle.visible{opacity:1;pointer-events:auto;transform:translateY(0);}
+.season-toggle:hover{transform:translateY(-3px);background:var(--bg2,#1C1510);color:var(--page-accent,var(--accent,#C8924A));}
+.season-toggle svg{width:19px;height:19px;}
+.season-toggle.is-paused{opacity:.65;}
+.season-toggle.is-paused:hover{opacity:.65;}
+@media(max-width:540px){.season-toggle{bottom:20px;right:76px;width:44px;height:44px;}}
+button:not(:disabled):hover{outline:3px solid rgba(255,255,255,0.85);outline-offset:0px;}
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -617,46 +626,59 @@ body{background:var(--page-bg)!important;}
     <path d="M10 15V5M10 5L5 10M10 5L15 10" stroke="var(--page-bg)" stroke-width="2" stroke-linecap="square"/>
   </svg>
 </button>
-<script>
-(function(){
-  const container=document.getElementById('grid-bg');
-  const STEP=80,W=window.innerWidth,H=Math.max(document.body.scrollHeight,window.innerHeight*3);
-  const cols=Math.floor(W/STEP),rows=Math.floor(H/STEP)+2;
-  const LAT_START=56.5,LAT_RANGE=3,LNG_START=23.5,LNG_RANGE=4;
-  for(let r=0;r<=rows;r+=4)for(let c=0;c<=cols;c+=4){
-    const x=c*STEP,y=r*STEP;
-    const lat=(LAT_START+LAT_RANGE*(1-y/H)).toFixed(2);
-    const lng=(LNG_START+LNG_RANGE*(x/W)).toFixed(2);
-    const el=document.createElement('span');
-    el.className='coord-label';
-    el.textContent=(c%8===0)?lat+'°N':lng+'°E';
-    el.style.left=(x+3)+'px';el.style.top=(y+3)+'px';
-    container.appendChild(el);
-  }
-})();
-(function(){
-  const gallery=document.getElementById('gallery');
-  const slides=gallery.querySelectorAll('.slide');
-  slides.forEach((slide,i)=>{
-    const label=document.createElement('div');
-    label.className='slide-number';
-    label.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
-    gallery.insertBefore(label,slide);
-    const wrap=document.createElement('div');
-    wrap.className='slide-wrap';
-    slide.parentNode.insertBefore(wrap,slide);
-    wrap.appendChild(slide);
-  });
-})();
-(function(){
-  const btn=document.getElementById('scrollTop');
-  if(!btn)return;
-  window.addEventListener('scroll',function(){
-    btn.classList.toggle('visible',window.scrollY>400);
-  },{passive:true});
-})();
-</script>
+  <!-- PAUSE ANIMATION -->
+  <button class="season-toggle" id="seasonToggle" type="button" aria-label="Disattiva effetti stagionali"
+    aria-pressed="false" title="Disattiva effetti stagionali">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <rect x="6" y="4" width="4" height="16" rx="1" />
+      <rect x="14" y="4" width="4" height="16" rx="1" />
+    </svg>
+  </button>
   <script src="../Seasonal%20Effects/seasonal-effects.js"></script>
+  <script>
+    /* SCROLL TO TOP + SEASONAL EFFECTS TOGGLE */
+    function _initSeasonUi() {
+      const btn = document.getElementById('scrollTop');
+      const toggle = document.getElementById('seasonToggle');
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+      }
+
+      const effects = window.seasonalEffects;
+      if (toggle && effects && effects.root) {
+        toggle.addEventListener('click', function () {
+          const paused = effects.root.classList.toggle('se-paused');
+          toggle.classList.toggle('is-paused', paused);
+          toggle.setAttribute('aria-pressed', String(paused));
+          toggle.setAttribute('aria-label', paused ? 'Attiva effetti stagionali' : 'Disattiva effetti stagionali');
+          toggle.title = paused ? 'Attiva effetti stagionali' : 'Disattiva effetti stagionali';
+          toggle.innerHTML = paused
+            ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 12 7-12 7V5z"/></svg>`
+            : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
+        });
+      } else if (toggle) {
+        toggle.style.display = 'none';
+      }
+
+      function updateButtons() {
+        const visible = window.scrollY > 400;
+        if (btn) btn.classList.toggle('visible', visible);
+        if (toggle) toggle.classList.toggle('visible', visible);
+      }
+      window.addEventListener('scroll', updateButtons, { passive: true });
+      updateButtons();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', _initSeasonUi, { once: true });
+    } else {
+      _initSeasonUi();
+    }
+  </script>
 </body>
 </html>
 

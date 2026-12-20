@@ -677,58 +677,9 @@
       }
     }
 
-    /* ----- SEASONAL EFFECTS TOGGLE ----- */
-    .season-toggle {
-      position: fixed;
-      bottom: 32px;
-      right: 96px;
-      z-index: 100;
-      width: 52px;
-      height: 52px;
-
-      background: #211B14;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 0;
-
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(4px);
-      transition: opacity .25s, transform .25s, background .2s;
-    }
-
-    .season-toggle.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    .season-toggle:hover {
-      background: var(--accent);
-      color: #17130F;
-    }
-
-    .season-toggle svg {
-      width: 19px;
-      height: 19px;
-    }
-
-    .season-toggle.is-paused {
-      opacity: .65;
-    }
-
-    @media (max-width: 540px) {
-      .season-toggle {
-        bottom: 20px;
-        right: 76px;
-        width: 44px;
-        height: 44px;
-      }
+    button:not(:disabled):hover {
+      outline: 3px solid rgba(255, 255, 255, 0.85);
+      outline-offset: 0px;
     }
   </style>
 </head>
@@ -936,7 +887,7 @@
         </a>
 
 
-        <!-- AZERBAIGIAN
+        <!-- AZERBAIGIAN       -->
       <a class="itinerary-item" 
           href="Azerbaigian - February/index.html" 
           target="_blank" 
@@ -963,9 +914,9 @@
             </span>
           </div>
         </div>
-      -->
 
-        <!-- GEORGIA: SOVIET TRACES & CAUCASUS
+
+        <!-- GEORGIA: SOVIET TRACES & CAUCASUS         -->
         <a class="itinerary-item" href="Georgia - April/index.html" target="_blank" rel="noopener">
           <div class="item-inner">
             <span class="item-index">08</span>
@@ -991,9 +942,9 @@
             </div>
           </div>
         </a>
-        -->
 
-        <!-- TEXEL: WIND, E-BIKE & NORTH SEA
+
+        <!-- TEXEL: WIND, E-BIKE & NORTH SEA          -->
         <a class="itinerary-item"
           href="Holland - June/index.html"
           target="_blank" rel="noopener">
@@ -1021,7 +972,7 @@
             </div>
           </div>
         </a>
-         -->
+
 
         <!-- PLACEHOLDER – more coming -->
         <div class="itinerary-item item-soon">
@@ -1068,15 +1019,6 @@
     <button class="scroll-top" id="scrollTop" aria-label="Back to top">
       <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M10 15V5M10 5L5 10M10 5L15 10" stroke="var(--bg)" stroke-width="2" stroke-linecap="square" />
-      </svg>
-    </button>
-    <!-- PAUSE ANIMATION -->
-    <button class="season-toggle" id="seasonToggle" type="button" aria-label="Disattiva effetti stagionali"
-      aria-pressed="false" title="Disattiva effetti stagionali">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-        stroke-linejoin="round">
-        <rect x="6" y="4" width="4" height="16" rx="1" />
-        <rect x="14" y="4" width="4" height="16" rx="1" />
       </svg>
     </button>
   </div><!-- /page -->

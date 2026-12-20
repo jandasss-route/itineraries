@@ -677,9 +677,9 @@
       width: 52px;
       height: 52px;
 
-      background: #211B14;
-      color: var(--accent);
-      border: 1px solid var(--accent);
+      background: var(--bg2, #1C1510);
+      color: var(--page-accent, var(--accent, #C8924A));
+      border: 1px solid var(--page-accent, var(--accent, #C8924A));
       border-radius: 0;
 
       cursor: pointer;
@@ -701,8 +701,8 @@
 
     .season-toggle:hover {
       transform: translateY(-3px);
-      background: #211B14;
-      color: var(--accent);
+      background: var(--bg2, #1C1510);
+      color: var(--page-accent, var(--accent, #C8924A));
     }
 
     .season-toggle svg {
@@ -1127,7 +1127,7 @@
     })();
 
     /* SCROLL TO TOP + SEASONAL EFFECTS TOGGLE */
-    document.addEventListener('DOMContentLoaded', function () {
+    function _initSeasonUi() {
 
       const btn = document.getElementById('scrollTop');
       const toggle = document.getElementById('seasonToggle');
@@ -1201,7 +1201,12 @@
 
       updateButtons();
 
-    });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', _initSeasonUi, { once: true });
+    } else {
+      _initSeasonUi();
+    }
 
   </script>
 </body>

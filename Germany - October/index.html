@@ -297,6 +297,16 @@ body { overflow-x: hidden; }
 }
 
 body { background: var(--page-bg) !important; }
+
+/* ----- SEASONAL EFFECTS TOGGLE ----- */
+.season-toggle{position:fixed;bottom:32px;right:96px;z-index:100;width:52px;height:52px;background:var(--bg2,#1C1510);color:var(--page-accent,var(--accent,#C8924A));border:1px solid var(--page-accent,var(--accent,#C8924A));border-radius:0;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .25s,transform .25s;}
+.season-toggle.visible{opacity:1;pointer-events:auto;transform:translateY(0);}
+.season-toggle:hover{transform:translateY(-3px);background:var(--bg2,#1C1510);color:var(--page-accent,var(--accent,#C8924A));}
+.season-toggle svg{width:19px;height:19px;}
+.season-toggle.is-paused{opacity:.65;}
+.season-toggle.is-paused:hover{opacity:.65;}
+@media(max-width:540px){.season-toggle{bottom:20px;right:76px;width:44px;height:44px;}}
+button:not(:disabled):hover{outline:3px solid rgba(255,255,255,0.85);outline-offset:0px;}
 </style>
 </head>
 <body data-season="autumn">
@@ -697,19 +707,62 @@ body { background: var(--page-bg) !important; }
     <path d="M10 15V5M10 5L5 10M10 5L15 10" stroke="var(--page-bg)" stroke-width="2" stroke-linecap="square"/>
   </svg>
 </button>
+  <!-- PAUSE ANIMATION -->
+  <button class="season-toggle" id="seasonToggle" type="button" aria-label="Disattiva effetti stagionali"
+    aria-pressed="false" title="Disattiva effetti stagionali">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <rect x="6" y="4" width="4" height="16" rx="1" />
+      <rect x="14" y="4" width="4" height="16" rx="1" />
+    </svg>
+  </button>
  
 <script>
-/* scroll-to-top visibility */
-(function() {
-  const btn = document.getElementById('scrollTop');
-  if (!btn) return;
-  window.addEventListener('scroll', function() {
-    if (window.scrollY > 400) { btn.classList.add('visible'); }
-    else { btn.classList.remove('visible'); }
-  }, { passive: true });
-})();
 </script>
   <script src="../Seasonal%20Effects/seasonal-effects.js"></script>
+  <script>
+    /* SCROLL TO TOP + SEASONAL EFFECTS TOGGLE */
+    function _initSeasonUi() {
+      const btn = document.getElementById('scrollTop');
+      const toggle = document.getElementById('seasonToggle');
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+      }
+
+      const effects = window.seasonalEffects;
+      if (toggle && effects && effects.root) {
+        toggle.addEventListener('click', function () {
+          const paused = effects.root.classList.toggle('se-paused');
+          toggle.classList.toggle('is-paused', paused);
+          toggle.setAttribute('aria-pressed', String(paused));
+          toggle.setAttribute('aria-label', paused ? 'Attiva effetti stagionali' : 'Disattiva effetti stagionali');
+          toggle.title = paused ? 'Attiva effetti stagionali' : 'Disattiva effetti stagionali';
+          toggle.innerHTML = paused
+            ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 12 7-12 7V5z"/></svg>`
+            : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
+        });
+      } else if (toggle) {
+        toggle.style.display = 'none';
+      }
+
+      function updateButtons() {
+        const visible = window.scrollY > 400;
+        if (btn) btn.classList.toggle('visible', visible);
+        if (toggle) toggle.classList.toggle('visible', visible);
+      }
+      window.addEventListener('scroll', updateButtons, { passive: true });
+      updateButtons();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', _initSeasonUi, { once: true });
+    } else {
+      _initSeasonUi();
+    }
+  </script>
 </body>
 </html>
 
