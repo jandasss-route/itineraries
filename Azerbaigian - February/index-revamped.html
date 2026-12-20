@@ -271,6 +271,70 @@
                 height: 44px;
             }
         }
+
+        /* ----- SEASONAL EFFECTS TOGGLE ----- */
+        .season-toggle {
+            position: fixed;
+            bottom: 32px;
+            right: 96px;
+            z-index: 100;
+            width: 52px;
+            height: 52px;
+
+            background: #211B14;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 0;
+
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(4px);
+            transition: opacity .25s, transform .25s;
+        }
+
+        .season-toggle.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .season-toggle:hover {
+            transform: translateY(-3px);
+            background: #211B14;
+            color: var(--accent);
+        }
+
+        .season-toggle svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .season-toggle.is-paused {
+            opacity: .65;
+        }
+
+        .season-toggle.is-paused:hover {
+            opacity: .65;
+        }
+
+        @media (max-width: 540px) {
+            .season-toggle {
+                bottom: 20px;
+                right: 76px;
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        button:not(:disabled):hover {
+            outline: 3px solid rgba(255, 255, 255, 0.85);
+            outline-offset: 0px;
+        }
     </style>
     <style>
         *,
@@ -765,8 +829,8 @@
     </style>
 </head>
 
-<body>
-    <div class="grid-bg">
+<body data-season="winter">
+    <div class="grid-bg" id="grid-bg">
         <span class="coord-label" style="top:16px;left:16px;">40.4093°N · 49.8671°E</span>
         <span class="coord-label" style="top:16px;right:16px;">BAKU · AZ</span>
         <span class="coord-label" style="bottom:16px;left:16px;">JANDASSS.ROUTE</span>
@@ -850,13 +914,6 @@
                         <strong>Feb 3</strong> — Transfer 04:30 · GYD→MXP 07:30 · arrive 09:45
                     </div>
                     <div class="hand alt" style="align-self:flex-end;">mountain roads after Qabala — drive daylight only
-                    </div>
-                    <div>
-                        <div class="divider"></div>
-                        <div class="body-text" style="font-size:26px;margin-top:14px;">
-                            Car Jan 31→Feb 2 · <strong>winter tyres required</strong> ·
-                            mountain roads may have ice · e-visa: <strong>evisa.gov.az</strong>
-                        </div>
                     </div>
                     <div>
                         <div class="divider-strong"></div>
@@ -1240,16 +1297,120 @@
             rel="noopener">@jandasss.route</a>
     </footer>
 
-    <button class="scroll-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'});">
+    <button class="scroll-top" id="scrollTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'});">
         <svg viewBox="0 0 24 24" fill="none">
             <path d="M12 19V5M5 12l7-7 7 7" stroke="#F4EEE0" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round" />
         </svg>
     </button>
-    <script>
-        const st = document.querySelector('.scroll-top');
-        window.addEventListener('scroll', () => { st.classList.toggle('visible', window.scrollY > 600); }, { passive: true });
-    </script>
+    <!-- PAUSE ANIMATION -->
+    <button class="season-toggle" id="seasonToggle" type="button" aria-label="Disattiva effetti stagionali"
+        aria-pressed="false" title="Disattiva effetti stagionali">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="6" y="4" width="4" height="16" rx="1" />
+            <rect x="14" y="4" width="4" height="16" rx="1" />
+        </svg>
+    </button>
+
+    <script src="../Seasonal%20Effects/seasonal-effects.js"></script>
+  <script>
+    (function () {
+      var c = document.getElementById('grid-bg');
+      var S = 80, W = window.innerWidth, H = Math.max(document.body.scrollHeight, window.innerHeight * 3);
+      for (var r = 0; r <= Math.floor(H / S) + 2; r += 4) {
+        for (var col = 0; col <= Math.floor(W / S); col += 4) {
+          var x = col * S, y = r * S;
+          var lat = (38.5 + 2.5 * (1 - y / H)).toFixed(2);
+          var lng = (45.5 + 5.0 * (x / W)).toFixed(2);
+          var el = document.createElement('span');
+          el.className = 'coord-label';
+          el.textContent = (col % 8 === 0) ? lat + '°N' : lng + '°E';
+          el.style.left = (x + 3) + 'px'; el.style.top = (y + 3) + 'px';
+          c.appendChild(el);
+        }
+      }
+    })();
+
+    /* SCROLL TO TOP + SEASONAL EFFECTS TOGGLE */
+    document.addEventListener('DOMContentLoaded', function () {
+
+      const btn = document.getElementById('scrollTop');
+      const toggle = document.getElementById('seasonToggle');
+
+      const reduceMotion = matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+
+      // SCROLL TO TOP
+      if (btn) {
+        btn.addEventListener('click', function () {
+          window.scrollTo({
+            top: 0,
+            behavior: reduceMotion ? 'auto' : 'smooth'
+          });
+        });
+      }
+
+      // SEASONAL EFFECTS
+      const effects = window.seasonalEffects;
+
+      if (toggle && effects && effects.root) {
+
+        toggle.addEventListener('click', function () {
+
+          const paused = effects.root.classList.toggle('se-paused');
+
+          toggle.classList.toggle('is-paused', paused);
+          toggle.setAttribute('aria-pressed', String(paused));
+
+          toggle.setAttribute(
+            'aria-label',
+            paused
+              ? 'Attiva effetti stagionali'
+              : 'Disattiva effetti stagionali'
+          );
+
+          toggle.title = paused
+            ? 'Attiva effetti stagionali'
+            : 'Disattiva effetti stagionali';
+
+          toggle.innerHTML = paused
+            ? `<svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+             <path d="m8 5 12 7-12 7V5z"/>
+           </svg>`
+            : `<svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+             <rect x="6" y="4" width="4" height="16" rx="1"/>
+             <rect x="14" y="4" width="4" height="16" rx="1"/>
+           </svg>`;
+        });
+
+      } else if (toggle) {
+        toggle.style.display = 'none';
+      }
+
+      // VISIBILITY
+      function updateButtons() {
+        const visible = window.scrollY > 400;
+
+        if (btn) btn.classList.toggle('visible', visible);
+        if (toggle) toggle.classList.toggle('visible', visible);
+      }
+
+      window.addEventListener('scroll', updateButtons, {
+        passive: true
+      });
+
+      updateButtons();
+
+    });
+
+  </script>
+
 </body>
 
 </html>

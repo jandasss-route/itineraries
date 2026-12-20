@@ -408,10 +408,21 @@
       background: transparent;
     }
 
-    .item-season.autumn { color: var(--season-autumn); }
-    .item-season.winter { color: var(--season-winter); }
-    .item-season.spring { color: var(--season-spring); }
-    .item-season.summer { color: var(--season-summer); }
+    .item-season.autumn {
+      color: var(--season-autumn);
+    }
+
+    .item-season.winter {
+      color: var(--season-winter);
+    }
+
+    .item-season.spring {
+      color: var(--season-spring);
+    }
+
+    .item-season.summer {
+      color: var(--season-summer);
+    }
 
     .item-title {
       font-family: var(--font-mono);
@@ -665,6 +676,60 @@
         height: 44px;
       }
     }
+
+    /* ----- SEASONAL EFFECTS TOGGLE ----- */
+    .season-toggle {
+      position: fixed;
+      bottom: 32px;
+      right: 96px;
+      z-index: 100;
+      width: 52px;
+      height: 52px;
+
+      background: #211B14;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 0;
+
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity .25s, transform .25s, background .2s;
+    }
+
+    .season-toggle.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .season-toggle:hover {
+      background: var(--accent);
+      color: #17130F;
+    }
+
+    .season-toggle svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .season-toggle.is-paused {
+      opacity: .65;
+    }
+
+    @media (max-width: 540px) {
+      .season-toggle {
+        bottom: 20px;
+        right: 76px;
+        width: 44px;
+        height: 44px;
+      }
+    }
   </style>
 </head>
 
@@ -845,33 +910,30 @@
 
 
         <!-- BEOGRAD NYE -->
-      <a class="itinerary-item"
-         href="Serbia - New Years eve/index.html"
-         target="_blank"
-         rel="noopener">
-        <div class="item-inner">
-          <span class="item-index">06</span>
-          <div>
-            <div class="item-meta">
-              <span class="item-tag">[BRUTALISM · NYE]</span>
-              <span class="item-date">DEC 30, 2025 – JAN 2, 2026</span>
-              <span class="item-season winter">WINTER</span>
+        <a class="itinerary-item" href="Serbia - New Years eve/index.html" target="_blank" rel="noopener">
+          <div class="item-inner">
+            <span class="item-index">06</span>
+            <div>
+              <div class="item-meta">
+                <span class="item-tag">[BRUTALISM · NYE]</span>
+                <span class="item-date">DEC 30, 2025 – JAN 2, 2026</span>
+                <span class="item-season winter">WINTER</span>
+              </div>
+              <div class="item-title">BEOGRAD:<br>NEW YEAR'S EVE</div>
+              <div class="item-desc">
+                Novi Beograd · Genex Tower · Eastern City Gate ·
+                Zemun · Sava Promenada fireworks at midnight.
+              </div>
             </div>
-            <div class="item-title">BEOGRAD:<br>NEW YEAR'S EVE</div>
-            <div class="item-desc">
-              Novi Beograd · Genex Tower · Eastern City Gate ·
-              Zemun · Sava Promenada fireworks at midnight.
+            <div class="item-right">
+              <span class="item-arrow">→</span>
+              <span class="item-preset">
+                <span class="dot dot-violet"></span>
+                ENCOUNTER
+              </span>
             </div>
           </div>
-          <div class="item-right">
-            <span class="item-arrow">→</span>
-            <span class="item-preset">
-              <span class="dot dot-violet"></span>
-              ENCOUNTER
-            </span>
-          </div>
-        </div>
-      </a>
+        </a>
 
 
         <!-- AZERBAIGIAN
@@ -1008,6 +1070,15 @@
         <path d="M10 15V5M10 5L5 10M10 5L15 10" stroke="var(--bg)" stroke-width="2" stroke-linecap="square" />
       </svg>
     </button>
+    <!-- PAUSE ANIMATION -->
+    <button class="season-toggle" id="seasonToggle" type="button" aria-label="Disattiva effetti stagionali"
+      aria-pressed="false" title="Disattiva effetti stagionali">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round">
+        <rect x="6" y="4" width="4" height="16" rx="1" />
+        <rect x="14" y="4" width="4" height="16" rx="1" />
+      </svg>
+    </button>
   </div><!-- /page -->
 
   <script>
@@ -1066,14 +1137,75 @@
     /*  scroll-to-top visibility  */
     (function () {
       const btn = document.getElementById('scrollTop');
-      if (!btn) return;
-      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      btn.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      const toggle = document.getElementById('seasonToggle');
+
+      const reduceMotion = matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+
+      // Scroll to top
+      if (btn) {
+        btn.addEventListener('click', function () {
+          window.scrollTo({
+            top: 0,
+            behavior: reduceMotion ? 'auto' : 'smooth'
+          });
+        });
+      }
+
+      // Seasonal effects toggle
+      const effects = window.seasonalEffects;
+
+      if (toggle && effects && effects.root) {
+        toggle.addEventListener('click', function () {
+          const paused = effects.root.classList.toggle('se-paused');
+
+          toggle.classList.toggle('is-paused', paused);
+
+          toggle.setAttribute('aria-pressed', String(paused));
+
+          toggle.setAttribute(
+            'aria-label',
+            paused
+              ? 'Attiva effetti stagionali'
+              : 'Disattiva effetti stagionali'
+          );
+
+          toggle.title = paused
+            ? 'Attiva effetti stagionali'
+            : 'Disattiva effetti stagionali';
+
+          // Pause icon / Play icon
+          toggle.innerHTML = paused
+            ? `<svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+             <path d="m8 5 12 7-12 7V5z"/>
+           </svg>`
+            : `<svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+             <rect x="6" y="4" width="4" height="16" rx="1"/>
+             <rect x="14" y="4" width="4" height="16" rx="1"/>
+           </svg>`;
+        });
+      } else if (toggle) {
+        toggle.style.display = 'none';
+      }
+
+      // Visibility
+      function updateButtons() {
+        const visible = window.scrollY > 400;
+
+        if (btn) btn.classList.toggle('visible', visible);
+        if (toggle) toggle.classList.toggle('visible', visible);
+      }
+
+      window.addEventListener('scroll', updateButtons, {
+        passive: true
       });
-      window.addEventListener('scroll', function () {
-        btn.classList.toggle('visible', window.scrollY > 400);
-      }, { passive: true });
+
+      updateButtons();
     })();
   </script>
 
