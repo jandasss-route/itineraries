@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;overflow-x:hidden;--scale:.75;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
 :root{
   --page-bg:#111315;
   --page-accent:#E5A93C;
@@ -19,6 +19,7 @@ html{scroll-behavior:smooth;overflow-x:hidden;--scale:.75;}
   --font-mono:'Space Mono',monospace;
 }
 body{background:var(--page-bg);color:var(--page-text);font-family:var(--font-mono);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+body{display:flex;flex-direction:column;align-items:center;gap:32px;padding:40px 0 80px;}
 .grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
 .grid-bg::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,var(--grid-line) 0px,var(--grid-line) 1px,transparent 1px,transparent 80px);}
 .grid-bg::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,var(--grid-line) 0px,var(--grid-line) 1px,transparent 1px,transparent 80px);}
@@ -32,11 +33,9 @@ body{background:var(--page-bg);color:var(--page-text);font-family:var(--font-mon
 .header-date{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--page-muted);margin-top:4px;}
 .header-divider{position:relative;z-index:10;max-width:900px;margin:0 auto 48px;padding:0 24px;}
 .header-divider-line{width:100%;height:1px;background:var(--page-accent);opacity:.2;}
-.gallery{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:40px;padding:0 0 80px;}
-/* frame = real scaled box in layout (no horizontal overflow); wrap = 1080px slide scaled inside it */
-.slide-frame{position:relative;width:calc(1080px * var(--scale));height:calc(1350px * var(--scale));overflow:hidden;flex-shrink:0;box-shadow:0 0 0 1px rgba(229, 169, 60,.1),0 32px 80px rgba(0,0,0,.5);}
-.slide-wrap{position:absolute;top:0;left:0;width:1080px;height:1350px;transform:scale(var(--scale));transform-origin:top left;}
-.slide-number{position:relative;z-index:1;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--page-muted);opacity:.6;width:calc(1080px * var(--scale));text-align:left;margin-bottom:-28px;}
+.gallery{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:40px;padding:0 24px 80px;}
+.slide-wrap{--card-max:min(860px,calc(100vw - 48px));--scale:calc(var(--card-max)/1080px);width:1080px;height:1350px;transform:scale(var(--scale));transform-origin:top center;margin-bottom:calc(1350px * var(--scale) - 1350px);box-shadow:0 0 0 1px rgba(229, 169, 60,.1),0 32px 80px rgba(0,0,0,.5);border-radius:2px;overflow:hidden;flex-shrink:0;}
+.slide-number{position:relative;z-index:1;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--page-muted);opacity:.6;width:min(860px,calc(100vw - 48px));text-align:left;padding:0 4px;margin-bottom:-32px;}
 .site-footer{position:relative;z-index:10;max-width:900px;margin:0 auto;padding:32px 24px 48px;border-top:1px solid rgba(229, 169, 60,.12);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
 .footer-brand{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--page-muted);opacity:.6;}
 .footer-ig{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--page-muted);opacity:.5;text-decoration:none;}
@@ -657,31 +656,19 @@ button:not(:disabled):hover{outline:3px solid rgba(255,255,255,0.85);outline-off
     </svg>
   </button>
 <script>
-/* 1. scale: unitless number, computed here (no reliance on CSS length/length division) */
-(function(){
-  var root=document.documentElement;
-  function fit(){
-    var w=Math.min(860,document.documentElement.clientWidth-48);
-    root.style.setProperty('--scale',(Math.max(w,240)/1080).toFixed(4));
-  }
-  fit();
-  window.addEventListener('resize',fit);
-})();
-/* 2. wrap every slide: label + frame(wrap(slide)) */
+/* wrap every slide in a scaled card (Modello A) */
 (function(){
   var g=document.getElementById('gallery');
+  if (!g) return;
   var slides=g.querySelectorAll('.slide');
   slides.forEach(function(s,i){
     var lbl=document.createElement('div');
     lbl.className='slide-number';
     lbl.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
-    var frame=document.createElement('div');
-    frame.className='slide-frame';
+    g.insertBefore(lbl,s);
     var wrap=document.createElement('div');
     wrap.className='slide-wrap';
-    s.parentNode.insertBefore(lbl,s);
-    s.parentNode.insertBefore(frame,s);
-    frame.appendChild(wrap);
+    s.parentNode.insertBefore(wrap,s);
     wrap.appendChild(s);
   });
 })();

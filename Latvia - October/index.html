@@ -637,6 +637,23 @@ body{background:var(--page-bg)!important;}
   </button>
   <script src="../Seasonal%20Effects/seasonal-effects.js"></script>
   <script>
+    /* ?? inject slide number labels before each .slide-wrap ?? */
+    (function () {
+      const gallery = document.getElementById('gallery');
+      if (!gallery) return;
+      const slides = gallery.querySelectorAll('.slide');
+      slides.forEach((slide, i) => {
+        const label = document.createElement('div');
+        label.className = 'slide-number';
+        label.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+        gallery.insertBefore(label, slide);
+        const wrap = document.createElement('div');
+        wrap.className = 'slide-wrap';
+        slide.parentNode.insertBefore(wrap, slide);
+        wrap.appendChild(slide);
+      });
+    })();
+
     /* SCROLL TO TOP + SEASONAL EFFECTS TOGGLE */
     function _initSeasonUi() {
       const btn = document.getElementById('scrollTop');
