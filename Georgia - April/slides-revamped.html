@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEORGIA: SOVIET TRACES & CAUCASUS — JANDASSS.ROUTE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;700&family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap"
+        rel="stylesheet">
+    <style>
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        :root {
+            --page-bg: #2B1320;
+            --bg2: #3A1C29;
+            --page-accent: #C81E3C;
+            --accent2: #F4EEE0;
+            --page-text: #F4EEE0;
+            --page-muted: #B9A4AC;
+            --grid-line: rgba(244, 238, 224, .05);
+            --grid-coord: rgba(244, 238, 224, .15);
+            --font-mono: 'Space Mono', monospace;
+        }
+        body {
+            background: var(--page-bg);
+            color: var(--page-text);
+            font-family: var(--font-mono);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        button:not(:disabled):hover {
+            outline: 3px solid rgba(255, 255, 255, 0.85);
+            outline-offset: 0px;
+        }    
+    </style>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #2B1320;
+            color: var(--page-text);
+            font-family: var(--font-mono);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+            padding: 40px 0 80px;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── PRESET 09 — GEORGIA / TRAVEL BOOK (custom, Holland DNA) ──
+     Brand skeleton (bracket tags, Space Mono + Inter, 1px borders)
+     + travel-book DNA: bordeaux vineyard base, 3-band Georgia flag strip
+     (white / red / white), paper cream, Fraunces italic titles, Caveat 700
+     hand notes (variable rotation, brush underlines, sand/red alternating),
+     passport stamps, boarding-pass stub, washi-taped photos, hand day
+     numbers, doodles. */
+        .slide {
+            width: 1080px;
+            height: 1350px;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            --bg: #2B1320;
+            /* bordeaux vineyard */
+            --bg2: #af0850;
+            --text: #F4EEE0;
+            /* paper cream */
+            --text-muted: #B9A4AC;
+            --accent: #C81E3C;
+            /* flag red */
+            --accent2: #F4EEE0;
+            /* flag white */
+            --flag-blue: #F4EEE0;
+            --sand: #E2B23A;
+            --paper: #F4EEE0;
+            --ink: #2A1520;
+            background-color: var(--bg);
+            background-image: radial-gradient(rgba(244, 238, 224, .05) 1px, transparent 1px);
+            background-size: 8px 8px;
+        }
+
+        /* flag strip: Georgia signature, 10px at the very top edge (outside safe area) */
+        .flag {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            display: flex;
+            z-index: 5;
+        }
+
+        .flag i {
+            flex: 1;
+        }
+
+        .flag i:nth-child(1) {
+            background: var(--flag-blue);
+        }
+
+        .flag i:nth-child(2) {
+            background: var(--accent);
+        }
+
+        .flag i:nth-child(3) {
+            background: var(--accent2);
+        }
+
+        .safe {
+            position: absolute;
+            top: 96px;
+            left: 72px;
+            right: 72px;
+            bottom: 96px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tag {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--accent2);
+        }
+
+        .tag-inverted {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--text);
+            border: 1px solid var(--text);
+            background-color: var(--accent);
+            display: inline-block;
+            padding: 6px 16px;
+        }
+
+        .tag.red {
+            color: var(--accent);
+        }
+
+        .tag-inverted.red {
+            background-color: var(--accent);
+        }
+
+        .counter {
+            font-size: 22px;
+            color: var(--text-muted);
+            letter-spacing: .1em;
+        }
+
+        .counter-inverted {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            color: var(--text);
+            background-color: var(--bg);
+            border: 1px solid var(--text);
+            padding-left: 1%;
+            padding-right: 1%;
+        }
+
+        .divider {
+            border-top: 1px solid rgba(244, 238, 224, .25);
+        }
+
+        .divider-strong {
+            border-top: 2px solid var(--text);
+        }
+
+        .data-text {
+            font-size: 24px;
+            letter-spacing: .08em;
+            color: var(--text-muted);
+        }
+
+        .body-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 30px;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        .body-text strong {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .title-display {
+            font-family: 'Fraunces', Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 108px;
+            line-height: 1.02;
+            color: var(--text);
+            letter-spacing: -.01em;
+        }
+
+        .title-medium {
+            font-family: 'Fraunces', Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 72px;
+            line-height: 1.05;
+            color: var(--text);
+        }
+
+        .day-num {
+            /* handwritten day number */
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: 96px;
+            line-height: 1;
+        }
+
+        .hand {
+            /* handwritten margin note, max 1 per slide */
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: 52px;
+            line-height: 1.1;
+            color: var(--sand);
+            transform: rotate(-3.5deg);
+        }
+
+        .hand.alt {
+            color: var(--accent);
+            transform: rotate(2.5deg);
+        }
+
+        .hand .u {
+            background: linear-gradient(transparent 55%, rgba(226, 178, 58, .32) 55%, rgba(226, 178, 58, .32) 88%, transparent 88%);
+            padding: 0 4px;
+        }
+
+        .hand.alt .u {
+            background: linear-gradient(transparent 55%, rgba(200, 30, 60, .28) 55%, rgba(200, 30, 60, .28) 88%, transparent 88%);
+        }
+
+        /* ----- DAY LIST (slide 02) ----- */
+        .day-list {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .day-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(244, 238, 224, .16);
+            align-items: baseline;
+        }
+
+        .day-row:first-child {
+            border-top: 1px solid rgba(244, 238, 224, .16);
+        }
+
+        .day-date {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .day-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 24px;
+            line-height: 1.35;
+            color: var(--text);
+        }
+
+        .day-text strong {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* ── TRAVEL-BOOK ELEMENTS ── */
+        .stamp {
+            /* passport-style stamp, structured: double ring + dashed inner ring */
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            position: relative;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--accent2);
+            border: 4px solid var(--accent2);
+            border-radius: 50%;
+            width: 340px;
+            height: 340px;
+            padding: 0;
+            flex-shrink: 0;
+            text-align: center;
+            transform: rotate(-8deg);
+            opacity: .92;
+            line-height: 1.25;
+        }
+
+        .stamp::before {
+            /* inner dashed ring */
+            content: '';
+            position: absolute;
+            inset: 9px;
+            border: 2px dashed currentColor;
+            border-radius: 50%;
+            opacity: .65;
+            pointer-events: none;
+        }
+
+        .stamp .s-top,
+        .stamp .s-bot {
+            font-size: 16px;
+            white-space: nowrap;
+        }
+
+        .stamp .s-big {
+            font-size: 64px;
+        }
+
+        .stamp .s-mid {
+            font-size: 20px;
+        }
+
+        .stamp .s-date {
+            font-size: 20px;
+        }
+
+        .stamp.red {
+            color: var(--accent);
+            border-color: var(--accent);
+            transform: rotate(6deg);
+        }
+
+        .tape {
+            /* washi tape */
+            position: absolute;
+            width: 180px;
+            height: 44px;
+            background: rgba(244, 238, 224, .3);
+            border-left: 2px dashed rgba(244, 238, 224, .4);
+            border-right: 2px dashed rgba(244, 238, 224, .4);
+            z-index: 4;
+        }
+
+        .tape.red {
+            background: rgba(200, 30, 60, .45);
+        }
+
+        .tape.sand {
+            background: rgba(226, 178, 58, .35);
+        }
+
+        /* sand tape — warm mustard with bordeaux */
+        /* full-bleed photo, old-itinerary style (cover + gobustan) */
+        .photo-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: #3A1C29;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .foto1 {
+            background-image: url('img/foto1.jpg');
+        }
+
+        .foto2 {
+            background-image: url('img/foto2.jpg');
+        }
+
+        .foto3 {
+            background-image: url('img/foto3.jpg');
+        }
+
+        .foto4 {
+            background-image: url('img/foto4.jpg');
+        }
+
+        .foto5 {
+            background-image: url('img/foto5.jpg');
+        }
+
+        .foto6 {
+            background-image: url('img/foto6.jpg');
+        }
+
+        .foto7 {
+            background-image: url('img/foto7.jpg');
+        }
+
+        .qrcode {
+            background-image: url('img/qrcode.png');
+        }
+
+        /* taped photo: real photo with paper border, not a bg bleed */
+        .photo-card {
+            position: relative;
+            background: var(--paper);
+            padding: 14px 14px 44px;
+            box-shadow: 8px 8px 24px rgba(0, 0, 0, .45);
+        }
+
+        .photo-card .ph {
+            background-color: #3A1C29;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(29, 42, 48, .45);
+            font-family: 'Space Mono', monospace;
+            font-size: 22px;
+            letter-spacing: .2em;
+        }
+
+        .photo-card .cap {
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-weight: 600;
+            font-size: 34px;
+            color: var(--ink);
+            transform: rotate(-1deg);
+        }
+
+        .ticket {
+            /* boarding-pass stub */
+            background: var(--paper);
+            color: var(--ink);
+            display: flex;
+            align-items: stretch;
+            box-shadow: 8px 8px 0 rgba(226, 178, 58, .9);
+            transform: rotate(1.5deg);
+        }
+
+        .ticket .t-main {
+            padding: 22px 26px;
+            font-family: 'Inter', sans-serif;
+            font-size: 27px;
+            line-height: 1.5;
+        }
+
+        .ticket .t-side {
+            border-left: 3px dashed var(--ink);
+            padding: 14px 14px;
+            font-family: 'Space Mono', monospace;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            writing-mode: vertical-rl;
+        }
+
+        .postage {
+            position: relative;
+            display: inline-block;
+            padding: 10px;
+            background: var(--paper);
+            background-clip: padding-box;
+            border: 9px dotted var(--paper);
+            /* bordo dentellato */
+            transform: rotate(-3deg);
+            margin-right: 90px;
+            filter: drop-shadow(5px 5px 0 rgba(0, 0, 0, .35));
+        }
+
+        .postage .p-art {
+            display: block;
+            width: 180px;
+            height: 216px;
+            outline: 2px solid var(--ink);
+            /* filetto interno */
+            outline-offset: 0;
+        }
+
+        .postmark {
+            position: absolute;
+            top: 90px;
+            left: 100px;
+            width: 190px;
+            height: 190px;
+            border: 3px solid rgba(244, 238, 224, .9);
+            border-radius: 50%;
+            background: rgba(43, 19, 32, .55);
+            color: rgba(244, 238, 224, .95);
+            font-family: 'Space Mono', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(9deg);
+            z-index: 3;
+        }
+
+        .postmark .waves {
+            display: block;
+            width: 150px;
+            height: 16px;
+            margin: 6px 0;
+            border-top: 3px solid rgba(244, 238, 224, .85);
+            border-bottom: 3px solid rgba(244, 238, 224, .85);
+        }
+
+        .menu {
+            /* price list like a café menu */
+            background: rgba(244, 238, 224, .07);
+            border: 1px solid rgba(244, 238, 224, .25);
+            padding: 24px 28px;
+            font-family: 'Inter', sans-serif;
+            font-size: 28px;
+        }
+
+        .menu .m-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .menu .dots {
+            flex: 1;
+            border-bottom: 1px dotted rgba(244, 238, 224, .35);
+        }
+
+        .price-circle {
+            /* circled price, hand feel */
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: 44px;
+            color: var(--accent);
+            border: 3px solid var(--accent);
+            border-radius: 50% 46% 52% 48%;
+            padding: 0 14px;
+            transform: rotate(-4deg);
+            line-height: 1.5;
+        }
+
+        .price-circle.green {
+            color: var(--accent2);
+            border-color: var(--accent2);
+        }
+
+        .doodle {
+            color: var(--sand);
+        }
+    </style>
+</head>
+
+<body data-season="spring">
+
+    <!-- SLIDE 01 — COVER -->
+        <div class="slide" id="slide-01">
+            <div class="flag"><i></i><i></i><i></i></div>
+            <div class="photo-bg foto1" style="height:100%;"></div>
+            <div style="position:absolute;bottom:0;left:0;right:0;height:920px;
+background:linear-gradient(to top,#2B1320 55%,rgba(43,19,32,.75) 80%,transparent);">
+            </div>
+            <div class="safe">
+                <div class="row">
+                    <span class="tag-inverted">[SOVIET · READ]</span>
+                    <span class="counter">01 / 10</span>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;">
+                    <div
+                        style="font-family:'Space Mono',monospace;font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);">
+                        Sakartvelo
+                    </div>
+                    <div class="title-display" style="font-size:96px;">Soviet Traces &amp; Caucasus</div>
+                    <div class="hand">soviet <span class="u">traces</span> on every corner →</div>
+                    <div
+                        style="font-family:'Inter',sans-serif;font-size:30px;color:var(--text-muted);margin-top:6px;">
+                        Tbilisi · Didgori · Kakheti · Gudauri · 8 days · Apr 2027
+                    </div>
+                </div>
+                <div style="margin-top:40px;">
+                    <div class="divider-strong"></div>
+                    <div class="row" style="margin-top:16px;">
+                        <span class="data-text">MXP → TBS · 07:00</span>
+                        <span class="data-text">~€690–1,220 / PERSON</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 02 — ROUTE -->
+        <div class="slide" id="slide-02">
+            <div class="flag"><i></i><i></i><i></i></div>
+            <div class="safe" style="gap:24px;">
+                <div class="row">
+                    <span class="tag">[ROUTE]</span>
+                    <span class="counter">02 / 10</span>
+                </div>
+                <div style="display:flex;align-items:baseline;gap:20px;">
+                    <span class="day-num" style="color:var(--accent);">8</span>
+                    <span class="title-medium">days · one base in Tbilisi</span>
+                </div>
+                <div class="divider"></div>
+                <div class="day-list">
+                    <div class="day-row">
+                        <div class="day-date">Thu 08 Apr</div>
+                        <div class="day-text"><strong>Land TBS 13:10</strong> · Abanotubani · first dinner</div>
+                    </div>
+                    <div class="day-row">
+                        <div class="day-date">Fri 09</div>
+                        <div class="day-text">Printing House Museum · Kartlis Deda · Sameba · <strong>Dezerter Bazaar</strong></div>
+                    </div>
+                    <div class="day-row">
+                        <div class="day-date">Sat 10</div>
+                        <div class="day-text"><strong>Soviet Tbilisi</strong>: Bank of Georgia · Skybridge · Chronicles of Georgia</div>
+                    </div>
+                    <div class="day-row">
+                        <div class="day-date">Sun 11</div>
+                        <div class="day-text"><strong>Didgori</strong> Battle Memorial</div>
+                    </div>
+                    <div class="day-row">
+                        <div class="day-date">Mon 12</div>
+                        <div class="day-text"><strong>Dashbashi</strong> Canyon · Diamond Bridge</div>
+                    </div>
+                    <div class="day-row">
+                        <div class="day-date">Tue 13</div>
+                        <div class="day-text"><strong>Kakheti</strong>: Peace sculpture · Sighnaghi</div>
+                    </div>
+                    <div class="day-row">
+                        <div class="day-date">Wed 14</div>
+                        <div class="day-text"><strong>Military Road</strong>: Ananuri · Friendship Monument · Kazbegi if open</div>
+                    </div>
+                    <div class="day-row">
+                        <div class="day-date">Thu 15</div>
+                        <div class="day-text">Free morning · <strong>TBS 14:10 → MXP 16:45</strong></div>
+                    </div>
+                </div>
+                <div class="hand alt" style="align-self:flex-end;">mountain days depend on weather — order can
+                    change
+                </div>
+                <div>
+                    <div class="divider-strong"></div>
+                    <div class="data-text" style="margin-top:14px;">1 BASE · 7 NIGHTS · 4 DAY TRIPS</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 03 — SOVIET TBILISI -->
+        <div class="slide" id="slide-03">
+            <div class="flag"><i></i><i></i><i></i></div>
+            <div class="safe">
+                <div class="row">
+                    <span class="tag">[BRUTALISM · DAY 03]</span>
+                    <span class="counter">03 / 10</span>
+                </div>
+                <div style="display:flex;justify-content:center;margin-top:24px;">
+                    <div class="photo-card" style="width:700px;transform:rotate(1deg);">
+                        <div class="ph foto2" style="height:380px;"></div>
+                        <div class="cap">Chronicles of Georgia</div>
+                        <div class="tape red" style="top:-20px;left:70px;transform:rotate(-7deg);"></div>
+                        <div class="tape" style="top:-18px;right:60px;transform:rotate(4deg);"></div>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:baseline;gap:20px;margin-top:30px;">
+                    <span class="day-num" style="color:var(--accent2);">03</span>
+                    <span class="title-medium">Tbilisi Brutalist</span>
+                </div>
+                <div class="hand" style="margin:8px 0 0 8px;">the <span class="u">chronicles</span> look best late
+                    afternoon</div>
+                <div class="body-text" style="margin-top:18px;flex:1;">
+                    <strong>Bank of Georgia HQ</strong>, the former Ministry of Highway
+                    Construction (1975): interlocking concrete <br>
+                    <strong>Nutsubidze Skybridge</strong>: an inhabited housing complex —
+                    look from outside, never enter private areas. <br>
+                    <strong>Chronicles of
+                        Georgia</strong>: Tsereteli's 16 pillars, up to 35 m high, begun 1985
+                    and never finished.
+                </div>
+                <div>
+                    <div class="divider"></div>
+                    <div class="row" style="margin-top:14px;">
+                        <span class="data-text">SAT APR 10</span>
+                        <span class="data-text">SKYBRIDGE: LOOK FROM OUTSIDE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 04 — UNDERGROUND & MOSAICS -->
+        <div class="slide" id="slide-04">
+            <div class="flag"><i></i><i></i><i></i></div>
+            <div class="photo-bg foto3" style="height:820px;"></div>
+            <div style="position:absolute;top:0;left:0;right:0;height: 1670px;
+background:linear-gradient(to top,#2B1320 58%,rgba(43,19,32,.4) 78%,transparent);">
+            </div>
+            <div class="safe">
+                <div class="row">
+                    <span class="tag-inverted">[MOSAICS]</span>
+                    <span class="counter-inverted">04 / 10</span>
+                </div>
+                <div style="flex:2;"></div>
+                <div style="display:flex;align-items:baseline;gap:20px;">
+                    <span class="title-medium">Underground</span>
+                    <span class="day-num" style="color:var(--sand);">&amp;</span>
+                    <span class="title-medium">Mosaics</span>
+                </div>
+                <div class="body-text" style="margin-top:18px;flex:1;">
+                    The <strong>Underground Printing House Museum</strong>: a clandestine
+                    press hidden below ground in the early 1900s. Then <strong>Kartlis
+                        Deda</strong>, Narikala, Sameba and the mural at 61 Davit Aghmashenebeli
+                    Avenue. The mosaic <strong>Fire is in Good Hands</strong> sits on an
+                    operating site — view it from outside. End at <strong>Dezerter
+                        Bazaar</strong> for spices, cheese and dried fruit.
+                </div>
+                <div class="hand" style="align-self:flex-end;padding-bottom: 0.4em;">the bazaar is best <span
+                        class="u">in the morning</span></div>
+                <div>
+                    <div class="divider"></div>
+                    <div class="data-text" style="margin-top:14px;">FRI APR 9 · CASH FOR MARKET STALLS</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 05 — OUT OF TBILISI -->
+        <div class="slide" id="slide-05">
+            <div class="flag"><i></i><i></i><i></i></div>
+            <div class="safe">
+                <div class="row">
+                    <span class="tag">[DAY TRIPS]</span>
+                    <span class="counter">05 / 10</span>
+                </div>
+                <div style="display:flex;gap:36px;align-items:center;margin-top: 3.5em;">
+                    <div class="photo-card" style="width:420px;transform:rotate(-1.6deg);flex-shrink:0;">
+                        <div class="ph foto4" style="height:300px;"></div>
+                        <div class="cap">didgori memorial, 1121</div>
+                        <div class="tape" style="top:-18px;left:40px;transform:rotate(-8deg);"></div>
+                    </div>
+                    <div style="flex:1;">
+                        <div
+                            style="font-family:'Space Mono',monospace;font-size:26px;font-weight:700;letter-spacing:.08em;color:var(--accent2);">
+                            SUN APR 11 — DIDGORI BATTLE MEMORIAL</div>
+                        <div class="body-text" style="font-size:27px;margin-top:8px;">
+                            Hilltop memorial to the Battle of Didgori (1121), where David IV
+                            defeated the Seljuk army. Isolated, no practical public transport:
+                            hire a car or a driver and be back by evening.
+                        </div>
+                    </div>
+                </div>
+                <div class="divider" style="margin:24px 0;"></div>
+                <div style="display:flex;gap:36px;align-items:center; margin-top: 2.5em;">
+                    <div style="flex:1;">
+                        <div
+                            style="font-family:'Space Mono',monospace;font-size:26px;font-weight:700;letter-spacing:.08em;color:var(--accent2);">
+                            MON APR 12 — DASHBASHI CANYON</div>
+                        <div class="body-text" style="font-size:27px;margin-top:8px;">
+                            Gorge in the Tsalka region with a panoramic bridge known as Diamond
+                            Bridge. A full day with transfer and walking: check prices, hours
+                            and path conditions first, wear sturdy shoes.
+                        </div>
+                    </div>
+                </div>
+                <div class="hand alt" style="margin-top: 3em;align-self:flex-end;">opposite directions — <span
+                        class="u">one day</span> each</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 06 — KAKHETI -->
+        <div class="slide" id="slide-06">
+            <div class="flag"><i></i><i></i><i></i></div>
+            <div class="safe">
+                <div class="row">
+                    <span class="tag">[KAKHETI · DAY 06]</span>
+                    <span class="counter">06 / 10</span>
+                </div>
+                <div style="display:flex;justify-content:center;margin-top:5em;">
+                    <div class="photo-card" style="width:700px; height: 400px; transform:rotate(1deg);">
+                        <div class="ph foto5" style="height:340px;"></div>
+                        <div class="cap">sighnaghi, alazani valley</div>
+                        <div class="tape sand" style="top:-20px;left:70px;transform:rotate(-7deg);"></div>
+                        <div class="tape" style="top:-18px;right:60px;transform:rotate(4deg);"></div>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:baseline;gap:20px;margin-top:50px;">
+                    <span class="day-num" style="color:var(--sand);">06</span>
+                    <span class="title-medium">Peace &amp; Sighnaghi</span>
+                </div>
+
+                <div class="body-text" style="margin-top:18px;flex:1;">
+                    <strong>Peace</strong>, a sculpture attributed to Nugzar
+                    Manjaparashvili, stands near Nukriani on the way to Sighnaghi —
+                    confirm exact location and access before leaving. Then
+                    <strong>Sighnaghi</strong>, a hill town inside 18th-century walls above
+                    the Alazani valley. Add a tasting at a traditional winery and book
+                    ahead for a guided visit.
+                </div>
+                <div class="hand" style="margin-bottom: 2em; margin-left: 2.3em;">winery tasting — <span
+                        class="u">book</span> ahead</div>
+                <div>
+                    <div class="divider"></div>
+                    <div class="row" style="margin-top:14px;">
+                        <span class="data-text">TUE APR 13</span>
+                        <span class="data-text">CAR, DRIVER OR PRIVATE TOUR</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 07 — MILITARY ROAD -->
+        <div class="slide" id="slide-07">
+            <div class="flag"><i></i><i></i><i></i></div>
+            <div class="photo-bg foto6" style="height:820px;"></div>
+            <div style="position:absolute;top:0;left:0;right:0;height: 1670px;
+background:linear-gradient(to top,#2B1320 58%,rgba(43,19,32,.4) 78%,transparent);">
+            </div>
+            <div class="safe">
+                <div class="row">
+                    <span class="tag-inverted">[MILITARY ROAD]</span>
+                    <span class="counter-inverted">07 / 10</span>
+                </div>
+                <div style="flex:2;"></div>
+                <div style="display:flex;align-items:baseline;gap:20px;">
+                    <span class="day-num" style="color:var(--sand);">07</span>
+                    <span class="title-medium">Friendship Monument</span>
+                </div>
+                <div class="body-text" style="margin-top:18px;flex:1;">
+                    Leave early for <strong>Ananuri Fortress</strong>, then the
+                    <strong>Russia–Georgia Friendship Monument</strong> above Gudauri: a
+                    semicircular concrete structure with mosaic panels, built in 1983 for
+                    the 200th anniversary of the Treaty of Georgievsk. <strong>Kazbegi</strong>
+                    and Gergeti Trinity Church only if road, weather and time allow.
+                </div>
+                <div class="hand" style="align-self:flex-end;padding-bottom: 0.8em;">april snow can <span
+                        class="u">close</span> the road — plan B: Tbilisi day</div>
+                <div>
+                    <div class="divider"></div>
+                    <div class="data-text" style="margin-top:14px;">WED APR 14 · CHECK ROAD STATUS THE SAME DAY
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 08 — COOKING CLASS -->
+        <div class="slide" id="slide-08">
+            <div class="flag"><i></i><i></i><i></i></div>
+            <div class="safe">
+                <div class="row">
+                    <span class="tag">[LOCAL · TASTE]</span>
+                    <span class="counter">08 / 10</span>
+                </div>
+                <div style="display:flex;align-items:baseline;gap:20px;margin-top:20px;">
+                    <span class="day-num" style="color:var(--accent);">08</span>
+                    <span class="title-medium">Khinkali &amp; Khachapuri</span>
+                </div>
+                <div class="body-text" style="margin-top:20px;">
+                    A hands-on class: fold <strong>khinkali</strong>, large dumplings
+                    traditionally filled with meat and broth, and shape
+                    <strong>khachapuri</strong>, the cheese-filled bread. The Adjaruli
+                    version is a boat with cheese, butter and an egg. Group classes run
+                    2–2.5 hours — check that both dishes are covered and the language of
+                    the class.
+                </div>
+                <div style="display:flex;gap:60px;align-items:center;margin-top:28px;flex:1;">
+                    <div class="postage">
+                        <svg class="p-art" viewBox="0 0 180 216" xmlns="http://www.w3.org/2000/svg">
+                            <!-- sfondo bordeaux -->
+                            <rect width="180" height="216" fill="#3A1C29" />
+                            <!-- piatto -->
+                            <circle cx="90" cy="104" r="62" fill="none" stroke="#F4EEE0" stroke-width="3"
+                                stroke-opacity=".5" />
+                            <circle cx="90" cy="104" r="50" fill="#F4EEE0" fill-opacity=".08" stroke="#F4EEE0"
+                                stroke-width="3" />
+                            <!-- khinkali -->
+                            <g transform="translate(46.8 62.2) scale(.72)" fill="none" stroke="#F4EEE0"
+                                stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M47 23C44 33 40 40 29 53C18 66 13 86 30 98C46 107 74 105 90 98C104 90 106 70 93 56C82 43 75 34 73 23" />
+                                <ellipse cx="60" cy="21" rx="14" ry="5" />
+                                <path d="M52 17C54 11 66 11 68 17" />
+                                <path d="M53 27C47 44 36 54 31 78" />
+                                <path d="M58 28C52 48 56 66 46 92" />
+                                <path d="M64 28C66 46 60 64 68 94" />
+                                <path d="M70 27C78 42 88 54 90 76" />
+                                <path d="M38 76C31 87 38 99 46 93C51 87 44 76 38 76Z" />
+                                <path d="M80 80C87 88 83 99 76 95C70 89 74 80 80 80Z" />
+                            </g>
+                            <!-- fasce bandiera: bianco / rosso / bianco -->
+                            <rect y="190" width="180" height="26" fill="#F4EEE0" />
+                            <rect y="198" width="180" height="9" fill="#C81E3C" />
+                            <rect y="207" width="180" height="9" fill="#F4EEE0" />
+                        </svg>
+                        <div class="postmark" style="margin-left: 3.2em;margin-top: -10.2em;">
+                            <span>tbilisi · ge</span>
+                            <span class="waves"></span>
+                            <span>08 apr 2027</span>
+                        </div>
+                    </div>
+                    <div class="menu" style="flex:1;">
+                        <div class="m-row"><span>cooking class · 2–2.5 h</span><span class="dots"></span><span
+                                class="price-circle" style="font-size:34px;">80–95 ₾</span></div>
+                        <div class="m-row"><span>churchkhela · stick</span><span class="dots"></span><span
+                                class="price-circle green">2 ₾</span></div>
+                        <div class="m-row"><span style="opacity:.6;">tklapi, small</span><span
+                                class="dots"></span><span class="price-circle" style="font-size:34px;">3 ₾</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="divider"></div>
+                    <div class="row" style="margin-top:14px;">
+                        <span class="data-text">BOOK AHEAD</span>
+                        <span class="data-text">80–95 ₾ CLASS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 09 — FIELD NOTES -->
+        <div class="slide" id="slide-09">
+            <div class="flag"><i></i><i></i><i></i></div>
+            <div class="safe" style="gap:28px;">
+                <div class="row">
+                    <span class="tag">[FIELD NOTES]</span>
+                    <span class="counter">09 / 10</span>
+                </div>
+                <div class="title-medium">Practical pages</div>
+                <div class="divider"></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;">
+                    <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                        <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">
+                            FLIGHT</div>
+                        <div class="body-text" style="font-size:26px;margin-top:8px;">MXP↔TBS · €147.48/pax · 07:00
+                            out · 14:10 back</div>
+                    </div>
+                    <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                        <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">ENTRY
+                        </div>
+                        <div class="body-text" style="font-size:26px;margin-top:8px;">Visa-free, IT passport · up to
+                            1 year · verify rules</div>
+                    </div>
+                    <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                        <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">
+                            INSURANCE</div>
+                        <div class="body-text" style="font-size:26px;margin-top:8px;">Health + accident · min.
+                            30,000 GEL · mandatory</div>
+                    </div>
+                    <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                        <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">
+                            CURRENCY</div>
+                        <div class="body-text" style="font-size:26px;margin-top:8px;">GEL (lari) · cards in town ·
+                            cash for markets</div>
+                    </div>
+                    <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                        <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">
+                            TRANSIT</div>
+                        <div class="body-text" style="font-size:26px;margin-top:8px;">Metro + bus 1 GEL / 90 min ·
+                            Yandex Go / Bolt</div>
+                    </div>
+                    <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                        <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">
+                            WEATHER</div>
+                        <div class="body-text" style="font-size:26px;margin-top:8px;">City mild, rain likely · snow
+                            above Gudauri · layers + waterproof</div>
+                    </div>
+                </div>
+                <div class="hand" style="align-self:flex-end;">save every stop <span class="u">offline</span> —
+                    georgian + english</div>
+                <div class="divider-strong"></div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10 — BUDGET + MAP -->
+        <div class="slide" id="slide-10">
+            <div class="flag"><i></i><i></i><i></i></div>
+            <div class="safe" style="gap:16px;">
+                <div class="row">
+                    <span class="tag">[BUDGET · MAP]</span>
+                    <span class="counter">10 / 10</span>
+                </div>
+                <div>
+                    <div class="title-medium">8-day breakdown</div>
+                    <div
+                        style="font-family:'Inter',sans-serif;font-size:22px;color:var(--text-muted);letter-spacing:.04em;margin-top:8px;">
+                        Per person · only the flight is a confirmed price
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="row body-text" style="font-size:24px;"><span>Flight A/R</span><strong>€
+                            147.48</strong></div>
+                    <div class="row body-text" style="font-size:24px;"><span>Accommodation, 7 nights</span><strong>€
+                            175–350</strong></div>
+                    <div class="row body-text" style="font-size:24px;"><span>Food &amp; drinks</span><strong>€
+                            140–220</strong></div>
+                    <div class="row body-text" style="font-size:24px;"><span>Urban transport &amp;
+                            taxi</span><strong>€ 25–55</strong></div>
+                    <div class="row body-text" style="font-size:24px;"><span>Cooking class</span><strong>€
+                            27–40</strong></div>
+                    <div class="row body-text" style="font-size:24px;"><span>Entries &amp; small
+                            expenses</span><strong>€ 25–60</strong></div>
+                    <div class="row body-text" style="font-size:24px;"><span>Day trips (car or
+                            driver)</span><strong>€ 150–350+</strong></div>
+                </div>
+                <div class="divider-strong"></div>
+                <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content: end;">
+                    <svg class="hand-arrow" width="110" height="70" viewBox="0 0 110 70" fill="none"
+                        style="color:var(--sand);">
+                        <path d="M6 60 C 34 40, 66 30, 96 22" stroke="currentColor" stroke-width="4"
+                            stroke-linecap="round" fill="none" />
+                        <path d="M96 22 l -16 -2 M96 22 l -5 15" stroke="currentColor" stroke-width="4"
+                            stroke-linecap="round" fill="none" />
+                    </svg>
+                    <span class="price-circle" style="font-size:56px;transform:rotate(-2deg);">€690–1,220</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:48px;margin-top:8px;">
+                    <div class="photo-card" style="transform:rotate(-2deg);flex-shrink:0;">
+                        <div class="ph qrcode" style="width:240px;height:240px;"></div>
+                        <div class="cap">scan me → maps</div>
+                        <div class="tape"
+                            style="width:70px;height:34px;top:-16px;left:18px;transform:rotate(-8deg);"></div>
+                        <div class="tape sand"
+                            style="width:70px;height:34px;top:-16px;right:18px;transform:rotate(8deg);"></div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:20px;flex:1;align-items:flex-start;">
+                        <div class="stamp" style="width:250px;height:250px;margin-left: 5em;">
+                            <span class="s-top">★ sakartvelo ★</span>
+                            <span class="s-big" style="font-size:48px;">TBS</span>
+                            <span class="s-mid">soviet traces</span>
+                            <span class="s-date">08 apr 2027</span>
+                            <span class="s-bot">✈ tbilisi intl</span>
+                            <span>immigration</span>
+                        </div>
+                        <div class="divider" style="width:100%;"></div>
+                        <div class="body-text" style="font-size:24px;opacity:.8;">
+                            Day trips are the big variable: rent a car with friends or driver.
+                        </div>
+                        <div
+                            style="font-family:'Space Mono',monospace;font-size:22px;font-weight:700;letter-spacing:.1em;color:var(--text-muted);">
+                            @jandasss.route
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+</body>
+
+</html>
