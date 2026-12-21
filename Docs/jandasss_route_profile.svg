@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <rect width="1080" height="1080" fill="#060608"/>
+  <path d="M260 320 H205 V760 H260" fill="none" stroke="#F4F4F5" stroke-width="34" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M820 320 H875 V760 H820" fill="none" stroke="#F4F4F5" stroke-width="34" stroke-linecap="square" stroke-linejoin="miter"/>
+  <text x="540" y="650" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="365" font-weight="700" letter-spacing="-22" fill="#F4F4F5">JR</text>
+</svg>

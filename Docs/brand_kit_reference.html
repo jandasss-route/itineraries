@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flexible Modern Explorer — Brand Kit Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0A0A0C;
+    color: #F4F4F5;
+    font-family: 'Inter', sans-serif;
+    padding: 48px 32px;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    margin-bottom: 64px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #2A2A2E;
+  }
+  .site-header h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    color: #8A8E92;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .site-header h2 {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  .site-header p {
+    font-size: 14px;
+    color: #8A8E92;
+    line-height: 1.6;
+    max-width: 640px;
+  }
+
+  /* ── SECTION ── */
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #8A8E92;
+    margin-bottom: 32px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #1E1E22;
+  }
+
+  /* ── SPACING REFERENCE ── */
+  .spacing-section { margin-bottom: 80px; }
+  .spacing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .spacing-item {
+    border: 1px solid #2A2A2E;
+    padding: 16px;
+  }
+  .spacing-bar-wrap { background: #1A1A1E; height: 8px; margin-bottom: 12px; }
+  .spacing-bar { height: 8px; background: #444; }
+  .spacing-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: #F4F4F5;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .spacing-value { font-family: 'Space Mono', monospace; font-size: 11px; color: #8A8E92; }
+
+  /* ── PRESET GRID ── */
+  .presets-section { margin-bottom: 80px; }
+  .presets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  /* ── PRESET CARD ── */
+  .preset-card { border: 1px solid #2A2A2E; }
+  .preset-preview {
+    height: 200px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .preset-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    border: 1px solid;
+    display: inline-block;
+    padding: 3px 8px;
+  }
+  .preset-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    line-height: 1.05;
+  }
+  .preset-subtitle { font-size: 12px; opacity: .6; margin-top: 4px; }
+  .preset-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .preset-info { padding: 20px; background: #111315; }
+  .preset-info-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .preset-info-scope { font-size: 12px; color: #8A8E92; margin-bottom: 16px; line-height: 1.5; }
+
+  .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+  .swatch-group { display: flex; flex-direction: column; gap: 5px; align-items: center; }
+  .swatch { width: 32px; height: 32px; border: 1px solid rgba(255,255,255,.08); }
+  .swatch-hex { font-family: 'Space Mono', monospace; font-size: 8px; color: #8A8E92; }
+
+  /* ── SLIDE TEMPLATES ── */
+  .templates-section { margin-bottom: 80px; }
+
+  .template-group { margin-bottom: 56px; }
+  .template-group-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #8A8E92;
+    margin-bottom: 20px;
+  }
+  .template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  /* ── SLIDE MOCKUP ── */
+  /* Proporzione 4:5 = 1080:1350 ≈ 0.8. Su 240px wide → 300px tall */
+  .slide {
+    width: 100%;
+    aspect-ratio: 4/5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+    border: 1px solid rgba(255,255,255,.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .slide-top { display: flex; flex-direction: column; gap: 8px; }
+  .slide-bottom { display: flex; flex-direction: column; gap: 8px; }
+  .slide-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+
+  .s-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    border: 1px solid;
+    display: inline-block;
+    padding: 2px 6px;
+    width: fit-content;
+  }
+  .s-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    opacity: .5;
+  }
+  .s-title {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    line-height: 1.05;
+  }
+  .s-subtitle { font-size: 10px; opacity: .6; letter-spacing: .04em; }
+  .s-body { font-size: 9px; line-height: 1.6; opacity: .8; }
+  .s-divider { height: 1px; width: 100%; opacity: .25; }
+  .s-data {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    opacity: .7;
+  }
+  .s-photo-placeholder {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: .15;
+    border: 1px dashed;
+    margin: 8px 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .s-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    flex: 1;
+  }
+  .s-grid-cell {
+    border: 1px solid;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .s-grid-label { font-family: 'Space Mono', monospace; font-size: 7px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .5; }
+  .s-grid-val { font-family: 'Space Mono', monospace; font-size: 9px; font-weight: 700; }
+  .s-cta {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border: 1px solid;
+    padding: 6px 10px;
+    display: inline-block;
+    width: fit-content;
+  }
+  .slide-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .1em;
+    color: #8A8E92;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* ── TYPOGRAPHY REFERENCE ── */
+  .type-section { margin-bottom: 80px; }
+  .type-row {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid #1E1E22;
+  }
+  .type-meta { font-family: 'Space Mono', monospace; font-size: 10px; color: #8A8E92; width: 140px; flex-shrink: 0; }
+  .type-sample { flex: 1; }
+  .t-display { font-family: 'Space Mono', monospace; font-size: 48px; font-weight: 700; text-transform: uppercase; line-height: 1; letter-spacing: .04em; }
+  .t-section { font-family: 'Space Mono', monospace; font-size: 28px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .t-data { font-family: 'Space Mono', monospace; font-size: 18px; font-weight: 700; }
+  .t-body { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; }
+  .t-meta-s { font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+
+  /* ── RULES BOX ── */
+  .rules-section { margin-bottom: 80px; }
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 600px) { .rules-grid { grid-template-columns: 1fr; } }
+  .rule-box { border: 1px solid #2A2A2E; padding: 20px; }
+  .rule-box-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .rule-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .rule-list li { font-size: 12px; color: #C0C0C6; line-height: 1.5; padding-left: 16px; position: relative; }
+  .rule-list li::before { content: '—'; position: absolute; left: 0; color: #555; }
+
+  .footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid #2A2A2E;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #555;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <h1>Brand Kit Reference — V2.2</h1>
+  <h2>Flexible Modern<br>Explorer</h2>
+  <p>Riferimento visivo per la produzione di caroselli social (Instagram &amp; TikTok). Formato master 1080×1350 px · 7 preset cromatici · 8 template slide.</p>
+</header>
+
+<!-- ── 1. SPACING ── -->
+<section class="spacing-section">
+  <div class="section-label">01 — Sistema di spaziatura · Unità base 8 px</div>
+  <div class="spacing-grid">
+    <div class="spacing-item">
+      <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:8px"></div></div>
+      <div class="spacing-name">gap-elements</div>
+      <div class="spacing-value">16 px — tra elementi stesso blocco</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:24px"></div></div>
+      <div class="spacing-name">padding-box</div>
+      <div class="spacing-value">24 px — padding interno box e field note</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:48px"></div></div>
+      <div class="spacing-name">gap-blocks</div>
+      <div class="spacing-value">48 px — tra blocchi principali</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:72px"></div></div>
+      <div class="spacing-name">margin-lateral</div>
+      <div class="spacing-value">72 px — margine laterale master</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:96px"></div></div>
+      <div class="spacing-name">margin-safe-area</div>
+      <div class="spacing-value">96 px — margine sup/inf safe area</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:100%; background:#333"></div></div>
+      <div class="spacing-name">border</div>
+      <div class="spacing-value">1 px — bordo box e divider</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 2. PRESET ── -->
+<section class="presets-section">
+  <div class="section-label">02 — 7 Preset cromatici</div>
+  <div class="presets-grid">
+
+    <!-- P01 -->
+    <div class="preset-card">
+      <div class="preset-preview" style="background:#111315;">
+        <div>
+          <div class="preset-tag" style="color:#52B788;border-color:#52B788;">[HOUSING ESTATE]</div>
+        </div>
+        <div>
+          <div class="preset-title" style="color:#F4F4F5;">NOWA HUTA<br>KRAKÓW</div>
+          <div class="preset-subtitle" style="color:#F4F4F5;">50.0647° N, 20.0600° E</div>
+        </div>
+        <div class="preset-number" style="color:#52B788;">PRESET 01 / 07</div>
+      </div>
+      <div class="preset-info">
+        <div class="preset-info-name" style="color:#52B788;">01 — Cold / Urban / Brutalist</div>
+        <div class="preset-info-scope">Europa dell'Est, architettura sovietica, complessi residenziali, mete invernali</div>
+        <div class="swatches">
+          <div class="swatch-group"><div class="swatch" style="background:#111315;"></div><div class="swatch-hex">#111315</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#F4F4F5;"></div><div class="swatch-hex">#F4F4F5</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#52B788;"></div><div class="swatch-hex">#52B788</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#2D6A4F;"></div><div class="swatch-hex">#2D6A4F</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P02 -->
+    <div class="preset-card">
+      <div class="preset-preview" style="background:#111315;">
+        <div>
+          <div class="preset-tag" style="color:#E07A5F;border-color:#E07A5F;">[MERCATO STORICO]</div>
+        </div>
+        <div>
+          <div class="preset-title" style="color:#F4F4F5;">FERMO<br>MARCHE</div>
+          <div class="preset-subtitle" style="color:#F4F4F5;">43.1609° N, 13.7154° E</div>
+        </div>
+        <div class="preset-number" style="color:#E07A5F;">PRESET 02 / 07</div>
+      </div>
+      <div class="preset-info">
+        <div class="preset-info-name" style="color:#E07A5F;">02 — Warm / Sunny / Heritage</div>
+        <div class="preset-info-scope">Città storiche, mercati popolari, mete calde e mediterranee</div>
+        <div class="swatches">
+          <div class="swatch-group"><div class="swatch" style="background:#111315;"></div><div class="swatch-hex">#111315</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#F4F4F5;"></div><div class="swatch-hex">#F4F4F5</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#E07A5F;"></div><div class="swatch-hex">#E07A5F</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#D00000;"></div><div class="swatch-hex">#D00000</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P03 -->
+    <div class="preset-card">
+      <div class="preset-preview" style="background:#111315;">
+        <div>
+          <div class="preset-tag" style="color:#E5A93C;border-color:#E5A93C;">[RAIL ROUTE]</div>
+        </div>
+        <div>
+          <div class="preset-title" style="color:#F4F4F5;">MILANO<br>CENTRALE</div>
+          <div class="preset-subtitle" style="color:#F4F4F5;">45.4854° N, 9.2045° E</div>
+        </div>
+        <div class="preset-number" style="color:#E5A93C;">PRESET 03 / 07</div>
+      </div>
+      <div class="preset-info">
+        <div class="preset-info-name" style="color:#E5A93C;">03 — Neutral Industrial</div>
+        <div class="preset-info-scope">Hub urbani, trasporti, rotte ferroviarie, stazioni</div>
+        <div class="swatches">
+          <div class="swatch-group"><div class="swatch" style="background:#111315;"></div><div class="swatch-hex">#111315</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#F4F4F5;"></div><div class="swatch-hex">#F4F4F5</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#E5A93C;"></div><div class="swatch-hex">#E5A93C</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#8D99AE;"></div><div class="swatch-hex">#8D99AE</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P04 -->
+    <div class="preset-card">
+      <div class="preset-preview" style="background:#0F0C08;">
+        <div>
+          <div class="preset-tag" style="color:#C8924A;border-color:#C8924A;">[HERITAGE ROUTE]</div>
+        </div>
+        <div>
+          <div class="preset-title" style="color:#F4F0E8;">PETRA<br>GIORDANIA</div>
+          <div class="preset-subtitle" style="color:#F4F0E8;">30.3285° N, 35.4444° E</div>
+        </div>
+        <div class="preset-number" style="color:#C8924A;">PRESET 04 / 07</div>
+      </div>
+      <div class="preset-info">
+        <div class="preset-info-name" style="color:#C8924A;">04 — Arid / Dust / Sacred</div>
+        <div class="preset-info-scope">Medio Oriente, penisola arabica, rotte desertiche, città antiche</div>
+        <div class="swatches">
+          <div class="swatch-group"><div class="swatch" style="background:#0F0C08;"></div><div class="swatch-hex">#0F0C08</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#F4F0E8;"></div><div class="swatch-hex">#F4F0E8</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#C8924A;"></div><div class="swatch-hex">#C8924A</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#8A4A1C;"></div><div class="swatch-hex">#8A4A1C</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P05 -->
+    <div class="preset-card">
+      <div class="preset-preview" style="background:#0A0E14;">
+        <div>
+          <div class="preset-tag" style="color:#3FA8D4;border-color:#3FA8D4;">[URBAN GRID]</div>
+        </div>
+        <div>
+          <div class="preset-title" style="color:#E8F0F4;">KOWLOON<br>HONG KONG</div>
+          <div class="preset-subtitle" style="color:#E8F0F4;">22.3193° N, 114.1694° E</div>
+        </div>
+        <div class="preset-number" style="color:#3FA8D4;">PRESET 05 / 07</div>
+      </div>
+      <div class="preset-info">
+        <div class="preset-info-name" style="color:#3FA8D4;">05 — Neon / Dense / East</div>
+        <div class="preset-info-scope">Asia Orientale: Tokyo, Seoul, Hong Kong, Shanghai, Taipei</div>
+        <div class="swatches">
+          <div class="swatch-group"><div class="swatch" style="background:#0A0E14;"></div><div class="swatch-hex">#0A0E14</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#E8F0F4;"></div><div class="swatch-hex">#E8F0F4</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#3FA8D4;"></div><div class="swatch-hex">#3FA8D4</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#D43F6A;"></div><div class="swatch-hex">#D43F6A</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P06 -->
+    <div class="preset-card">
+      <div class="preset-preview" style="background:#060608;">
+        <div>
+          <div class="preset-tag" style="color:#A084E8;border-color:#A084E8;">[NIGHT MODE]</div>
+        </div>
+        <div>
+          <div class="preset-title" style="color:#E8E4F4;">BERLIN<br>AFTER DARK</div>
+          <div class="preset-subtitle" style="color:#E8E4F4;">52.5200° N, 13.4050° E</div>
+        </div>
+        <div class="preset-number" style="color:#A084E8;">PRESET 06 / 07</div>
+      </div>
+      <div class="preset-info">
+        <div class="preset-info-name" style="color:#A084E8;">06 — Night / Underground / Electric</div>
+        <div class="preset-info-scope">Vita notturna, locali, architettura illuminata — qualsiasi città</div>
+        <div class="swatches">
+          <div class="swatch-group"><div class="swatch" style="background:#060608;"></div><div class="swatch-hex">#060608</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#E8E4F4;"></div><div class="swatch-hex">#E8E4F4</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#A084E8;"></div><div class="swatch-hex">#A084E8</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#E84084;"></div><div class="swatch-hex">#E84084</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P07 -->
+    <div class="preset-card">
+      <div class="preset-preview" style="background:#071210;">
+        <div>
+          <div class="preset-tag" style="color:#2EC4A0;border-color:#2EC4A0;">[COASTAL]</div>
+        </div>
+        <div>
+          <div class="preset-title" style="color:#E8F4F0;">HỘI AN<br>VIETNAM</div>
+          <div class="preset-subtitle" style="color:#E8F4F0;">15.8800° N, 108.3380° E</div>
+        </div>
+        <div class="preset-number" style="color:#2EC4A0;">PRESET 07 / 07</div>
+      </div>
+      <div class="preset-info">
+        <div class="preset-info-name" style="color:#2EC4A0;">07 — Humid / Lush / Coastal</div>
+        <div class="preset-info-scope">Southeast Asia: Vietnam, Indonesia, Tailandia, Filippine, Sri Lanka</div>
+        <div class="swatches">
+          <div class="swatch-group"><div class="swatch" style="background:#071210;"></div><div class="swatch-hex">#071210</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#E8F4F0;"></div><div class="swatch-hex">#E8F4F0</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#2EC4A0;"></div><div class="swatch-hex">#2EC4A0</div></div>
+          <div class="swatch-group"><div class="swatch" style="background:#E8A030;"></div><div class="swatch-hex">#E8A030</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 3. SLIDE TEMPLATES (su P01 come esempio) ── -->
+<section class="templates-section">
+  <div class="section-label">03 — 8 Template slide · Esempio su Preset 01 Cold/Urban</div>
+
+  <div class="template-grid">
+
+    <!-- A: COVER -->
+    <div>
+      <div class="slide" style="background:#111315;">
+        <div class="slide-top">
+          <span class="s-tag" style="color:#52B788;border-color:#52B788;">[HOUSING ESTATE]</span>
+          <div class="s-num" style="color:#F4F4F5;">SLIDE 01 / 08</div>
+        </div>
+        <div class="slide-mid">
+          <div class="s-title" style="color:#F4F4F5;">NOWA HUTA<br>KRAKÓW</div>
+          <div class="s-subtitle" style="color:#F4F4F5;">Europa dell'Est · Polonia · Nov 2024</div>
+        </div>
+        <div class="slide-bottom">
+          <div class="s-divider" style="background:#52B788;"></div>
+          <div class="s-data" style="color:#52B788;">50.0647° N · 20.0600° E</div>
+        </div>
+      </div>
+      <div class="slide-name">A — Cover</div>
+    </div>
+
+    <!-- B: CONTEXT/ROUTE -->
+    <div>
+      <div class="slide" style="background:#111315;">
+        <div class="slide-top">
+          <span class="s-tag" style="color:#52B788;border-color:#52B788;">[ROTTA]</span>
+          <div class="s-num" style="color:#F4F4F5;">SLIDE 02 / 08</div>
+        </div>
+        <div class="slide-mid">
+          <div class="s-data" style="color:#52B788;">MILANO → KRAKÓW</div>
+          <div class="s-divider" style="background:#52B788;"></div>
+          <div class="s-body" style="color:#F4F4F5;">IC 5224 · 14h 20min<br>Partenza 08:41 · Arrivo 23:01<br>~ €45 seconda classe</div>
+          <div style="height:1px;background:#2A2A2E;margin:8px 0;"></div>
+          <div class="s-body" style="color:#F4F4F5;">3 giorni · 2 soste · 1 deviazione</div>
+        </div>
+        <div class="slide-bottom">
+          <div class="s-data" style="color:#52B788;">DAY 01 — DAY 03</div>
+        </div>
+      </div>
+      <div class="slide-name">B — Context / Route</div>
+    </div>
+
+    <!-- C: SPOTLIGHT -->
+    <div>
+      <div class="slide" style="background:#111315;">
+        <div class="slide-top">
+          <span class="s-tag" style="color:#52B788;border-color:#52B788;">[ARCHITETTURA]</span>
+          <div class="s-num" style="color:#F4F4F5;">SLIDE 03 / 08</div>
+        </div>
+        <div class="s-photo-placeholder" style="border-color:#52B788;color:#52B788;">FOTO LUOGO</div>
+        <div class="slide-bottom">
+          <div class="s-title" style="color:#F4F4F5;font-size:14px;">PLAC CENTRALNY</div>
+          <div class="s-body" style="color:#F4F4F5;">Cuore geometrico del quartiere operaio. Costruito 1949–1956 su progetto socialista. <strong>Alta Renascimento</strong> rivisitato in chiave stalinista.</div>
+          <div class="s-divider" style="background:#2A2A2E;"></div>
+          <div class="s-data" style="color:#52B788;">TRAM 10 · 15 min dal centro</div>
+        </div>
+      </div>
+      <div class="slide-name">C — Spotlight luogo</div>
+    </div>
+
+    <!-- D: ARCHITECTURE -->
+    <div>
+      <div class="slide" style="background:#111315;">
+        <div class="slide-top">
+          <span class="s-tag" style="color:#52B788;border-color:#52B788;">[DETAIL]</span>
+          <div class="s-num" style="color:#F4F4F5;">SLIDE 04 / 08</div>
+        </div>
+        <div class="s-photo-placeholder" style="border-color:#52B788;color:#52B788;flex:1;">FOTO ARCHITETTURA</div>
+        <div class="slide-bottom">
+          <div class="s-data" style="color:#52B788;">1949 — KOSC. WUJEK</div>
+          <div class="s-body" style="color:#F4F4F5;">Acciaio Nowa Huta: 40.000 operai, produzione record 1974.</div>
+        </div>
+      </div>
+      <div class="slide-name">D — Architecture</div>
+    </div>
+
+    <!-- E: LOCAL EXPERIENCE -->
+    <div>
+      <div class="slide" style="background:#111315;">
+        <div class="slide-top">
+          <span class="s-tag" style="color:#52B788;border-color:#52B788;">[LOCAL]</span>
+          <div class="s-num" style="color:#F4F4F5;">SLIDE 05 / 08</div>
+        </div>
+        <div class="slide-mid">
+          <div class="s-title" style="color:#F4F4F5;font-size:14px;">BAR MLECZNY<br>KOMBINAT</div>
+          <div class="s-body" style="color:#F4F4F5;">Mensa operaia sopravvissuta. Menu fisso: barszcz + pierogi + kompot. <strong>Pranzo completo ~12 PLN</strong>. Aperto lun–ven 08:00–16:00.</div>
+        </div>
+        <div class="slide-bottom">
+          <div class="s-divider" style="background:#2A2A2E;"></div>
+          <div class="s-data" style="color:#52B788;">UL. ZAMENHOFFA 1 · KRAKÓW</div>
+        </div>
+      </div>
+      <div class="slide-name">E — Local Experience</div>
+    </div>
+
+    <!-- F: FIELD NOTES -->
+    <div>
+      <div class="slide" style="background:#111315;">
+        <div class="slide-top">
+          <span class="s-tag" style="color:#52B788;border-color:#52B788;">[FIELD NOTES]</span>
+          <div class="s-num" style="color:#F4F4F5;">SLIDE 06 / 08</div>
+        </div>
+        <div class="s-grid" style="margin-top:16px;">
+          <div class="s-grid-cell" style="border-color:#2A2A2E;">
+            <div class="s-grid-label" style="color:#52B788;">TRASPORTI</div>
+            <div class="s-grid-val" style="color:#F4F4F5;">Tram 4, 10<br>Bus 502</div>
+          </div>
+          <div class="s-grid-cell" style="border-color:#2A2A2E;">
+            <div class="s-grid-label" style="color:#52B788;">METEO</div>
+            <div class="s-grid-val" style="color:#F4F4F5;">2–8°C<br>Nov–Dic</div>
+          </div>
+          <div class="s-grid-cell" style="border-color:#2A2A2E;">
+            <div class="s-grid-label" style="color:#52B788;">PAGAMENTI</div>
+            <div class="s-grid-val" style="color:#F4F4F5;">PLN<br>Card OK</div>
+          </div>
+          <div class="s-grid-cell" style="border-color:#2A2A2E;">
+            <div class="s-grid-label" style="color:#52B788;">APP</div>
+            <div class="s-grid-val" style="color:#F4F4F5;">Jakdojade<br>Google Maps</div>
+          </div>
+        </div>
+        <div class="slide-bottom" style="margin-top:16px;">
+          <div class="s-data" style="color:#52B788;">LINGUA: POLACCO · VALUTA: PLN</div>
+        </div>
+      </div>
+      <div class="slide-name">F — Field Notes</div>
+    </div>
+
+    <!-- G: BUDGET/CHOICE -->
+    <div>
+      <div class="slide" style="background:#111315;">
+        <div class="slide-top">
+          <span class="s-tag" style="color:#52B788;border-color:#52B788;">[BUDGET]</span>
+          <div class="s-num" style="color:#F4F4F5;">SLIDE 07 / 08</div>
+        </div>
+        <div class="slide-mid">
+          <div class="s-data" style="color:#52B788;">3 GIORNI / 2 NOTTI</div>
+          <div class="s-divider" style="background:#2A2A2E;"></div>
+          <div class="s-body" style="color:#F4F4F5;"><strong>Treno</strong> ~ €45<br><strong>Alloggio</strong> ~ €35/notte<br><strong>Vitto</strong> ~ €15/giorno<br><strong>Trasporti locali</strong> ~ €8</div>
+          <div class="s-divider" style="background:#52B788;"></div>
+          <div class="s-data" style="color:#F4F4F5;">TOTALE STIMATO ~ €138</div>
+        </div>
+      </div>
+      <div class="slide-name">G — Budget / Choice</div>
+    </div>
+
+    <!-- H: CTA -->
+    <div>
+      <div class="slide" style="background:#111315;">
+        <div class="slide-top">
+          <span class="s-tag" style="color:#52B788;border-color:#52B788;">[AZIONE]</span>
+          <div class="s-num" style="color:#F4F4F5;">SLIDE 08 / 08</div>
+        </div>
+        <div class="slide-mid">
+          <div class="s-title" style="color:#F4F4F5;font-size:16px;">SALVA<br>L'ITINERARIO</div>
+          <div class="s-body" style="color:#F4F4F5;">Mappa interattiva con tutti i punti, orari e coordinate. Aggiornata prima della partenza.</div>
+        </div>
+        <div class="slide-bottom">
+          <div class="s-cta" style="color:#52B788;border-color:#52B788;">APRI LA MAPPA →</div>
+          <div class="s-data" style="color:#8A8E92;margin-top:8px;">FLEXIBLE MODERN EXPLORER</div>
+        </div>
+      </div>
+      <div class="slide-name">H — CTA / Map</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 4. TIPOGRAFIA ── -->
+<section class="type-section">
+  <div class="section-label">04 — Sistema tipografico</div>
+  <div class="type-row">
+    <div class="type-meta">DISPLAY<br>Space Mono Bold<br>ALL CAPS · 72px</div>
+    <div class="type-sample"><div class="t-display" style="color:#F4F4F5;">TOKYO</div></div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta">SECTION<br>Space Mono Bold<br>ALL CAPS · 40px</div>
+    <div class="type-sample"><div class="t-section" style="color:#F4F4F5;">SHINJUKU DISTRICT</div></div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta">DATA<br>Space Mono Bold<br>18px</div>
+    <div class="type-sample"><div class="t-data" style="color:#52B788;">IC 5224 · 08:41 → 23:01 · ~ €45</div></div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta">BODY<br>Inter Regular<br>min 20pt (24px)</div>
+    <div class="type-sample"><div class="t-body" style="color:#F4F4F5;">Costruito nel 1949 su progetto socialista, il quartiere ospitava 100.000 operai. Architettura <strong>Alto Rinascimento</strong> rivisitata in chiave stalinista.</div></div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta">META<br>Space Mono Bold<br>12px · tracking +.14em</div>
+    <div class="type-sample"><div class="t-meta-s" style="color:#8A8E92;">SLIDE 03 / 08 · [ARCHITETTURA]</div></div>
+  </div>
+</section>
+
+<!-- ── 5. REGOLE CHIAVE ── -->
+<section class="rules-section">
+  <div class="section-label">05 — Regole operative chiave</div>
+  <div class="rules-grid">
+    <div class="rule-box">
+      <div class="rule-box-title" style="color:#F4F4F5;">DO</div>
+      <ul class="rule-list">
+        <li>Griglie, bordi sottili 1px e gerarchie nette</li>
+        <li>ALL CAPS per titoli e macro-elementi</li>
+        <li>Dati concreti: prezzi, orari, linee, coordinate</li>
+        <li>Box squadrati, angoli retti, nessun bordo arrotondato</li>
+        <li>1 solo preset per carosello</li>
+        <li>Fotografia urbana reale e strutturata</li>
+        <li>Tag in [PARENTESI QUADRE]</li>
+        <li>Spazio vuoto ≥20% dell'area utile verticale</li>
+      </ul>
+    </div>
+    <div class="rule-box">
+      <div class="rule-box-title" style="color:#F4F4F5;">DON'T</div>
+      <ul class="rule-list">
+        <li>Emoji di qualsiasi tipo</li>
+        <li>UI pills / badge arrotondati con sfondo pieno</li>
+        <li>Aggettivi fioriti o introduzioni generiche</li>
+        <li>Stock photo patinate o non contestuali</li>
+        <li>Mescolare accent di preset diversi</li>
+        <li>Testo body sotto 20pt nella resa mobile</li>
+        <li>Dati non verificati senza indicazione esplicita</li>
+        <li>Contenuto compresso: se non entra, si taglia</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  Flexible Modern Explorer · Brand Kit V2.2 · Uso interno produzione caroselli social
+</footer>
+
+</body>
+</html>
