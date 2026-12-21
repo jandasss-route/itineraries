@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAZAKHSTAN &amp; KYRGYZSTAN: STEPPES &amp; SUMMITS — JANDASSS.ROUTE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;700&family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --page-bg: #101826;
+            --bg2: #1A2434;
+            --page-accent: #1BA7C8;
+            --accent2: #E81C3D;
+            --page-text: #F4EEE0;
+            --page-muted: #96A2B6;
+            --grid-line: rgba(244, 238, 224, .05);
+            --grid-coord: rgba(244, 238, 224, .15);
+            --font-mono: 'Space Mono', monospace;
+        }
+
+        body {
+            background: var(--page-bg);
+            color: var(--page-text);
+            font-family: var(--font-mono);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .grid-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(90deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 80px);
+        }
+
+        .grid-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(0deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 80px);
+        }
+
+        .coord-label {
+            position: absolute;
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: var(--grid-coord);
+            letter-spacing: .08em;
+            user-select: none;
+            pointer-events: none;
+            opacity: .5;
+        }
+
+        .site-header {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .back-link {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--page-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color .15s;
+            white-space: nowrap;
+        }
+
+        .back-link:hover {
+            color: var(--page-accent);
+        }
+
+        .back-link::before {
+            content: '←';
+            font-size: 14px;
+        }
+
+        .header-meta {
+            text-align: right;
+        }
+
+        .header-title {
+            font-family: var(--font-mono);
+            font-size: clamp(13px, 2vw, 16px);
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--page-accent);
+            line-height: 1.3;
+        }
+
+        .header-date {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: .08em;
+            color: var(--page-muted);
+            margin-top: 4px;
+        }
+
+        .header-divider {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto 48px;
+            padding: 0 24px;
+        }
+
+        .header-divider-line {
+            width: 100%;
+            height: 1px;
+            background: var(--page-accent);
+            opacity: .2;
+        }
+
+        .gallery {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding: 0 24px 80px;
+        }
+
+        .slide-wrap {
+            --card-max: min(860px, calc(100vw - 48px));
+            --scale: calc(var(--card-max) / 1080px);
+            width: 1080px;
+            height: 1350px;
+            transform: scale(var(--scale));
+            transform-origin: top center;
+            margin-bottom: calc(1350px * var(--scale) - 1350px);
+            box-shadow: 0 0 0 1px rgba(244, 238, 224, .12), 0 32px 80px rgba(0, 0, 0, .5);
+            border-radius: 2px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .slide-number {
+            position: relative;
+            z-index: 1;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--page-muted);
+            opacity: .5;
+            width: min(860px, calc(100vw - 48px));
+            text-align: left;
+            padding: 0 4px;
+            margin-bottom: -32px;
+        }
+
+        .site-footer {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 32px 24px 48px;
+            border-top: 1px solid rgba(244, 238, 224, .15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-brand {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--page-muted);
+            opacity: .5;
+        }
+
+        .footer-ig {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: .1em;
+            color: var(--page-muted);
+            opacity: .4;
+            text-decoration: none;
+        }
+
+        .footer-ig:hover {
+            opacity: .8;
+            color: var(--page-accent);
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 100;
+            width: 52px;
+            height: 52px;
+            background: var(--page-accent);
+            border: none;
+            border-radius: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s, transform .25s;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, .4);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-3px);
+        }
+
+        .scroll-top svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        @media(max-width:540px) {
+            .scroll-top {
+                bottom: 20px;
+                right: 20px;
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        /* ----- SEASONAL EFFECTS TOGGLE ----- */
+        .season-toggle {
+            position: fixed;
+            bottom: 32px;
+            right: 96px;
+            z-index: 100;
+            width: 52px;
+            height: 52px;
+
+            background: var(--bg2, #1A2434);
+            color: var(--page-accent, var(--accent, #1BA7C8));
+            border: 1px solid var(--page-accent, var(--accent, #1BA7C8));
+            border-radius: 0;
+
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(4px);
+            transition: opacity .25s, transform .25s;
+        }
+
+        .season-toggle.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .season-toggle:hover {
+            transform: translateY(-3px);
+            background: var(--bg2, #1A2434);
+            color: var(--page-accent, var(--accent, #1BA7C8));
+        }
+
+        .season-toggle svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .season-toggle.visible.is-paused {
+            opacity: .65;
+        }
+
+        .season-toggle.visible.is-paused:hover {
+            opacity: .65;
+        }
+
+        @media (max-width: 540px) {
+            .season-toggle {
+                bottom: 20px;
+                right: 76px;
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        button:not(:disabled):hover {
+            outline: 3px solid rgba(255, 255, 255, 0.85);
+            outline-offset: 0px;
+        }
+    </style>
+    <style>
+        /* SLIDES-CORE */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #101826;
+            color: var(--page-text);
+            font-family: var(--font-mono);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+            padding: 40px 0 80px;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── PRESET 10 — KAZAKHSTAN & KYRGYZSTAN / TRAVEL BOOK (custom, Georgia DNA) ──
+     Brand skeleton (bracket tags, Space Mono + Inter, 1px borders)
+     + travel-book DNA: steppe-night base, 2-country flag strip (KZ sky |
+     KG red, shared gold), paper cream, Fraunces italic titles, Caveat 700
+     hand notes (variable rotation, brush underlines, sand/red alternating),
+     passport stamps, washi-taped photos, hand day numbers. */
+        .slide {
+            width: 1080px;
+            height: 1350px;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            --bg: #101826;
+            --bg2: #1A2434;
+            --text: #F4EEE0;
+            --text-muted: #96A2B6;
+            --accent: #1BA7C8;
+            /* KZ sky = default */
+            --accent2: #E81C3D;
+            /* KG red */
+            --sand: #E2B23A;
+            --paper: #F4EEE0;
+            --ink: #101826;
+            background-color: var(--bg);
+            background-image: radial-gradient(rgba(244, 238, 224, .05) 1px, transparent 1px);
+            background-size: 8px 8px;
+        }
+
+        .slide.kz {
+            --accent: #1BA7C8;
+        }
+
+        .slide.kg {
+            --accent: #E81C3D;
+        }
+
+        /* flag strip: KZ | KG, 10px at the very top edge (outside safe area) */
+        .flag {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            display: flex;
+            z-index: 5;
+        }
+
+        .fset {
+            flex: 1;
+            display: flex;
+        }
+
+        .fset i {
+            flex: 1;
+        }
+
+        .fset--kz i:nth-child(1),
+        .fset--kz i:nth-child(3) {
+            background: #1BA7C8;
+        }
+
+        .fset--kz i:nth-child(2) {
+            background: #E2B23A;
+        }
+
+        .fset--kg i:nth-child(1),
+        .fset--kg i:nth-child(3) {
+            background: #E81C3D;
+        }
+
+        .fset--kg i:nth-child(2) {
+            background: #E2B23A;
+        }
+
+        .slide.flag-kz .flag .fset--kg {
+            display: none;
+        }
+
+        .slide.flag-kg .flag .fset--kz {
+            display: none;
+        }
+
+        /* nessun modifier = split KZ|KG 50/50 */
+
+        .safe {
+            position: absolute;
+            top: 96px;
+            left: 72px;
+            right: 72px;
+            bottom: 96px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tag {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .tag-inverted {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--text);
+            border: 1px solid var(--text);
+            background-color: var(--accent);
+            display: inline-block;
+            padding: 6px 16px;
+        }
+
+        .tag.red {
+            color: var(--accent);
+        }
+
+        .tag-inverted.red {
+            background-color: var(--accent);
+        }
+
+        .counter {
+            font-size: 22px;
+            color: var(--text-muted);
+            letter-spacing: .1em;
+        }
+
+        .counter-inverted {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            color: var(--text);
+            background-color: var(--bg);
+            border: 1px solid var(--text);
+            padding-left: 1%;
+            padding-right: 1%;
+        }
+
+        .divider {
+            border-top: 1px solid rgba(244, 238, 224, .25);
+        }
+
+        .divider-strong {
+            border-top: 2px solid var(--text);
+        }
+
+        .data-text {
+            font-size: 24px;
+            letter-spacing: .08em;
+            color: var(--text-muted);
+        }
+
+        .body-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 30px;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        .body-text strong {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .title-display {
+            font-family: 'Fraunces', Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 108px;
+            line-height: 1.02;
+            color: var(--text);
+            letter-spacing: -.01em;
+        }
+
+        .title-medium {
+            font-family: 'Fraunces', Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 72px;
+            line-height: 1.05;
+            color: var(--text);
+        }
+
+        .day-num {
+            /* handwritten day number */
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: 96px;
+            line-height: 1;
+        }
+
+        .hand {
+            /* handwritten margin note, max 1 per slide */
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: 52px;
+            line-height: 1.1;
+            color: var(--sand);
+            transform: rotate(-3.5deg);
+        }
+
+        .hand.alt {
+            color: var(--accent);
+            transform: rotate(2.5deg);
+        }
+
+        .hand .u {
+            background: linear-gradient(transparent 55%, rgba(226, 178, 58, .32) 55%, rgba(226, 178, 58, .32) 88%, transparent 88%);
+            padding: 0 4px;
+        }
+
+        .hand.alt .u {
+            background: linear-gradient(transparent 55%, color-mix(in srgb, currentColor 28%, transparent) 55%, color-mix(in srgb, currentColor 28%, transparent) 88%, transparent 88%);
+        }
+
+        /* ----- DAY LIST (slide 02) ----- */
+        .day-list {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .day-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(244, 238, 224, .16);
+            align-items: baseline;
+        }
+
+        .day-row:first-child {
+            border-top: 1px solid rgba(244, 238, 224, .16);
+        }
+
+        .day-date {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .day-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 24px;
+            line-height: 1.35;
+            color: var(--text);
+        }
+
+        .day-text strong {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* slide 02 densità: 11 righe */
+        #slide-02 .day-row {
+            padding: 12px 0;
+        }
+
+        #slide-02 .day-text {
+            font-size: 22px;
+        }
+
+        /* ── TRAVEL-BOOK ELEMENTS ── */
+        .stamp {
+            /* passport-style stamp, structured: double ring + dashed inner ring */
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            position: relative;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--accent2);
+            border: 4px solid var(--accent2);
+            border-radius: 50%;
+            width: 340px;
+            height: 340px;
+            padding: 0;
+            flex-shrink: 0;
+            text-align: center;
+            transform: rotate(-8deg);
+            opacity: .92;
+            line-height: 1.25;
+        }
+
+        .stamp::before {
+            /* inner dashed ring */
+            content: '';
+            position: absolute;
+            inset: 9px;
+            border: 2px dashed currentColor;
+            border-radius: 50%;
+            opacity: .65;
+            pointer-events: none;
+        }
+
+        .stamp .s-top,
+        .stamp .s-bot {
+            font-size: 16px;
+            white-space: nowrap;
+        }
+
+        .stamp .s-big {
+            font-size: 64px;
+        }
+
+        .stamp .s-mid {
+            font-size: 20px;
+        }
+
+        .stamp .s-date {
+            font-size: 20px;
+        }
+
+        .stamp.red {
+            color: var(--accent);
+            border-color: var(--accent);
+            transform: rotate(6deg);
+        }
+
+        .tape {
+            /* washi tape */
+            position: absolute;
+            width: 180px;
+            height: 44px;
+            background: rgba(244, 238, 224, .3);
+            border-left: 2px dashed rgba(244, 238, 224, .4);
+            border-right: 2px dashed rgba(244, 238, 224, .4);
+            z-index: 4;
+        }
+
+        .tape.red {
+            background: rgba(232, 28, 61, .45);
+        }
+
+        .tape.sand {
+            background: rgba(226, 178, 58, .35);
+        }
+
+        /* sand tape — warm mustard with steppe night */
+        /* full-bleed photo, old-itinerary style (cover + baikonur) */
+        .photo-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: #1A2434;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .foto1 {
+            background-image: url('img/foto1.jpg');
+        }
+
+        .foto2 {
+            background-image: url('img/foto2.jpg');
+        }
+
+        .foto3 {
+            background-image: url('img/foto3.jpg');
+        }
+
+        .foto4 {
+            background-image: url('img/foto4.jpg');
+        }
+
+        .foto5 {
+            background-image: url('img/foto5.jpg');
+        }
+
+        .foto6 {
+            background-image: url('img/foto6.jpg');
+        }
+
+        .foto7 {
+            background-image: url('img/foto7.jpg');
+        }
+
+        .foto8 {
+            background-image: url('img/foto8.jpg');
+        }
+
+        .qrcode {
+            background-image: url('img/qrcode.png');
+        }
+
+        /* taped photo: real photo with paper border, not a bg bleed */
+        .photo-card {
+            position: relative;
+            background: var(--paper);
+            padding: 14px 14px 44px;
+            box-shadow: 8px 8px 24px rgba(0, 0, 0, .45);
+        }
+
+        .photo-card .ph {
+            background-color: #1A2434;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(244, 238, 224, .45);
+            font-family: 'Space Mono', monospace;
+            font-size: 22px;
+            letter-spacing: .2em;
+        }
+
+        .photo-card .cap {
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-weight: 600;
+            font-size: 34px;
+            color: var(--ink);
+            transform: rotate(-1deg);
+        }
+
+        .menu {
+            /* price list like a café menu */
+            background: rgba(244, 238, 224, .07);
+            border: 1px solid rgba(244, 238, 224, .25);
+            padding: 24px 28px;
+            font-family: 'Inter', sans-serif;
+            font-size: 28px;
+        }
+
+        .menu .m-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .menu .dots {
+            flex: 1;
+            border-bottom: 1px dotted rgba(244, 238, 224, .35);
+        }
+
+        .price-circle {
+            /* circled price, hand feel */
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: 44px;
+            color: var(--accent);
+            border: 3px solid var(--accent);
+            border-radius: 50% 46% 52% 48%;
+            padding: 0 14px;
+            transform: rotate(-4deg);
+            line-height: 1.5;
+        }
+
+        .price-circle.green {
+            color: var(--accent2);
+            border-color: var(--accent2);
+        }
+
+        .doodle {
+            color: var(--sand);
+        }
+        </style>
+</head>
+
+<body data-season="autumn">
+    <div class="grid-bg" id="grid-bg">
+        <span class="coord-label" style="top:16px;left:16px;">45.96°N · 63.31°E</span>
+        <span class="coord-label" style="top:16px;right:16px;">KZ · KG</span>
+        <span class="coord-label" style="bottom:16px;left:16px;">JANDASSS.ROUTE</span>
+        <span class="coord-label" style="bottom:16px;right:16px;">STEPPES · 2027</span>
+    </div>
+
+    <header class="site-header">
+        <a class="back-link" href="../index.html">Back to routes</a>
+        <div class="header-meta">
+            <div class="header-title">KAZAKHSTAN &amp; KYRGYZSTAN: STEPPES &amp; SUMMITS</div>
+            <div class="header-date">ASTANA · BAIKONUR · ALMATY · BISKEK — SEP 16 → 26, 2027</div>
+        </div>
+    </header>
+    <div class="header-divider">
+        <div class="header-divider-line"></div>
+    </div>
+    <main class="gallery">
+        <div class="slide-number">// SLIDE 01 — COVER</div>
+        <div class="slide-wrap">
+            <div class="slide flag-kz" id="slide-01">
+        <div class="flag">
+            <span class="fset fset--kz"><i></i><i></i><i></i></span>
+            <span class="fset fset--kg"><i></i><i></i><i></i></span>
+        </div>
+        <div class="photo-bg foto1" style="height:100%;"></div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:920px;
+background:linear-gradient(to top,#101826 55%,rgba(16,24,38,.75) 80%,transparent);">
+        </div>
+        <div class="safe">
+            <div class="row">
+                <span class="tag-inverted">[STEPPE · COSMOS]</span>
+                <span class="counter">01 / 12</span>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;">
+                <div
+                    style="font-family:'Space Mono',monospace;font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);">
+                    Steppe &amp; Summits
+                </div>
+                <div class="title-display" style="font-size:96px;">Steppes &amp; Summits</div>
+                <div class="hand">a cosmodrome, a <span class="u">Shuttle</span> that never came home and a city called
+                    Frunze</div>
+                <div
+                    style="font-family:'Inter',sans-serif;font-size:30px;color:var(--text-muted);margin-top:6px;">
+                    Astana · Baikonur · Almaty · Bishkek · 11 days · Sep 2027
+                </div>
+            </div>
+            <div style="margin-top:40px;">
+                <div class="divider-strong"></div>
+                <div class="row" style="margin-top:16px;">
+                    <span class="data-text">MIL → NQZ · OPEN-JAW · 1 STOP</span>
+                    <span class="data-text">da € 1.650 / PERSON</span>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+
+<div class="slide-number">// SLIDE 02 — ROUTE</div>
+        <div class="slide-wrap">
+            <div class="slide" id="slide-02">
+        <div class="flag">
+            <span class="fset fset--kz"><i></i><i></i><i></i></span>
+            <span class="fset fset--kg"><i></i><i></i><i></i></span>
+        </div>
+        <div class="safe" style="gap:24px;">
+            <div class="row">
+                <span class="tag">[ROUTE]</span>
+                <span class="counter">02 / 12</span>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:20px;">
+                <span class="day-num" style="color:var(--accent);">11</span>
+                <span class="title-medium">days · 4 bases · 2 countries</span>
+            </div>
+            <div class="divider"></div>
+            <div class="day-list">
+                <div class="day-row">
+                    <div class="day-date">Thu 16 Sep</div>
+                    <div class="day-text"><strong>MIL → ASTANA</strong> flight · first steps</div>
+                </div>
+                <div class="day-row">
+                    <div class="day-date">Fri 17</div>
+                    <div class="day-text">Astana on foot: <strong>Baiterek · Khan Shatyr</strong></div>
+                </div>
+                <div class="day-row">
+                    <div class="day-date">Sat 18</div>
+                    <div class="day-text"><strong>Astana → Kyzylorda</strong> flight + KTZ train ~3h → <strong>Baikonur</strong>
+                    </div>
+                </div>
+                <div class="day-row">
+                    <div class="day-date">Sun 19</div>
+                    <div class="day-text"><strong>Baikonur tour</strong>: Hangar MZK · launch pads</div>
+                </div>
+                <div class="day-row">
+                    <div class="day-date">Mon 20</div>
+                    <div class="day-text"><strong>Baikonur → Kyzylorda</strong> → Almaty flight</div>
+                </div>
+                <div class="day-row">
+                    <div class="day-date">Tue 21</div>
+                    <div class="day-text"><strong>Almaty → Charyn</strong> van, dawn departure</div>
+                </div>
+                <div class="day-row">
+                    <div class="day-date">Wed 22</div>
+                    <div class="day-text">Almaty Soviet day: Abay · Panfilov · <strong>Hotel Kazakhstan</strong></div>
+                </div>
+                <div class="day-row">
+                    <div class="day-date">Thu 23</div>
+                    <div class="day-text">shared taxi → <strong>Kordai</strong> on foot → Bishkek</div>
+                </div>
+                <div class="day-row">
+                    <div class="day-date">Fri 24</div>
+                    <div class="day-text"><strong>Bishkek</strong>: Finding Frunze on foot</div>
+                </div>
+                <div class="day-row">
+                    <div class="day-date">Sat 25</div>
+                    <div class="day-text"><strong>Bishkek</strong> microdistrict mosaics</div>
+                </div>
+                <div class="day-row">
+                    <div class="day-date">Sun 26</div>
+                    <div class="day-text"><strong>BFS → MIL</strong> flight</div>
+                </div>
+            </div>
+            <div class="hand alt" style="align-self:flex-end;">day 08 on foot across the border — <span
+                    class="u">carry small change</span>
+            </div>
+            <div>
+                <div class="divider-strong"></div>
+                <div class="data-text" style="margin-top:14px;">4 BASES · 10 NIGHTS · 2 COUNTRIES</div>
+            </div>
+        </div>
+    </div>
+        </div>
+
+<div class="slide-number">// SLIDE 03 — ASTANA</div>
+        <div class="slide-wrap">
+            <div class="slide flag-kz" id="slide-03">
+        <div class="flag">
+            <span class="fset fset--kz"><i></i><i></i><i></i></span>
+            <span class="fset fset--kg"><i></i><i></i><i></i></span>
+        </div>
+        <div class="safe">
+            <div class="row">
+                <span class="tag">[FUTURO · DAY 01–02]</span>
+                <span class="counter">03 / 12</span>
+            </div>
+            <div style="display:flex;justify-content:center;margin-top:24px;">
+                <div class="photo-card" style="width:700px;transform:rotate(1deg);">
+                    <div class="ph foto2" style="height:380px;"></div>
+                    <div class="cap">Baiterek at dusk</div>
+                    <div class="tape red" style="top:-20px;left:70px;transform:rotate(-7deg);"></div>
+                    <div class="tape" style="top:-18px;right:60px;transform:rotate(4deg);"></div>
+                </div>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:20px;margin-top:30px;">
+                <span class="day-num" style="color:var(--accent2);">03</span>
+                <span class="title-medium">Astana, the future build</span>
+            </div>
+            <div class="hand" style="margin:8px 0 0 8px;">a capital <span class="u">rebuilt</span> overnight on the
+                steppe</div>
+            <div class="body-text" style="margin-top:18px;flex:1;">
+                <strong>Baiterek</strong>, the 97-metre sphere on the tree-of-life symbolism, then the
+                <strong>Hazret Sultan</strong> mosque. <strong>Khan Shatyr</strong>, the giant translucent tent,
+                and the Expo 2017 / <strong>Nur Alem</strong> campus — the whole future-build list in one walk.
+            </div>
+            <div>
+                <div class="divider"></div>
+                <div class="row" style="margin-top:14px;">
+                    <span class="data-text">DAY 01–02 · BAITEREK + KHAN SHATRY: 2KM ON FOOT</span>
+                    <span class="data-text">YANDEX GO CASH</span>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+
+<div class="slide-number">// SLIDE 04 — BAIKONUR</div>
+        <div class="slide-wrap">
+            <div class="slide flag-kz" id="slide-04">
+        <div class="flag">
+            <span class="fset fset--kz"><i></i><i></i><i></i></span>
+            <span class="fset fset--kg"><i></i><i></i><i></i></span>
+        </div>
+        <div class="photo-bg foto3" style="height:820px;"></div>
+        <div style="position:absolute;top:0;left:0;right:0;height:1670px;
+background:linear-gradient(to top,#101826 58%,rgba(16,24,38,.4) 78%,transparent);">
+        </div>
+        <div class="safe">
+            <div class="row">
+                <span class="tag-inverted">[SPAZIO · DAY 03–04]</span>
+                <span class="counter-inverted">04 / 12</span>
+            </div>
+            <div style="flex:2;"></div>
+            <div style="display:flex;align-items:baseline;gap:20px;">
+                <span class="day-num" style="color:var(--sand);">04</span>
+                <span class="title-medium">Baikonur</span>
+            </div>
+            <div class="body-text" style="margin-top:18px;flex:1;">
+                The <strong>Hangar MZK</strong>, where Buran flew once — in 1988, with no crew aboard.
+                The <strong>launch pads</strong> and the area where Gagarin lifted off on 12 April 1961,
+                plus the cosmonaut museum. A whole city built for the Shuttle that never came home.
+            </div>
+            <div class="hand" style="align-self:flex-end;padding-bottom:0.4em;">the city closes without notice — <span
+                    class="u">copy of passports 45 days out</span></div>
+            <div>
+                <div class="divider"></div>
+                <div class="data-text" style="margin-top:14px;">DAY 03–04 · TOUR €300–350 · RAILWAYS.KZ OPENS 45 DAYS
+                    BEFORE
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+
+<div class="slide-number">// SLIDE 05 — ALMATY</div>
+        <div class="slide-wrap">
+            <div class="slide flag-kz" id="slide-05">
+        <div class="flag">
+            <span class="fset fset--kz"><i></i><i></i><i></i></span>
+            <span class="fset fset--kg"><i></i><i></i><i></i></span>
+        </div>
+        <div class="safe">
+            <div class="row">
+                <span class="tag">[EX-CAPITALE · DAY 05 &amp; 07]</span>
+                <span class="counter">05 / 12</span>
+            </div>
+            <div style="display:flex;gap:36px;align-items:center;margin-top:3.5em;">
+                <div class="photo-card" style="width:420px;transform:rotate(-1.6deg);flex-shrink:0;">
+                    <div class="ph foto4" style="height:300px;"></div>
+                    <div class="cap">zenkov cathedral, no nails</div>
+                    <div class="tape" style="top:-18px;left:40px;transform:rotate(-8deg);"></div>
+                </div>
+                <div style="flex:1;">
+                    <div
+                        style="font-family:'Space Mono',monospace;font-size:26px;font-weight:700;letter-spacing:.08em;color:var(--accent2);">
+                        DAY 05 — ZHENKOV &amp; GREEN BAZAAR</div>
+                    <div class="body-text" style="font-size:27px;margin-top:8px;">
+                        The <strong>Zenkov Cathedral</strong>, wooden, built without nails. Then the
+                        <strong>Green Bazaar</strong> for dried fruit and spices, and <strong>Kok Tobe</strong>
+                        up for the city view.
+                    </div>
+                </div>
+            </div>
+            <div class="divider" style="margin:24px 0;"></div>
+            <div style="display:flex;gap:36px;align-items:center;margin-top:2.5em;">
+                <div style="flex:1;">
+                    <div
+                        style="font-family:'Space Mono',monospace;font-size:26px;font-weight:700;letter-spacing:.08em;color:var(--accent2);">
+                        DAY 07 — SOVIET ALMATY</div>
+                    <div class="body-text" style="font-size:27px;margin-top:8px;">
+                        <strong>Abay Theatre</strong> · <strong>Panfilov Park</strong> · <strong>Hotel
+                            Kazakhstan</strong> with its steam fountain · the Arasan baths · Sairan
+                        Reservoir at sunset.
+                    </div>
+                </div>
+            </div>
+            <div class="hand alt" style="margin-top:3em;align-self:flex-end;">plan B: <span class="u">Medeu</span></div>
+        </div>
+    </div>
+        </div>
+
+<div class="slide-number">// SLIDE 06 — CHARYN</div>
+        <div class="slide-wrap">
+            <div class="slide flag-kz" id="slide-06">
+        <div class="flag">
+            <span class="fset fset--kz"><i></i><i></i><i></i></span>
+            <span class="fset fset--kg"><i></i><i></i><i></i></span>
+        </div>
+        <div class="photo-bg foto5" style="height:820px;"></div>
+        <div style="position:absolute;top:0;left:0;right:0;height:1670px;
+background:linear-gradient(to top,#101826 58%,rgba(16,24,38,.4) 78%,transparent);">
+        </div>
+        <div class="safe">
+            <div class="row">
+                <span class="tag-inverted">[CANYON · DAY 06]</span>
+                <span class="counter-inverted">06 / 12</span>
+            </div>
+            <div style="flex:2;"></div>
+            <div style="display:flex;align-items:baseline;gap:20px;">
+                <span class="day-num" style="color:var(--sand);">06</span>
+                <span class="title-medium">Charyn Canyon</span>
+            </div>
+            <div class="body-text" style="margin-top:18px;flex:1;">
+                <strong>Charyn Canyon</strong>, 300-metre walls over ~200 km of gorge, and the
+                <strong>Valley of Castles</strong>. <strong>Kolsai</strong> lakes and <strong>Kaindy</strong>
+                are the optional add-on — both fit the same day only if pulled together early.
+                Car with driver ~60–90 €, dawn departure.
+            </div>
+            <div class="hand" style="align-self:flex-end;padding-bottom:0.8em;">canyon walls 300 m — <span
+                    class="u">dawn departure</span></div>
+            <div>
+                <div class="divider"></div>
+                <div class="data-text" style="margin-top:14px;">DAY 06 · VALLEY OF CASTLES · AUTO ~60–90€
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+
+<div class="slide-number">// SLIDE 07 — KORDAI</div>
+        <div class="slide-wrap">
+            <div class="slide" id="slide-07">
+        <div class="flag">
+            <span class="fset fset--kz"><i></i><i></i><i></i></span>
+            <span class="fset fset--kg"><i></i><i></i><i></i></span>
+        </div>
+        <div class="safe" style="gap:28px;">
+            <div class="row">
+                <span class="tag">[FRONTIER · DAY 08]</span>
+                <span class="counter">07 / 12</span>
+            </div>
+            <div class="title-medium">The Kordai crossing</div>
+            <div class="divider"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;">
+                <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                    <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">TAXI</div>
+                    <div class="body-text" style="font-size:26px;margin-top:8px;">Shared taxi from Sayran — departs
+                        when
+                        full, max 4 pax, ~5–8€</div>
+                </div>
+                <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                    <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">KORDAI</div>
+                    <div class="body-text" style="font-size:26px;margin-top:8px;">Stamps on foot, ~20–30 min — walk
+                        across</div>
+                </div>
+                <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                    <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">BISHKEK</div>
+                    <div class="body-text" style="font-size:26px;margin-top:8px;">Marshrutka or taxi, ~1h into the
+                        city</div>
+                </div>
+                <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                    <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">MONEY</div>
+                    <div class="body-text" style="font-size:26px;margin-top:8px;">Change money in som at the border —
+                        small change for the stamps</div>
+                </div>
+            </div>
+            <div class="hand" style="align-self:flex-end;"><span class="u">stamped on foot</span> — small change</div>
+            <div class="divider-strong"></div>
+        </div>
+    </div>
+        </div>
+
+<div class="slide-number">// SLIDE 08 — BISHEK DAY 1</div>
+        <div class="slide-wrap">
+            <div class="slide flag-kg" id="slide-08">
+        <div class="flag">
+            <span class="fset fset--kz"><i></i><i></i><i></i></span>
+            <span class="fset fset--kg"><i></i><i></i><i></i></span>
+        </div>
+        <div class="safe">
+            <div class="row">
+                <span class="tag">[FRUNZE · DAY 09]</span>
+                <span class="counter">08 / 12</span>
+            </div>
+            <div style="display:flex;justify-content:center;margin-top:24px;">
+                <div class="photo-card" style="width:700px;transform:rotate(1deg);">
+                    <div class="ph foto6" style="height:380px;"></div>
+                    <div class="cap">Lenin, moved in 2003</div>
+                    <div class="tape red" style="top:-20px;left:70px;transform:rotate(-7deg);"></div>
+                    <div class="tape" style="top:-18px;right:60px;transform:rotate(4deg);"></div>
+                </div>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:20px;margin-top:30px;">
+                <span class="day-num" style="color:var(--accent2);">09</span>
+                <span class="title-medium">Finding Frunze</span>
+            </div>
+            <div class="body-text" style="margin-top:18px;flex:1;">
+                Morning: <strong>Ala-Too</strong> square + National Museum (1984), the Lenin statue —
+                <em>moved in 2003</em>, the White House (1984), the <strong>Space and Progress</strong> mosaic,
+                Cinema Ala-Too. Afternoon: the <strong>Labour</strong> mosaic (1966), Panfilov + Drama
+                Theatre, Wedding Palace (1987), <strong>Lenin Is With Us</strong> (1978). Local: stolovaya,
+                pelmeni, lagman.
+            </div>
+            <div>
+                <div class="divider"></div>
+                <div class="row" style="margin-top:14px;">
+                    <span class="data-text">~7KM ON FOOT · KML MAP OFFLINE · WALKING TOUR ~49$ / 3–4H</span>
+                    <span class="data-text">DAY 09</span>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+
+<div class="slide-number">// SLIDE 09 — BISHEK DAY 2</div>
+        <div class="slide-wrap">
+            <div class="slide flag-kg" id="slide-09">
+        <div class="flag">
+            <span class="fset fset--kz"><i></i><i></i><i></i></span>
+            <span class="fset fset--kg"><i></i><i></i><i></i></span>
+        </div>
+        <div class="safe">
+            <div class="row">
+                <span class="tag">[MOSAICS · DAY 10]</span>
+                <span class="counter">09 / 12</span>
+            </div>
+            <div style="display:flex;justify-content:center;margin-top:24px;">
+                <div class="photo-card" style="width:700px;transform:rotate(-1deg);">
+                    <div class="ph foto7" style="height:380px;"></div>
+                    <div class="cap">microdistrict, fifth block</div>
+                    <div class="tape sand" style="top:-20px;left:70px;transform:rotate(-7deg);"></div>
+                    <div class="tape" style="top:-18px;right:60px;transform:rotate(4deg);"></div>
+                </div>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:20px;margin-top:30px;">
+                <span class="day-num" style="color:var(--accent2);">10</span>
+                <span class="title-medium">Mosaic country</span>
+            </div>
+            <div class="body-text" style="margin-top:18px;flex:1;">
+                The 5th microdistrict: <strong>Male &amp; Female Athletes</strong> (1970/75), the
+                <strong>Khottabych</strong> mosaic, the animals — snow leopards, deer, the rider —
+                <strong>Flourish Kyrgyzstan!</strong> (1978), the Sports Palace (1974), the Circus (1976).
+            </div>
+            <div class="hand alt" style="align-self:flex-end;">photos from the street — some already <span
+                    class="u">gone</span></div>
+            <div>
+                <div class="divider"></div>
+                <div class="data-text" style="margin-top:14px;">DAY 10 · 'WELCOMING GUESTS' DISMANTLED END 2025
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+
+<div class="slide-number">// SLIDE 10 — LOCAL</div>
+        <div class="slide-wrap">
+            <div class="slide" id="slide-10">
+        <div class="flag">
+            <span class="fset fset--kz"><i></i><i></i><i></i></span>
+            <span class="fset fset--kg"><i></i><i></i><i></i></span>
+        </div>
+        <div class="safe" style="gap:20px;">
+            <div class="row">
+                <span class="tag">[LOCAL · TASTE]</span>
+                <span class="counter">10 / 12</span>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:20px;">
+                <span class="day-num" style="color:var(--accent);">10</span>
+                <span class="title-medium">Beshbarmak &amp; Lagman</span>
+            </div>
+            <div style="display:flex;gap:48px;align-items:center;flex:1;">
+                <div class="photo-card" style="width:420px;transform:rotate(-1.6deg);flex-shrink:0;">
+                    <div class="ph foto8" style="height:300px;"></div>
+                    <div class="cap">the common table</div>
+                    <div class="tape" style="top:-18px;left:40px;transform:rotate(-8deg);"></div>
+                </div>
+                <div class="menu" style="flex:1;">
+                    <div class="m-row"><span>beshbarmak · Almaty</span><span class="dots"></span><span
+                            style="font-family:'Space Mono',monospace;font-size:20px;color:var(--text-muted);">no
+                            prices</span></div>
+                    <div class="m-row"><span>plov · bazar</span><span class="dots"></span><span
+                            style="font-family:'Space Mono',monospace;font-size:20px;color:var(--text-muted);">cash</span>
+                    </div>
+                    <div class="m-row"><span>lagman · Bishkek</span><span class="dots"></span><span
+                            style="font-family:'Space Mono',monospace;font-size:20px;color:var(--text-muted);">stolovaya</span>
+                    </div>
+                    <div class="m-row"><span>pelmeni · stolovaya</span><span class="dots"></span><span
+                            style="font-family:'Space Mono',monospace;font-size:20px;color:var(--text-muted);">late</span>
+                    </div>
+                    <div class="m-row"><span>dried fruit &amp; spices · Green Bazaar, Osh Bazaar</span><span
+                            class="dots"></span></div>
+                </div>
+            </div>
+            <div class="hand" style="align-self:flex-end;">lunch where the locals <span class="u">queue</span>, dinner
+                at the common table</div>
+            <div>
+                <div class="divider"></div>
+                <div class="row" style="margin-top:14px;">
+                    <span class="data-text">GREEN BAZAAR · OSH BAZAAR · STOLOVAYA</span>
+                    <span class="data-text">CASH</span>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+
+<div class="slide-number">// SLIDE 11 — FIELD NOTES</div>
+        <div class="slide-wrap">
+            <div class="slide" id="slide-11">
+        <div class="flag">
+            <span class="fset fset--kz"><i></i><i></i><i></i></span>
+            <span class="fset fset--kg"><i></i><i></i><i></i></span>
+        </div>
+        <div class="safe" style="gap:28px;">
+            <div class="row">
+                <span class="tag">[FIELD NOTES]</span>
+                <span class="counter">11 / 12</span>
+            </div>
+            <div class="title-medium">Practical pages</div>
+            <div class="divider"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;">
+                <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                    <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">PASSAPORTO
+                    </div>
+                    <div class="body-text" style="font-size:26px;margin-top:8px;">Copie 45 giorni prima — Baikonur
+                        chiede i documenti</div>
+                </div>
+                <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                    <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">TRENO</div>
+                    <div class="body-text" style="font-size:26px;margin-top:8px;">Railways.kz apre le vendite 45gg
+                        prima</div>
+                </div>
+                <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                    <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">TAXI</div>
+                    <div class="body-text" style="font-size:26px;margin-top:8px;">Sayran — depart when full, 4 posti, ~5–8€</div>
+                </div>
+                <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                    <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">KORDAI</div>
+                    <div class="body-text" style="font-size:26px;margin-top:8px;">Timbri a piedi + small change in som
+                    </div>
+                </div>
+                <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                    <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">MAPS</div>
+                    <div class="body-text" style="font-size:26px;margin-top:8px;">KML offline per i mosaici di Bishkek
+                    </div>
+                </div>
+                <div style="border:1px solid rgba(244,238,224,.25);padding:18px 20px;">
+                    <div style="font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent2);">MONEY</div>
+                    <div class="body-text" style="font-size:26px;margin-top:8px;">KZT, KGS, contanti; Yandex Go cash
+                    </div>
+                </div>
+            </div>
+            <div class="hand" style="align-self:flex-end;">pay in <span class="u">cash</span> everywhere</div>
+            <div class="divider-strong"></div>
+        </div>
+    </div>
+        </div>
+
+<div class="slide-number">// SLIDE 12 — BUDGET + MAP</div>
+        <div class="slide-wrap">
+            <div class="slide" id="slide-12">
+        <div class="flag">
+            <span class="fset fset--kz"><i></i><i></i><i></i></span>
+            <span class="fset fset--kg"><i></i><i></i><i></i></span>
+        </div>
+        <div class="safe" style="gap:16px;">
+            <div class="row">
+                <span class="tag">[BUDGET · MAP]</span>
+                <span class="counter">12 / 12</span>
+            </div>
+            <div>
+                <div class="title-medium">11-day breakdown</div>
+                <div
+                    style="font-family:'Inter',sans-serif;font-size:22px;color:var(--text-muted);letter-spacing:.04em;margin-top:8px;">
+                    Per person · September dates · flights re-quoted Aug 2026 — recheck before booking
+                </div>
+            </div>
+            <div class="divider"></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="row body-text" style="font-size:24px;"><span>Flights — open-jaw intercontinental + domestic
+                    </span><strong>€ 797–958</strong></div>
+                <div class="row body-text" style="font-size:24px;"><span>Baikonur tour</span><strong>€ 300–350</strong>
+                </div>
+                <div class="row body-text" style="font-size:24px;"><span>Lodging, 10 nights double room</span><strong>€
+                        200–300</strong></div>
+                <div class="row body-text" style="font-size:24px;"><span>Ground transport (train, shared taxi,
+                        marshrutka)</span><strong>€ 50–80</strong></div>
+                <div class="row body-text" style="font-size:24px;"><span>Excursions (Charyn, walking tours)</span><strong>€
+                        100–150</strong></div>
+                <div class="row body-text" style="font-size:24px;"><span>Food &amp; markets</span><strong>€
+                        200–280</strong></div>
+            </div>
+            <div class="divider-strong"></div>
+            <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:end;">
+                <svg class="hand-arrow" width="110" height="70" viewBox="0 0 110 70" fill="none"
+                    style="color:var(--sand);">
+                    <path d="M6 60 C 34 40, 66 30, 96 22" stroke="currentColor" stroke-width="4"
+                        stroke-linecap="round" fill="none" />
+                    <path d="M96 22 l -16 -2 M96 22 l -5 15" stroke="currentColor" stroke-width="4"
+                        stroke-linecap="round" fill="none" />
+                </svg>
+                <span class="price-circle" style="font-size:56px;transform:rotate(-2deg);">€ 1.650–2.120</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:48px;margin-top:8px;">
+                <div class="photo-card" style="transform:rotate(-2deg);flex-shrink:0;">
+                    <div class="ph qrcode" style="width:240px;height:240px;"></div>
+                    <div class="cap">scan me → maps</div>
+                    <div class="tape"
+                        style="width:70px;height:34px;top:-16px;left:18px;transform:rotate(-8deg);"></div>
+                    <div class="tape sand"
+                        style="width:70px;height:34px;top:-16px;right:18px;transform:rotate(8deg);"></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:20px;flex:1;align-items:flex-start;">
+                    <div class="stamp" style="width:250px;height:250px;margin-left:5em;">
+                        <span class="s-top">★ kz · kg ★</span>
+                        <span class="s-big" style="font-size:48px;">BFS</span>
+                        <span class="s-mid">soviet traces</span>
+                        <span class="s-date">16–26 sep 2027</span>
+                        <span class="s-bot">✈ manas → mxp</span>
+                        <span>immigration</span>
+                    </div>
+                    <div class="divider" style="width:100%;"></div>
+                    <div class="body-text" style="font-size:24px;opacity:.8;">
+                        Baikonur is the anchor: a fifth of the whole trip on its own — worth every euro.
+                    </div>
+                    <div
+                        style="font-family:'Space Mono',monospace;font-size:22px;font-weight:700;letter-spacing:.1em;color:var(--text-muted);">
+                        @jandasss.route
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <span class="footer-brand">JANDASSS.ROUTE — Field Notes & Urban Routes</span>
+        <a class="footer-ig" href="https://instagram.com/jandasss.route" target="_blank"
+            rel="noopener">@jandasss.route</a>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Back to top"
+        onclick="window.scrollTo({top:0,behavior:'smooth'});">
+        <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 19V5M5 12l7-7 7 7" stroke="#F4EEE0" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+    </button>
+    <!-- PAUSE ANIMATION -->
+    <button class="season-toggle" id="seasonToggle" type="button" aria-label="Disattiva effetti stagionali"
+        aria-pressed="false" title="Disattiva effetti stagionali">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="6" y="4" width="4" height="16" rx="1" />
+            <rect x="14" y="4" width="4" height="16" rx="1" />
+        </svg>
+    </button>
+
+    <script src="../Seasonal%20Effects/seasonal-effects.js"></script>
+    <script>
+        (function () {
+            var c = document.getElementById('grid-bg');
+            var S = 80, W = window.innerWidth, H = Math.max(document.body.scrollHeight, window.innerHeight * 3);
+            for (var r = 0; r <= Math.floor(H / S) + 2; r += 4) {
+                for (var col = 0; col <= Math.floor(W / S); col += 4) {
+                    var x = col * S, y = r * S;
+                    var lat = (45.5 + 1.0 * (1 - y / H)).toFixed(2);
+                    var lng = (62.8 + 2.0 * (x / W)).toFixed(2);
+                    var el = document.createElement('span');
+                    el.className = 'coord-label';
+                    el.textContent = (col % 8 === 0) ? lat + '°N' : lng + '°E';
+                    el.style.left = (x + 3) + 'px'; el.style.top = (y + 3) + 'px';
+                    c.appendChild(el);
+                }
+            }
+        })();
+
+        /* SCROLL TO TOP + SEASONAL EFFECTS TOGGLE */
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const btn = document.getElementById('scrollTop');
+            const toggle = document.getElementById('seasonToggle');
+
+            const reduceMotion = matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches;
+
+            // SCROLL TO TOP
+            if (btn) {
+                btn.addEventListener('click', function () {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: reduceMotion ? 'auto' : 'smooth'
+                    });
+                });
+            }
+
+            // SEASONAL EFFECTS
+            const effects = window.seasonalEffects;
+
+            if (toggle && effects && effects.root) {
+
+                toggle.addEventListener('click', function () {
+
+                    const paused = effects.root.classList.toggle('se-paused');
+
+                    toggle.classList.toggle('is-paused', paused);
+                    toggle.setAttribute('aria-pressed', String(paused));
+
+                    toggle.setAttribute(
+                        'aria-label',
+                        paused
+                            ? 'Attiva effetti stagionali'
+                            : 'Disattiva effetti stagionali'
+                    );
+
+                    toggle.title = paused
+                        ? 'Attiva effetti stagionali'
+                        : 'Disattiva effetti stagionali';
+
+                    toggle.innerHTML = paused
+                        ? `<svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+             <path d="m8 5 12 7-12 7V5z"/>
+           </svg>`
+                        : `<svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+             <rect x="6" y="4" width="4" height="16" rx="1"/>
+             <rect x="14" y="4" width="4" height="16" rx="1"/>
+           </svg>`;
+                });
+
+            } else if (toggle) {
+                toggle.style.display = 'none';
+            }
+
+            // VISIBILITY
+            function updateButtons() {
+                const visible = window.scrollY > 400;
+
+                if (btn) btn.classList.toggle('visible', visible);
+                if (toggle) toggle.classList.toggle('visible', visible);
+            }
+
+            window.addEventListener('scroll', updateButtons, {
+                passive: true
+            });
+
+            updateButtons();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
