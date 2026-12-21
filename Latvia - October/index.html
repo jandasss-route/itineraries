@@ -52,8 +52,8 @@ body { overflow-x: hidden; }
 .season-toggle.visible{opacity:1;pointer-events:auto;transform:translateY(0);}
 .season-toggle:hover{transform:translateY(-3px);background:var(--bg2,#1C1510);color:var(--page-accent,var(--accent,#C8924A));}
 .season-toggle svg{width:19px;height:19px;}
-.season-toggle.is-paused{opacity:.65;}
-.season-toggle.is-paused:hover{opacity:.65;}
+.season-toggle.visible.is-paused{opacity:.65;}
+.season-toggle.visible.is-paused:hover{opacity:.65;}
 @media(max-width:540px){.season-toggle{bottom:20px;right:76px;width:44px;height:44px;}}
 button:not(:disabled):hover{outline:3px solid rgba(255,255,255,0.85);outline-offset:0px;}
 
