@@ -9,7 +9,7 @@ projectPath = FSO.GetParentFolderName(WScript.ScriptFullName)
 WshShell.CurrentDirectory = projectPath
 
 ' Avvia Vibe
-WshShell.Run "cmd.exe /c vibe", 1, False
+WshShell.Run "cmd.exe /c vibe --agent itineraries", 1, False
 
 Set FSO = Nothing
 Set WshShell = Nothing
