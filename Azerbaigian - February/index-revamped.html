@@ -551,6 +551,47 @@
             background: linear-gradient(transparent 55%, rgba(228, 0, 43, .22) 55%, rgba(228, 0, 43, .22) 88%, transparent 88%);
         }
 
+        /* ----- DAY LIST (slide 02) ----- */
+        .day-list {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .day-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(244, 238, 224, .16);
+            align-items: baseline;
+        }
+
+        .day-row:first-child {
+            border-top: 1px solid rgba(244, 238, 224, .16);
+        }
+
+        .day-date {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .day-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 24px;
+            line-height: 1.35;
+            color: var(--text);
+        }
+
+        .day-text strong {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
         /* ── TRAVEL-BOOK ELEMENTS ── */
         .stamp {
             /* passport-style stamp, structured: double ring + dashed inner ring */
@@ -900,18 +941,31 @@
                         <span class="title-medium">days · road trip</span>
                     </div>
                     <div class="divider"></div>
-                    <div class="body-text" style="flex:1;">
-                        <strong>Jan 29</strong> — MXP→GYD 10:45 · arrive 18:25 ·
-                        Baku old city · first dinner<br><br>
-                        <strong>Jan 30</strong> — Icherisheher · Maiden Tower ·
-                        Shirvanshah Palace · Flame Towers · opt. Gobustan<br><br>
-                        <strong>Jan 31</strong> — Pick up car · drive to Gabala (220 km · 3–4h) ·
-                        Lake Nohur · mountain scenery<br><br>
-                        <strong>Feb 1</strong> — Gabala→Sheki (90 km · 1.5h) ·
-                        Khan's Palace · caravanserai · local halva<br><br>
-                        <strong>Feb 2</strong> — Sheki→Shamakhi→Baku (300 km) ·
-                        Juma Mosque · return car · Baku overnight<br><br>
-                        <strong>Feb 3</strong> — Transfer 04:30 · GYD→MXP 07:30 · arrive 09:45
+                    <div class="day-list">
+                        <div class="day-row">
+                            <div class="day-date">Jan 29</div>
+                            <div class="day-text">MXP→GYD 10:45 · arrive 18:25 · <strong>Baku old city</strong> · first dinner</div>
+                        </div>
+                        <div class="day-row">
+                            <div class="day-date">Jan 30</div>
+                            <div class="day-text"><strong>Icherisheher</strong> · Maiden Tower · Shirvanshah Palace · Flame Towers · opt. Gobustan</div>
+                        </div>
+                        <div class="day-row">
+                            <div class="day-date">Jan 31</div>
+                            <div class="day-text">Pick up car · drive to <strong>Gabala</strong> (220 km · 3–4h) · Lake Nohur · mountain scenery</div>
+                        </div>
+                        <div class="day-row">
+                            <div class="day-date">Feb 1</div>
+                            <div class="day-text">Gabala→Sheki (90 km · 1.5h) · <strong>Khan's Palace</strong> · caravanserai · local halva</div>
+                        </div>
+                        <div class="day-row">
+                            <div class="day-date">Feb 2</div>
+                            <div class="day-text">Sheki→Shamakhi→Baku (300 km) · <strong>Juma Mosque</strong> · return car · Baku overnight</div>
+                        </div>
+                        <div class="day-row">
+                            <div class="day-date">Feb 3</div>
+                            <div class="day-text"><strong>Transfer 04:30</strong> · GYD→MXP 07:30 · arrive 09:45</div>
+                        </div>
                     </div>
                     <div class="hand alt" style="align-self:flex-end;">mountain roads after Qabala — drive daylight only
                     </div>
