@@ -5,13 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="JANDASSS.ROUTE” operational field notes and urban routes for independent travel. Baltic coast, Upper Swabia, Latvia, Poland and Berlin.">
+    content="JANDASSS.ROUTE field notes and urban routes for independent travel. Baltic coast, Upper Swabia, Latvia, Poland, Berlin and Beograd.">
   <meta name="theme-color" content="#111315">
   <meta name="color-scheme" content="dark">
-  <title>JANDASSS.ROUTE” Field Notes & Urban Routes</title>
+  <title>JANDASSS.ROUTE — Field Notes &amp; Urban Routes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap"
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
   <style>
     /* -----RESET -----*/
     *,
@@ -24,6 +26,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
 
     /* -----TOKENS -----*/
@@ -51,7 +54,7 @@
       /* focus */
       --focus: #F2F1EE;
 
-      /* route tones (preset dots) */
+      /* preset tone dots */
       --tone-gold: #C8924A;
       --tone-rust: #E07A5F;
       --tone-moss: #52B788;
@@ -63,19 +66,23 @@
       --font-body: 'Inter', sans-serif;
 
       /* season tones */
-      --season-autumn: ;
-      --season-winter: ;
-      --season-spring: ;
-      --season-summer: ;
+      --season-autumn: #C8924A;
+      --season-winter: #1BA7C8;
+      --season-spring: #52B788;
+      --season-summer: #E5A93C;
     }
 
     /* -----BASE -----*/
+    html {
+      background: var(--bg);
+    }
+
     body {
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-body);
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -122,7 +129,6 @@
       overflow: hidden;
     }
 
-    /* vertical lines */
     .grid-bg::before {
       content: '';
       position: absolute;
@@ -134,7 +140,6 @@
           transparent 80px);
     }
 
-    /* horizontal lines */
     .grid-bg::after {
       content: '';
       position: absolute;
@@ -146,7 +151,6 @@
           transparent 80px);
     }
 
-    /* coordinate labels generated via JS */
     .coord-label {
       position: absolute;
       font-family: var(--font-mono);
@@ -248,7 +252,6 @@
       max-width: 34ch;
     }
 
-    /* colophon strip */
     .masthead-meta {
       display: grid;
       grid-template-columns: auto 1fr;
@@ -280,100 +283,142 @@
       padding-bottom: 6px;
     }
 
-    /* -----DIVIDER -----*/
-    .divider-accent {
-      width: 48px;
-      height: 1px;
-      background: var(--accent);
-      opacity: .5;
-      margin: 48px 0;
+    /* -----ROUTE FILM STAGE -----*/
+    .stage {
+      position: relative;
+      z-index: 1;
+      height: 800svh;
     }
 
-    /* -----SECTION LABEL -----*/
-    .section-label {
+    .stage__pin {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: clip;
+      background: var(--bg);
+    }
+
+    .globe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+    }
+
+    .film-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 6;
+    }
+
+    .readout {
+      position: absolute;
+      top: 28px;
+      left: 28px;
+      z-index: 5;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      line-height: 2;
+      color: var(--ink-faint);
+      pointer-events: none;
+    }
+
+    .readout b {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .readout .ro-city {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .intro {
+      position: absolute;
+      left: clamp(24px, 4vw, 56px);
+      top: calc(50% - 80px);
+      z-index: 5;
+      pointer-events: none;
+      max-width: min(420px, 60vw);
+    }
+
+    .intro__eyebrow {
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: .18em;
       text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 32px;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .intro__line {
+      font-family: var(--font-mono);
+      font-size: clamp(26px, 3.6vw, 46px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    /* stop card */
+    .stop-card {
+      position: absolute;
+      z-index: 5;
+      right: clamp(24px, 4vw, 56px);
+      top: 50%;
+      width: min(380px, 33vw);
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--accent);
+      padding: 24px;
+      opacity: 0;
+    }
+
+    .stop-card__top {
       display: flex;
-      align-items: center;
+      justify-content: space-between;
+      align-items: baseline;
       gap: 16px;
-    }
-
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--line);
-    }
-
-    /* -----ITINERARY LIST -----*/
-    .itinerary-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .itinerary-item {
-      display: block;
-      text-decoration: none;
-      border-top: 1px solid var(--line);
-      padding: 26px 0;
-      position: relative;
-      cursor: pointer;
-    }
-
-    .itinerary-item:last-child {
+      padding-bottom: 12px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--line);
     }
 
-    .itinerary-item:hover .item-title {
-      color: var(--accent);
-    }
-
-    .itinerary-item:hover .item-arrow {
-      transform: translateX(4px);
-      color: var(--accent);
-    }
-
-    /* featured: current season lead */
-    .item-lead {
-      border-top-color: var(--line-accent);
-    }
-
-    .item-lead .item-index {
-      color: var(--accent);
-    }
-
-    .item-lead .item-title {
-      font-size: clamp(19px, 3.2vw, 28px);
-    }
-
-    .item-inner {
-      display: grid;
-      grid-template-columns: 2rem 1fr auto;
-      gap: 16px;
-      align-items: start;
-    }
-
-    .item-index {
+    .stop-card__index {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      color: var(--accent);
+    }
+
+    .stop-card__preset {
+      font-family: var(--font-mono);
+      font-size: 9px;
       font-weight: 700;
       letter-spacing: .1em;
+      text-transform: uppercase;
       color: var(--ink-faint);
-      padding-top: 2px;
     }
 
-    .item-meta {
+    .stop-card__meta {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .item-tag {
@@ -405,7 +450,6 @@
       padding: 3px 8px;
       border: 1px solid currentColor;
       white-space: nowrap;
-      background: transparent;
     }
 
     .item-season.autumn {
@@ -424,49 +468,49 @@
       color: var(--season-summer);
     }
 
-    .item-title {
+    .item-season.coming-soon {
+      color: var(--accent);
+      border-color: rgba(224, 122, 95, .55);
+    }
+
+    .stop-card__title {
       font-family: var(--font-mono);
-      font-size: clamp(17px, 2.8vw, 24px);
+      font-size: clamp(17px, 1.5vw, 22px);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .03em;
-      line-height: 1.15;
+      line-height: 1.18;
       color: var(--ink);
-      transition: color .15s;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .item-desc {
+    .stop-card__desc {
       font-family: var(--font-body);
       font-size: 14px;
       line-height: 1.6;
       color: var(--ink-muted);
-      max-width: 440px;
+      margin-bottom: 18px;
     }
 
-    .item-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .item-arrow {
+    .stop-card__cta {
       font-family: var(--font-mono);
-      font-size: 16px;
-      color: var(--ink-faint);
-      transition: transform .2s, color .15s;
-      margin-top: 4px;
-    }
-
-    .item-preset {
-      font-family: var(--font-mono);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: .1em;
+      letter-spacing: .12em;
       text-transform: uppercase;
-      color: var(--ink-faint);
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stop-card__cta span {
+      transition: transform .2s;
+    }
+
+    .stop-card__cta:hover span {
+      transform: translateX(4px);
     }
 
     /* preset tone dots */
@@ -503,15 +547,108 @@
       background: #1BA7C8;
     }
 
-    /* quiet placeholder */
-    .item-soon {
-      cursor: default;
-      opacity: .5;
+    /* -----ROUTE INDEX SHEET -----*/
+    .sheet {
+      position: relative;
+      z-index: 1;
+      padding-bottom: 72px;
     }
 
-    /* -----SOCIAL LINKS -----*/
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .sheet .section-label {
+      padding-top: 72px;
+    }
+
+    .idx-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .idx-row {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr auto 2rem;
+      gap: 16px;
+      align-items: baseline;
+      text-decoration: none;
+      border-top: 1px solid var(--line);
+      padding: 22px 0;
+    }
+
+    .idx-row:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .idx-row__n {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--ink-faint);
+    }
+
+    .idx-row__t {
+      font-family: var(--font-mono);
+      font-size: clamp(14px, 2vw, 17px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      line-height: 1.2;
+      color: var(--ink);
+      transition: color .15s;
+    }
+
+    .idx-row:hover .idx-row__t {
+      color: var(--accent);
+    }
+
+    .idx-row__m {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .08em;
+      color: var(--ink-faint);
+      text-align: right;
+    }
+
+    .idx-row__a {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--ink-faint);
+      text-align: right;
+      transition: transform .2s, color .15s;
+    }
+
+    .idx-row:hover .idx-row__a {
+      transform: translateX(4px);
+      color: var(--accent);
+    }
+
+    .idx-row.is-soon {
+      cursor: default;
+      opacity: .55;
+    }
+
+    /* -----SOCIAL + FOOTER -----*/
     .social-section {
-      padding-bottom: 72px;
+      padding-top: 72px;
     }
 
     .social-links {
@@ -546,10 +683,10 @@
       background: currentColor;
     }
 
-    /* -----FOOTER -----*/
     footer {
       border-top: 1px solid var(--line);
       padding: 32px 0 48px;
+      margin-top: 48px;
     }
 
     .footer-inner {
@@ -574,66 +711,6 @@
       font-size: 10px;
       letter-spacing: .08em;
       color: var(--ink-faint);
-    }
-
-    /* -----RESPONSIVE -----*/
-    @media (max-width: 540px) {
-      .masthead-top {
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      .masthead-coord {
-        text-align: left;
-      }
-
-      .masthead-bottom {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .header-bio {
-        max-width: none;
-      }
-
-      .masthead-meta dd {
-        text-align: left;
-      }
-
-      .item-inner {
-        grid-template-columns: 1.6rem 1fr;
-      }
-
-      .item-right {
-        display: none;
-      }
-
-      .item-desc {
-        display: none;
-      }
-
-      .itinerary-item {
-        padding: 22px 0;
-      }
-
-      .social-links {
-        gap: 16px;
-      }
-    }
-
-    /* -----REDUCED MOTION -----*/
-    @media (prefers-reduced-motion: reduce) {
-
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition: none !important;
-        animation: none !important;
-      }
     }
 
     /* -----SCROLL TO TOP -----*/
@@ -672,7 +749,71 @@
       flex-shrink: 0;
     }
 
+    /* -----RESPONSIVE -----*/
+    @media (max-width: 860px) {
+      .readout {
+        top: 18px;
+        left: 18px;
+        font-size: 9px;
+        line-height: 1.9;
+      }
+
+      .intro {
+        left: 20px;
+        right: 20px;
+        max-width: none;
+      }
+
+      .stop-card {
+        right: 16px;
+        left: 16px;
+        top: auto;
+        bottom: 16px;
+        width: auto;
+        padding: 18px;
+      }
+
+      .stop-card__desc {
+        font-size: 13px;
+        margin-bottom: 14px;
+      }
+    }
+
     @media (max-width: 540px) {
+      .masthead-top {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .masthead-coord {
+        text-align: left;
+      }
+
+      .masthead-bottom {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .header-bio {
+        max-width: none;
+      }
+
+      .masthead-meta dd {
+        text-align: left;
+      }
+
+      .idx-row {
+        grid-template-columns: 1.8rem 1fr 2rem;
+      }
+
+      .idx-row__m {
+        display: none;
+      }
+
+      .social-links {
+        gap: 16px;
+      }
+
       .scroll-top {
         bottom: 20px;
         right: 20px;
@@ -681,16 +822,26 @@
       }
     }
 
-    button:not(:disabled):hover {
-      outline: 3px solid rgba(255, 255, 255, 0.85);
-      outline-offset: 0px;
+    /* -----REDUCED MOTION -----*/
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <a class="skip-link" href="#routes">Skip to route index</a>
+  <a class="skip-link" href="#film">Skip to route film</a>
 
   <!-- coordinate grid background -->
   <div class="grid-bg" id="grid-bg" aria-hidden="true"></div>
@@ -701,7 +852,7 @@
     <header>
       <div class="masthead-top">
         <div class="header-eyebrow">JANDASSS.ROUTE</div>
-        <div class="masthead-coord">44.78°N 20.51°E<br>41.77°N 4481°E</div>
+        <div class="masthead-coord">44.78°N 20.51°E<br>41.77°N 44.81°E</div>
       </div>
       <h1 class="header-logo">[JR]<br><span>Field</span><br>Notes</h1>
       <div class="masthead-bottom">
@@ -712,7 +863,7 @@
         <dl class="masthead-meta">
           <div>
             <dt>Index</dt>
-            <dd>06 routes / Ꝏ pending</dd>
+            <dd>06 routes / 04 pending</dd>
           </div>
           <div>
             <dt>Seasons</dt>
@@ -725,366 +876,4626 @@
         </dl>
       </div>
     </header>
+  </div>
 
-    <!-- ── ITINERARIES ── -->
-    <main id="routes">
-      <div class="section-label">// Itineraries</div>
-      <nav class="itinerary-list" aria-label="Itinerary list">
+  <!-- ── ROUTE FILM ── -->
+  <section class="stage" id="film" aria-label="Route film">
+    <div class="stage__pin" id="stagePin">
+      <canvas class="globe" id="globe" aria-hidden="true"></canvas>
+      <div class="film-bar" id="filmBar" aria-hidden="true"></div>
 
-        <!-- BALTIC COAST -->
+      <div class="readout" aria-hidden="true">
+        <span class="ro-num" id="roNum">ROUTE — / 10</span><br>
+        <span class="ro-city" id="roCity">AWAITING INPUT</span><br>
+        <span id="roCoord">44.78°N 20.51°E</span>
+      </div>
 
-        <a class="itinerary-item item-lead" href="Poland - September/index.html">
-          <div class="item-inner">
-            <span class="item-index">01</span>
-            <div>
-              <div class="item-meta">
-                <span class="item-tag">[INDUSTRIAL · COASTAL]</span>
-                <span class="item-date">SEP 11–15, 2026</span>
-                <span class="item-season autumn">AUTUMN</span>
-              </div>
-              <div class="item-title">BALTIC COAST:<br>GDAŃSK &amp; SURROUNDINGS</div>
-              <div class="item-desc">
-                Stocznia · ECS · Falowiec · Słowiński dunes ·
-                Stutthof memorial · Sopot pier.
-              </div>
-            </div>
-            <div class="item-right">
-              <span class="item-arrow">→</span>
-              <span class="item-preset">
-                <span class="dot dot-gold"></span>
-                WITNESS
-              </span>
-            </div>
-          </div>
+      <div class="intro" id="intro">
+        <p class="intro__eyebrow">// ROUTE FILM · 10 STOPS · 04 COMING SOON</p>
+        <p class="intro__line">SCROLL TO FLY<br>THE ROUTES</p>
+      </div>
+
+      <aside class="stop-card" id="stopCard" aria-live="polite">
+        <!-- filled by the scroll loop -->
+      </aside>
+    </div>
+  </section>
+
+  <div class="page">
+    <section class="sheet">
+      <div class="section-label">// Route index</div>
+      <nav class="idx-list" aria-label="Itinerary index">
+        <a class="idx-row" href="Poland - September/index.html">
+          <span class="idx-row__n">01</span>
+          <span class="idx-row__t">BALTIC COAST: GDAŃSK &amp; SURROUNDINGS</span>
+          <span class="idx-row__m">SEP 11–15, 2026 · AUTUMN</span>
+          <span class="idx-row__a">→</span>
         </a>
-
-        <!-- GERMANY COAST -->
-
-        <a class="itinerary-item" href="Germany - October/index.html">
-          <div class="item-inner">
-            <span class="item-index">02</span>
-            <div>
-              <div class="item-meta">
-                <span class="item-tag">[UPPER SWABIAN · AUTUMN]</span>
-                <span class="item-date">SEP 11–15, 2026</span>
-                <span class="item-season autumn">AUTUMN</span>
-              </div>
-              <div class="item-title">UPPER SWABIAN:<br>BAROQUE roadtrip</div>
-              <div class="item-desc">
-                Allgäu · Memmingen · Ulm · Blaubeuren · Bodensee · Kneipp Garten.
-              </div>
-            </div>
-            <div class="item-right">
-              <span class="item-arrow">→</span>
-              <span class="item-preset">
-                <span class="dot dot-rust"></span>
-                TRACE
-              </span>
-            </div>
-          </div>
+        <a class="idx-row" href="Germany - October/index.html">
+          <span class="idx-row__n">02</span>
+          <span class="idx-row__t">UPPER SWABIAN: BAROQUE ROADTRIP</span>
+          <span class="idx-row__m">SEP 11–15, 2026 · AUTUMN</span>
+          <span class="idx-row__a">→</span>
         </a>
-
-        <!-- LATVIA -->
-
-        <a class="itinerary-item" href="Latvia - October/index.html">
-          <div class="item-inner">
-            <span class="item-index">03</span>
-            <div>
-              <div class="item-meta">
-                <span class="item-tag">[AMBER LATVIA · AUTUMN]</span>
-                <span class="item-date">SEP 11–15, 2026</span>
-                <span class="item-season autumn">AUTUMN</span>
-              </div>
-              <div class="item-title">AMBER LATVIA:<br>AMBER & CONCRETE</div>
-              <div class="item-desc">
-                Riga · Sigulda · Rundäle Palace · Jūrmala · Pirts sauna
-              </div>
-            </div>
-            <div class="item-right">
-              <span class="item-arrow">→</span>
-              <span class="item-preset">
-                <span class="dot dot-moss"></span>
-                WITNESS
-              </span>
-            </div>
-          </div>
+        <a class="idx-row" href="Latvia - October/index.html">
+          <span class="idx-row__n">03</span>
+          <span class="idx-row__t">AMBER LATVIA: AMBER &amp; CONCRETE</span>
+          <span class="idx-row__m">SEP 11–15, 2026 · AUTUMN</span>
+          <span class="idx-row__a">→</span>
         </a>
-
-        <!-- POLSKA: NOC ŚWIĘTYCH -->
-        <a class="itinerary-item" href="Poland - November/index.html">
-          <div class="item-inner">
-            <span class="item-index">04</span>
-            <div>
-              <div class="item-meta">
-                <span class="item-tag">[URBAN · AUTUMN]</span>
-                <span class="item-date">OCT 31 – NOV 3, 2025</span>
-                <span class="item-season autumn">AUTUMN</span>
-              </div>
-              <div class="item-title">POLSKA:<br>NOC ŚWIĘTYCH</div>
-              <div class="item-desc">
-                Poznań · Bydgoszcz · Toruń — All Saints' Night at
-                Cmentarz Starofarny, mill islands, Backsteingotik.
-              </div>
-            </div>
-            <div class="item-right">
-              <span class="item-arrow">→</span>
-              <span class="item-preset">
-                <span class="dot dot-violet"></span>
-                REMEMBER
-              </span>
-            </div>
-          </div>
+        <a class="idx-row" href="Poland - November/index.html">
+          <span class="idx-row__n">04</span>
+          <span class="idx-row__t">POLSKA: NOC ŚWIĘTYCH</span>
+          <span class="idx-row__m">OCT 31 – NOV 3, 2025 · AUTUMN</span>
+          <span class="idx-row__a">→</span>
         </a>
-
-
-        <!--DDR BERLIN-->
-        <a class="itinerary-item" href="Germany - November/index.html">
-          <div class="item-inner">
-            <span class="item-index">05</span>
-            <div>
-              <div class="item-meta">
-                <span class="item-tag">[URBAN · BRUTALISM]</span>
-                <span class="item-date">NOV 2025 · FRI–MON</span>
-                <span class="item-season autumn">AUTUMN</span>
-              </div>
-              <div class="item-title">BERLIN:<br>BETON BRUT</div>
-              <div class="item-desc">
-                Karl-Marx-Allee · Stasi Museum · Mäusebunker · Marzahn ·
-                Treptower Park — four days tracing the DDR in concrete.
-              </div>
-            </div>
-            <div class="item-right">
-              <span class="item-arrow">→</span>
-              <span class="item-preset">
-                <span class="dot dot-moss"></span>
-                TRACE
-              </span>
-            </div>
-          </div>
+        <a class="idx-row" href="Germany - November/index.html">
+          <span class="idx-row__n">05</span>
+          <span class="idx-row__t">BERLIN: BETON BRUT</span>
+          <span class="idx-row__m">NOV 2025 · AUTUMN</span>
+          <span class="idx-row__a">→</span>
         </a>
-
-
-        <!-- BEOGRAD NYE -->
-        <a class="itinerary-item" href="Serbia - New Years eve/index.html" target="_blank" rel="noopener">
-          <div class="item-inner">
-            <span class="item-index">06</span>
-            <div>
-              <div class="item-meta">
-                <span class="item-tag">[BRUTALISM · NYE]</span>
-                <span class="item-date">DEC 30, 2025 – JAN 2, 2026</span>
-                <span class="item-season winter">WINTER</span>
-              </div>
-              <div class="item-title">BEOGRAD:<br>NEW YEAR'S EVE</div>
-              <div class="item-desc">
-                Novi Beograd · Genex Tower · Eastern City Gate ·
-                Zemun · Sava Promenada fireworks at midnight.
-              </div>
-            </div>
-            <div class="item-right">
-              <span class="item-arrow">→</span>
-              <span class="item-preset">
-                <span class="dot dot-violet"></span>
-                ENCOUNTER
-              </span>
-            </div>
-          </div>
+        <a class="idx-row" href="Serbia - New Years eve/index.html">
+          <span class="idx-row__n">06</span>
+          <span class="idx-row__t">BEOGRAD: NEW YEAR'S EVE</span>
+          <span class="idx-row__m">DEC 30, 2025 – JAN 2, 2026 · WINTER</span>
+          <span class="idx-row__a">→</span>
         </a>
-
-
-        <!-- AZERBAIGIAN
-      <a class="itinerary-item" 
-          href="Azerbaigian - February/index.html" 
-          target="_blank" 
-          rel="noopener">
-              <div class="item-inner">
-          <span class="item-index">07</span>
-          <div>
-            <div class="item-meta">
-              <span class="item-tag">[SILK ROAD · CAUCASUS]</span>
-              <span class="item-date">JAN 29 · FEB 3, 2027</span>
-              <span class="item-season winter">WINTER</span>
-            </div>
-            <div class="item-title">AZERBAIGIAN: FIRE & SILK ROAD</div>
-            <div class="item-desc">
-              Novi Beograd · Genex Tower · Eastern City Gate ·
-              Zemun · Sava Promenada fireworks at midnight.
-            </div>
-          </div>
-          <div class="item-right">
-            <span class="item-arrow">→</span>
-            <span class="item-preset">
-              <span class="dot dot-gold"></span>
-              RETRACE
-            </span>
-          </div>
+        <div class="idx-row is-soon" aria-label="Route 07, coming soon">  
+                    <span class="idx-row__n">07</span>
+          <span class="idx-row__t">AZERBAIGIAN: FIRE &amp; SILK ROAD</span>
+          <span class="idx-row__m">JAN 29 – FEB 3, 2027 · WINTER</span>
+          <span class="idx-row__a"><span class="item-season coming-soon">COMING SOON</span></span>
         </div>
-       -->
-
-        <!-- GEORGIA: SOVIET TRACES & CAUCASUS
-        <a class="itinerary-item" href="Georgia - April/index.html" target="_blank" rel="noopener">
-          <div class="item-inner">
-            <span class="item-index">08</span>
-            <div>
-              <div class="item-meta">
-                <span class="item-tag">[SOVIET · CAUCASUS]</span>
-                <span class="item-date">APR 8–15, 2027</span>
-                <span class="item-season spring">SPRING</span>
-              </div>
-              <div class="item-title">GEORGIA:<br>SOVIET TRACES &amp; CAUCASUS</div>
-              <div class="item-desc">
-                Tbilisi · Didgori · Kakheti · Gudauri – eight days reading the
-                Soviet city in concrete, mosaic and monument, with the Caucasus
-                a day trip away.
-              </div>
-            </div>
-            <div class="item-right">
-              <span class="item-arrow">→</span>
-              <span class="item-preset">
-                <span class="dot dot-ochre"></span>
-                READ
-              </span>
-            </div>
-          </div>
-        </a>
-         -->
-
-        <!-- TEXEL: WIND, E-BIKE & NORTH SEA
-        <a class="itinerary-item"
-          href="Holland - June/index.html"
-          target="_blank" rel="noopener">
-          <div class="item-inner">
-            <span class="item-index">09</span>
-            <div>
-              <div class="item-meta">
-                <span class="item-tag">[ISLAND · NORTH SEA]</span>
-                <span class="item-date">MAY 29 – JUN 2, 2027</span>
-                <span class="item-season spring">SPRING</span>
-              </div>
-              <div class="item-title">TEXEL:<br>WIND, E-BIKE &amp; NORTH SEA</div>
-              <div class="item-desc">
-                Amsterdam · Alkmaar · Den Helder · Texel — five days car-free,
-                three of them on the island by e-bike, with a red lighthouse
-                at the end of the road.
-              </div>
-            </div>
-            <div class="item-right">
-              <span class="item-arrow">→</span>
-              <span class="item-preset">
-                <span class="dot" style="background:#E4513F;"></span>
-                CYCLE
-              </span>
-            </div>
-          </div>
-        </a>
-          -->
-
-        <!-- KAZAKHSTAN & KYRGYZSTAN – temporarily hidden, uncomment to show
-        <a class="itinerary-item" href="Kazakistan & Kirghizistan - September/index.html" target="_blank"
-          rel="noopener">
-          <div class="item-inner">
-            <span class="item-index">10</span>
-            <div>
-              <div class="item-meta">
-                <span class="item-tag">[OVERWRITTEN · STEPPE]</span>
-                <span class="item-date">SEP 16–26, 2027</span>
-                <span class="item-season autumn">AUTUMN</span>
-              </div>
-              <div class="item-title">KAZAKHSTAN &amp;<br>KYRGYZSTAN: STEPPE → SUMMITS</div>
-              <div class="item-desc">
-                Astana · Baikonur · Almaty · Bishkek — eleven days across two countries, reading a
-                nation rebuilt over its Soviet layers: from a Shuttle that never came home to
-                Bishkek's mosaic country.
-              </div>
-            </div>
-            <div class="item-right">
-              <span class="item-arrow">→</span>
-              <span class="item-preset"><span class="dot dot-sky"></span>LAYERS</span>
-            </div>
-          </div>
-        </a>
-        -->
-        <!-- PLACEHOLDER – more coming -->
-        <div class="itinerary-item item-soon">
-          <div class="item-inner">
-            <span class="item-index">06</span>
-            <div>
-              <div class="item-meta">
-                <span class="item-tag">[COMING SOON]</span>
-              </div>
-              <div class="item-title">NEXT ROUTE<br>IN PROGRESS</div>
-            </div>
-            <div class="item-right">
-              <span class="item-arrow">–</span>
-            </div>
-          </div>
+        <!-- <a class="idx-row" href="Azerbaigian - February/index.html">
+          <span class="idx-row__n">07</span>
+          <span class="idx-row__t">AZERBAIGIAN: FIRE &amp; SILK ROAD</span>
+          <span class="idx-row__m">JAN 29 – FEB 3, 2027 · WINTER</span>
+          <span class="idx-row__a">→</span>
+        </a> -->
+        <div class="idx-row is-soon" aria-label="Route 08, coming soon">
+                    <span class="idx-row__n">08</span>
+          <span class="idx-row__t">GEORGIA: SOVIET TRACES &amp; CAUCASUS</span>
+          <span class="idx-row__m">APR 8–15, 2027 · SPRING</span>
+          <span class="idx-row__a"><span class="item-season coming-soon">COMING SOON</span></span>
         </div>
-
+        <!-- <a class="idx-row" href="Georgia - April/index.html">
+          <span class="idx-row__n">08</span>
+          <span class="idx-row__t">GEORGIA: SOVIET TRACES &amp; CAUCASUS</span>
+          <span class="idx-row__m">APR 8–15, 2027 · SPRING</span>
+          <span class="idx-row__a">→</span>
+        </a> -->
+        <div class="idx-row is-soon" aria-label="Route 09, coming soon">
+                    <span class="idx-row__n">09</span>
+          <span class="idx-row__t">TEXEL: WIND, E-BIKE &amp; NORTH SEA</span>
+          <span class="idx-row__m">MAY 29 – JUN 2, 2027 · SPRING</span>
+          <span class="idx-row__a"><span class="item-season coming-soon">COMING SOON</span></span>
+        </div>
+        <!-- <a class="idx-row" href="Holland - June/index.html">
+          <span class="idx-row__n">09</span>
+          <span class="idx-row__t">TEXEL: WIND, E-BIKE &amp; NORTH SEA</span>
+          <span class="idx-row__m">MAY 29 – JUN 2, 2027 · SPRING</span>
+          <span class="idx-row__a">→</span>
+        </a> -->
+        <div class="idx-row is-soon" aria-label="Route 10, coming soon">
+                    <span class="idx-row__n">10</span>
+          <span class="idx-row__t">KAZAKHSTAN &amp; KYRGYZSTAN: STEPPE → SUMMITS</span>
+          <span class="idx-row__m">SEP 16–26, 2027 · AUTUMN</span>
+          <span class="idx-row__a"><span class="item-season coming-soon">COMING SOON</span></span>
+        </div>
+        <!-- <a class="idx-row" href="Kazakistan & Kirghizistan - September/index.html">
+          <span class="idx-row__n">10</span>
+          <span class="idx-row__t">KAZAKHSTAN &amp; KYRGYZSTAN: STEPPE → SUMMITS</span>
+          <span class="idx-row__m">SEP 16–26, 2027 · AUTUMN</span>
+          <span class="idx-row__a">→</span>
+        </a> -->
+        <div class="idx-row is-soon">
+          <span class="idx-row__n">11+</span>
+          <span class="idx-row__t">NEXT ROUTE IN PROGRESS</span>
+          <span class="idx-row__m">2027+ · DRAFT</span>
+          <span class="idx-row__a">–</span>
+        </div>
       </nav>
-    </main>
 
-    <div class="divider-accent"></div>
+      <!--  SOCIAL  -->
+      <section class="social-section" aria-label="Social links">
+        <div class="section-label">// Follow</div>
+        <div class="social-links">
+          <a class="social-link" href="https://instagram.com/jandasss.route" target="_blank" rel="noopener">
+            Instagram
+          </a>
+          <a class="social-link" href="https://tiktok.com/@jandasss.route" target="_blank" rel="noopener">
+            TikTok
+          </a>
+        </div>
+      </section>
 
-    <!--  SOCIAL  -->
-    <section class="social-section" aria-label="Social links">
-      <div class="section-label">// Follow</div>
-      <div class="social-links">
-        <a class="social-link" href="https://instagram.com/jandasss.route" target="_blank" rel="noopener">
-          Instagram
-        </a>
-        <a class="social-link" href="https://tiktok.com/@jandasss.route" target="_blank" rel="noopener">
-          TikTok
-        </a>
-      </div>
+      <!--  FOOTER  -->
+      <footer>
+        <div class="footer-inner">
+          <span class="footer-brand">JANDASSS.ROUTE</span>
+          <span class="footer-note">Urban routes &amp; architectural memory</span>
+        </div>
+      </footer>
     </section>
+  </div>
 
-    <!--  FOOTER  -->
-    <footer>
-      <div class="footer-inner">
-        <span class="footer-brand">JANDASSS.ROUTE</span>
-        <span class="footer-note">Urban routes &amp; architectural memory</span>
-      </div>
-    </footer>
-    <!-- SCROLL TO TOP -->
-    <button class="scroll-top" id="scrollTop" aria-label="Back to top">
-      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M10 15V5M10 5L5 10M10 5L15 10" stroke="var(--bg)" stroke-width="2" stroke-linecap="square" />
-      </svg>
-    </button>
-  </div><!-- /page -->
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top" id="scrollTop" aria-label="Back to top">
+    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 15V5M10 5L5 10M10 5L15 10" stroke="var(--bg)" stroke-width="2" stroke-linecap="square" />
+    </svg>
+  </button>
+
+  <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
 
   <script>
-    /*  coordinate labels on grid intersections  */
     (function () {
-      const container = document.getElementById('grid-bg');
-      if (!container) return;
+      'use strict';
 
-      const STEP = 80; // must match CSS grid spacing
-      const LAT_RANGE = 12; // degrees latitude shown
-      const LNG_RANGE = 20; // degrees longitude shown
-      const LAT_START = 44.0; // roughly Belgrade–GdaÅ„sk band â€” Preset 02 Warm/Sunny/Heritage
-      const LNG_START = 14.0;
-      let timer;
+      /* ============================================================
+         HELPERS  (patterns/engine.md)
+         ============================================================ */
+      const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const range = (v, a, b) => clamp((v - a) / (b - a));
+      const smoothstep = (t) => t * t * (3 - 2 * t);
+      const DEG = Math.PI / 180;
 
-      function build() {
-        const W = window.innerWidth;
-        const H = document.documentElement.scrollHeight;
-        const cols = Math.floor(W / STEP);
-        const rows = Math.floor(H / STEP) + 2;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ============================================================
+         CONTENT  (every word lives here)
+         ============================================================ */
+      const ROUTES = [
+        {
+          index: '01', city: 'GDAŃSK', coord: '54.35°N 18.65°E',
+          tag: 'INDUSTRIAL · COASTAL', date: 'SEP 11–15, 2026',
+          season: 'AUTUMN', seasonCls: 'autumn',
+          title: 'BALTIC COAST:<br>GDAŃSK &amp; SURROUNDINGS',
+          desc: 'Stocznia · ECS · Falowiec · Słowiński dunes · Stutthof memorial · Sopot pier.',
+          dot: 'gold', preset: 'WITNESS',
+          lat: 54.35, lon: 18.65, href: 'Poland - September/index.html',
+        },
+        {
+          index: '02', city: 'ULM', coord: '48.40°N 10.00°E',
+          tag: 'UPPER SWABIAN · AUTUMN', date: 'SEP 11–15, 2026',
+          season: 'AUTUMN', seasonCls: 'autumn',
+          title: 'UPPER SWABIAN:<br>BAROQUE ROADTRIP',
+          desc: 'Allgäu · Memmingen · Ulm · Blaubeuren · Bodensee · Kneipp Garten.',
+          dot: 'rust', preset: 'TRACE',
+          lat: 48.40, lon: 10.00, href: 'Germany - October/index.html',
+        },
+        {
+          index: '03', city: 'RIGA', coord: '56.95°N 24.11°E',
+          tag: 'AMBER LATVIA · AUTUMN', date: 'SEP 11–15, 2026',
+          season: 'AUTUMN', seasonCls: 'autumn',
+          title: 'AMBER LATVIA:<br>AMBER &amp; CONCRETE',
+          desc: 'Riga · Sigulda · Rundäle Palace · Jūrmala · Pirts sauna.',
+          dot: 'moss', preset: 'WITNESS',
+          lat: 56.95, lon: 24.11, href: 'Latvia - October/index.html',
+        },
+        {
+          index: '04', city: 'TORUŃ', coord: '53.01°N 18.61°E',
+          tag: 'URBAN · AUTUMN', date: 'OCT 31 – NOV 3, 2025',
+          season: 'AUTUMN', seasonCls: 'autumn',
+          title: 'POLSKA:<br>NOC ŚWIĘTYCH',
+          desc: "Poznań · Bydgoszcz · Toruń — All Saints' Night at Cmentarz Starofarny, mill islands, Backsteingotik.",
+          dot: 'violet', preset: 'REMEMBER',
+          lat: 53.01, lon: 18.61, href: 'Poland - November/index.html',
+        },
+        {
+          index: '05', city: 'BERLIN', coord: '52.52°N 13.40°E',
+          tag: 'URBAN · BRUTALISM', date: 'NOV 2025 · FRI–MON',
+          season: 'AUTUMN', seasonCls: 'autumn',
+          title: 'BERLIN:<br>BETON BRUT',
+          desc: 'Karl-Marx-Allee · Stasi Museum · Mäusebunker · Marzahn · Treptower Park — four days tracing the DDR in concrete.',
+          dot: 'moss', preset: 'TRACE',
+          lat: 52.52, lon: 13.40, href: 'Germany - November/index.html',
+        },
+        {
+          index: '06', city: 'BEOGRAD', coord: '44.81°N 20.46°E',
+          tag: 'BRUTALISM · NYE', date: 'DEC 30, 2025 – JAN 2, 2026',
+          season: 'WINTER', seasonCls: 'winter',
+          title: "BEOGRAD:<br>NEW YEAR'S EVE",
+          desc: 'Novi Beograd · Genex Tower · Eastern City Gate · Zemun · Sava Promenada fireworks at midnight.',
+          dot: 'violet', preset: 'ENCOUNTER',
+          lat: 44.81, lon: 20.46, href: 'Serbia - New Years eve/index.html',
+        },
+        {
+          index: '07', city: 'BAKU', coord: '40.38°N 49.85°E',
+          tag: 'SILK ROAD · CAUCASUS', date: 'JAN 29 – FEB 3, 2027',
+          season: 'WINTER', seasonCls: 'winter',
+          title: 'AZERBAIGIAN:<br>FIRE &amp; SILK ROAD',
+          desc: 'Old City · Maiden Tower · Flame Towers · mud volcanoes · Sheki palace · Piti caravanserai · Silk Road halva.',
+          dot: 'gold', preset: 'RETRACE',
+          lat: 40.38, lon: 49.85, comingSoon: true, href: null,
+          //lat: 40.38, lon: 49.85, href: 'Azerbaigian - February/index.html',
+        },
+        {
+          index: '08', city: 'TBILISI', coord: '41.72°N 44.79°E',
+          tag: 'SOVIET · CAUCASUS', date: 'APR 8–15, 2027',
+          season: 'SPRING', seasonCls: 'spring',
+          title: 'GEORGIA:<br>SOVIET TRACES &amp; CAUCASUS',
+          desc: 'Tbilisi · Didgori · Kakheti · Gudauri — eight days reading the Soviet city in concrete, mosaic and monument.',
+          dot: 'ochre', preset: 'READ',
+          lat: 41.72, lon: 44.79, comingSoon: true, href: null,
+          //lat: 41.72, lon: 44.79, href: 'Georgia - April/index.html',
+        },
+        {
+          index: '09', city: 'TEXEL', coord: '51.74°N 5.05°E',
+          tag: 'ISLAND · NORTH SEA', date: 'MAY 29 – JUN 2, 2027',
+          season: 'SPRING', seasonCls: 'spring',
+          title: 'TEXEL:<br>WIND, E-BIKE &amp; NORTH SEA',
+          desc: 'Amsterdam · Alkmaar · Den Helder · Texel — five days car-free, three of them on the island by e-bike.',
+          dot: 'sky', preset: 'CYCLE',
+          lat: 51.74, lon: 5.05, comingSoon: true, href: null,
+          //lat: 51.74, lon: 5.05, href: 'Holland - June/index.html',
+        },
+        {
+          index: '10', city: 'KAZAKHSTAN', coord: '43.24°N 76.89°E',
+          tag: 'STEPPE · OVERWRITTEN', date: 'SEP 16–26, 2027',
+          season: 'AUTUMN', seasonCls: 'autumn',
+          title: 'KAZAKHSTAN &amp;<br>KYRGYZSTAN: STEPPE → SUMMITS',
+          desc: 'Astana · Baikonur · Almaty · Bishkek — eleven days across two countries, reading a nation rebuilt over its Soviet layers.',
+          dot: 'sky', preset: 'LAYERS',
+          lat: 43.24, lon: 76.89, comingSoon: true, href: null,
+          //lat: 43.24, lon: 76.89, href: 'Kazakistan & Kirghizistan - September/index.html',
+        },
+      ];
+
+      const PENDING = [];
+
+      const DRAFT = {
+        index: '11+', city: 'MORE COMING', coord: 'DRAFT DESK',
+        tag: 'DRAFT', date: '2027+', season: '', seasonCls: '',
+        title: 'NEXT ROUTE<br>IN PROGRESS',
+        desc: 'The next field notes are in draft — more routes on the desk, from the desk to the field.',
+        dot: '', preset: 'DRAFT', href: null,
+      };
+
+      /* ============================================================
+         GEOGRAPHIC LAND POINTS
+         Generated from Basemap / GSHHG coastline polygons (intermediate resolution).
+         Points are sampled only inside land geometry; no runtime network dependency.
+         ============================================================ */
+      // Caspian Sea (Xezer denizi): inland-water cutout for the dotted land mask.
+      // Polygon coordinates are [longitude, latitude].
+      const CASPIAN_COASTLINE = [
+        [47.4, 46.7], [48.5, 47.2], [50.0, 47.5], [51.7, 47.4],
+        [52.8, 46.7], [53.5, 45.7], [53.7, 44.4], [53.4, 43.0],
+        [53.5, 41.5], [53.8, 40.2], [53.6, 39.0], [53.0, 37.8],
+        [52.1, 36.8], [51.0, 36.6], [50.0, 37.0], [49.1, 37.8],
+        [48.6, 38.8], [48.3, 39.8], [48.0, 40.8], [47.7, 41.8],
+        [47.2, 42.8], [47.0, 43.8], [47.0, 44.8], [47.1, 45.8]
+      ];
+
+      function isInsideCaspian(lon, lat) {
+        let inside = false;
+        for (let i = 0, j = CASPIAN_COASTLINE.length - 1; i < CASPIAN_COASTLINE.length; j = i++) {
+          const [xi, yi] = CASPIAN_COASTLINE[i];
+          const [xj, yj] = CASPIAN_COASTLINE[j];
+          const crosses = ((yi > lat) !== (yj > lat)) &&
+            (lon < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-9) + xi);
+          if (crosses) inside = !inside;
+        }
+        return inside;
+      }
+
+      const LAND = [
+        [-55.00, -69.00],
+        [-53.00, -73.00],
+        [-53.00, -71.00],
+        [-53.00, -69.00],
+        [-51.00, -73.00],
+        [-51.00, -71.00],
+        [-49.00, -73.00],
+        [-49.00, -71.00],
+        [-49.00, -69.00],
+        [-49.00, 69.00],
+        [-47.00, -73.00],
+        [-47.00, -71.00],
+        [-47.00, -69.00],
+        [-47.00, -67.00],
+        [-45.00, -73.00],
+        [-45.00, -71.00],
+        [-45.00, -69.00],
+        [-45.00, -67.00],
+        [-45.00, 169.00],
+        [-45.00, 171.00],
+        [-43.00, -71.00],
+        [-43.00, -69.00],
+        [-43.00, -67.00],
+        [-43.00, -65.00],
+        [-43.00, 147.00],
+        [-43.00, 171.00],
+        [-43.00, 173.00],
+        [-41.00, -73.00],
+        [-41.00, -71.00],
+        [-41.00, -69.00],
+        [-41.00, -67.00],
+        [-41.00, -63.00],
+        [-41.00, 145.00],
+        [-41.00, 147.00],
+        [-41.00, 173.00],
+        [-41.00, 175.00],
+        [-39.00, -73.00],
+        [-39.00, -71.00],
+        [-39.00, -69.00],
+        [-39.00, -67.00],
+        [-39.00, -65.00],
+        [-39.00, -63.00],
+        [-39.00, 175.00],
+        [-39.00, 177.00],
+        [-37.00, -73.00],
+        [-37.00, -71.00],
+        [-37.00, -69.00],
+        [-37.00, -67.00],
+        [-37.00, -65.00],
+        [-37.00, -63.00],
+        [-37.00, -61.00],
+        [-37.00, -59.00],
+        [-37.00, -57.00],
+        [-37.00, 141.00],
+        [-37.00, 143.00],
+        [-37.00, 145.00],
+        [-37.00, 147.00],
+        [-37.00, 149.00],
+        [-37.00, 175.00],
+        [-35.00, -71.00],
+        [-35.00, -69.00],
+        [-35.00, -67.00],
+        [-35.00, -65.00],
+        [-35.00, -63.00],
+        [-35.00, -61.00],
+        [-35.00, -59.00],
+        [-35.00, 117.00],
+        [-35.00, 137.00],
+        [-35.00, 139.00],
+        [-35.00, 141.00],
+        [-35.00, 143.00],
+        [-35.00, 145.00],
+        [-35.00, 147.00],
+        [-35.00, 149.00],
+        [-33.00, -71.00],
+        [-33.00, -69.00],
+        [-33.00, -67.00],
+        [-33.00, -65.00],
+        [-33.00, -63.00],
+        [-33.00, -61.00],
+        [-33.00, -59.00],
+        [-33.00, -57.00],
+        [-33.00, -55.00],
+        [-33.00, -53.00],
+        [-33.00, 19.00],
+        [-33.00, 21.00],
+        [-33.00, 23.00],
+        [-33.00, 25.00],
+        [-33.00, 27.00],
+        [-33.00, 117.00],
+        [-33.00, 119.00],
+        [-33.00, 121.00],
+        [-33.00, 123.00],
+        [-33.00, 135.00],
+        [-33.00, 137.00],
+        [-33.00, 139.00],
+        [-33.00, 141.00],
+        [-33.00, 143.00],
+        [-33.00, 145.00],
+        [-33.00, 147.00],
+        [-33.00, 149.00],
+        [-33.00, 151.00],
+        [-31.00, -71.00],
+        [-31.00, -69.00],
+        [-31.00, -67.00],
+        [-31.00, -65.00],
+        [-31.00, -63.00],
+        [-31.00, -61.00],
+        [-31.00, -59.00],
+        [-31.00, -57.00],
+        [-31.00, -55.00],
+        [-31.00, -53.00],
+        [-31.00, 19.00],
+        [-31.00, 21.00],
+        [-31.00, 23.00],
+        [-31.00, 25.00],
+        [-31.00, 27.00],
+        [-31.00, 29.00],
+        [-31.00, 117.00],
+        [-31.00, 119.00],
+        [-31.00, 121.00],
+        [-31.00, 123.00],
+        [-31.00, 125.00],
+        [-31.00, 127.00],
+        [-31.00, 129.00],
+        [-31.00, 131.00],
+        [-31.00, 133.00],
+        [-31.00, 135.00],
+        [-31.00, 137.00],
+        [-31.00, 139.00],
+        [-31.00, 141.00],
+        [-31.00, 143.00],
+        [-31.00, 145.00],
+        [-31.00, 147.00],
+        [-31.00, 149.00],
+        [-31.00, 151.00],
+        [-31.00, 153.00],
+        [-29.00, -71.00],
+        [-29.00, -69.00],
+        [-29.00, -67.00],
+        [-29.00, -65.00],
+        [-29.00, -63.00],
+        [-29.00, -61.00],
+        [-29.00, -59.00],
+        [-29.00, -57.00],
+        [-29.00, -55.00],
+        [-29.00, -53.00],
+        [-29.00, -51.00],
+        [-29.00, 17.00],
+        [-29.00, 19.00],
+        [-29.00, 21.00],
+        [-29.00, 23.00],
+        [-29.00, 25.00],
+        [-29.00, 27.00],
+        [-29.00, 29.00],
+        [-29.00, 31.00],
+        [-29.00, 115.00],
+        [-29.00, 117.00],
+        [-29.00, 119.00],
+        [-29.00, 121.00],
+        [-29.00, 123.00],
+        [-29.00, 125.00],
+        [-29.00, 127.00],
+        [-29.00, 129.00],
+        [-29.00, 131.00],
+        [-29.00, 133.00],
+        [-29.00, 135.00],
+        [-29.00, 137.00],
+        [-29.00, 139.00],
+        [-29.00, 141.00],
+        [-29.00, 143.00],
+        [-29.00, 145.00],
+        [-29.00, 147.00],
+        [-29.00, 149.00],
+        [-29.00, 151.00],
+        [-29.00, 153.00],
+        [-27.00, -69.00],
+        [-27.00, -67.00],
+        [-27.00, -65.00],
+        [-27.00, -63.00],
+        [-27.00, -61.00],
+        [-27.00, -59.00],
+        [-27.00, -57.00],
+        [-27.00, -55.00],
+        [-27.00, -53.00],
+        [-27.00, -51.00],
+        [-27.00, -49.00],
+        [-27.00, 17.00],
+        [-27.00, 19.00],
+        [-27.00, 21.00],
+        [-27.00, 23.00],
+        [-27.00, 25.00],
+        [-27.00, 27.00],
+        [-27.00, 29.00],
+        [-27.00, 31.00],
+        [-27.00, 115.00],
+        [-27.00, 117.00],
+        [-27.00, 119.00],
+        [-27.00, 121.00],
+        [-27.00, 123.00],
+        [-27.00, 125.00],
+        [-27.00, 127.00],
+        [-27.00, 129.00],
+        [-27.00, 131.00],
+        [-27.00, 133.00],
+        [-27.00, 135.00],
+        [-27.00, 137.00],
+        [-27.00, 139.00],
+        [-27.00, 141.00],
+        [-27.00, 143.00],
+        [-27.00, 145.00],
+        [-27.00, 147.00],
+        [-27.00, 149.00],
+        [-27.00, 151.00],
+        [-27.00, 153.00],
+        [-25.00, -69.00],
+        [-25.00, -67.00],
+        [-25.00, -65.00],
+        [-25.00, -63.00],
+        [-25.00, -61.00],
+        [-25.00, -59.00],
+        [-25.00, -57.00],
+        [-25.00, -55.00],
+        [-25.00, -53.00],
+        [-25.00, -51.00],
+        [-25.00, -49.00],
+        [-25.00, 15.00],
+        [-25.00, 17.00],
+        [-25.00, 19.00],
+        [-25.00, 21.00],
+        [-25.00, 23.00],
+        [-25.00, 25.00],
+        [-25.00, 27.00],
+        [-25.00, 29.00],
+        [-25.00, 31.00],
+        [-25.00, 33.00],
+        [-25.00, 45.00],
+        [-25.00, 115.00],
+        [-25.00, 117.00],
+        [-25.00, 119.00],
+        [-25.00, 121.00],
+        [-25.00, 123.00],
+        [-25.00, 125.00],
+        [-25.00, 127.00],
+        [-25.00, 129.00],
+        [-25.00, 131.00],
+        [-25.00, 133.00],
+        [-25.00, 135.00],
+        [-25.00, 137.00],
+        [-25.00, 139.00],
+        [-25.00, 141.00],
+        [-25.00, 143.00],
+        [-25.00, 145.00],
+        [-25.00, 147.00],
+        [-25.00, 149.00],
+        [-25.00, 151.00],
+        [-23.00, -69.00],
+        [-23.00, -67.00],
+        [-23.00, -65.00],
+        [-23.00, -63.00],
+        [-23.00, -61.00],
+        [-23.00, -59.00],
+        [-23.00, -57.00],
+        [-23.00, -55.00],
+        [-23.00, -53.00],
+        [-23.00, -51.00],
+        [-23.00, -49.00],
+        [-23.00, -47.00],
+        [-23.00, -45.00],
+        [-23.00, 15.00],
+        [-23.00, 17.00],
+        [-23.00, 19.00],
+        [-23.00, 21.00],
+        [-23.00, 23.00],
+        [-23.00, 25.00],
+        [-23.00, 27.00],
+        [-23.00, 29.00],
+        [-23.00, 31.00],
+        [-23.00, 33.00],
+        [-23.00, 35.00],
+        [-23.00, 45.00],
+        [-23.00, 47.00],
+        [-23.00, 115.00],
+        [-23.00, 117.00],
+        [-23.00, 119.00],
+        [-23.00, 121.00],
+        [-23.00, 123.00],
+        [-23.00, 125.00],
+        [-23.00, 127.00],
+        [-23.00, 129.00],
+        [-23.00, 131.00],
+        [-23.00, 133.00],
+        [-23.00, 135.00],
+        [-23.00, 137.00],
+        [-23.00, 139.00],
+        [-23.00, 141.00],
+        [-23.00, 143.00],
+        [-23.00, 145.00],
+        [-23.00, 147.00],
+        [-23.00, 149.00],
+        [-21.00, -69.00],
+        [-21.00, -67.00],
+        [-21.00, -65.00],
+        [-21.00, -63.00],
+        [-21.00, -61.00],
+        [-21.00, -59.00],
+        [-21.00, -57.00],
+        [-21.00, -55.00],
+        [-21.00, -53.00],
+        [-21.00, -51.00],
+        [-21.00, -49.00],
+        [-21.00, -47.00],
+        [-21.00, -45.00],
+        [-21.00, -43.00],
+        [-21.00, -41.00],
+        [-21.00, 15.00],
+        [-21.00, 17.00],
+        [-21.00, 19.00],
+        [-21.00, 21.00],
+        [-21.00, 23.00],
+        [-21.00, 25.00],
+        [-21.00, 27.00],
+        [-21.00, 29.00],
+        [-21.00, 31.00],
+        [-21.00, 33.00],
+        [-21.00, 35.00],
+        [-21.00, 45.00],
+        [-21.00, 47.00],
+        [-21.00, 117.00],
+        [-21.00, 119.00],
+        [-21.00, 121.00],
+        [-21.00, 123.00],
+        [-21.00, 125.00],
+        [-21.00, 127.00],
+        [-21.00, 129.00],
+        [-21.00, 131.00],
+        [-21.00, 133.00],
+        [-21.00, 135.00],
+        [-21.00, 137.00],
+        [-21.00, 139.00],
+        [-21.00, 141.00],
+        [-21.00, 143.00],
+        [-21.00, 145.00],
+        [-21.00, 147.00],
+        [-21.00, 149.00],
+        [-21.00, 165.00],
+        [-19.00, -69.00],
+        [-19.00, -67.00],
+        [-19.00, -65.00],
+        [-19.00, -63.00],
+        [-19.00, -61.00],
+        [-19.00, -59.00],
+        [-19.00, -57.00],
+        [-19.00, -55.00],
+        [-19.00, -53.00],
+        [-19.00, -51.00],
+        [-19.00, -49.00],
+        [-19.00, -47.00],
+        [-19.00, -45.00],
+        [-19.00, -43.00],
+        [-19.00, -41.00],
+        [-19.00, 13.00],
+        [-19.00, 15.00],
+        [-19.00, 17.00],
+        [-19.00, 19.00],
+        [-19.00, 21.00],
+        [-19.00, 23.00],
+        [-19.00, 25.00],
+        [-19.00, 27.00],
+        [-19.00, 29.00],
+        [-19.00, 31.00],
+        [-19.00, 33.00],
+        [-19.00, 35.00],
+        [-19.00, 45.00],
+        [-19.00, 47.00],
+        [-19.00, 49.00],
+        [-19.00, 123.00],
+        [-19.00, 125.00],
+        [-19.00, 127.00],
+        [-19.00, 129.00],
+        [-19.00, 131.00],
+        [-19.00, 133.00],
+        [-19.00, 135.00],
+        [-19.00, 137.00],
+        [-19.00, 139.00],
+        [-19.00, 141.00],
+        [-19.00, 143.00],
+        [-19.00, 145.00],
+        [-17.00, -71.00],
+        [-17.00, -69.00],
+        [-17.00, -67.00],
+        [-17.00, -65.00],
+        [-17.00, -63.00],
+        [-17.00, -61.00],
+        [-17.00, -59.00],
+        [-17.00, -57.00],
+        [-17.00, -55.00],
+        [-17.00, -53.00],
+        [-17.00, -51.00],
+        [-17.00, -49.00],
+        [-17.00, -47.00],
+        [-17.00, -45.00],
+        [-17.00, -43.00],
+        [-17.00, -41.00],
+        [-17.00, 13.00],
+        [-17.00, 15.00],
+        [-17.00, 17.00],
+        [-17.00, 19.00],
+        [-17.00, 21.00],
+        [-17.00, 23.00],
+        [-17.00, 25.00],
+        [-17.00, 27.00],
+        [-17.00, 29.00],
+        [-17.00, 31.00],
+        [-17.00, 33.00],
+        [-17.00, 35.00],
+        [-17.00, 37.00],
+        [-17.00, 39.00],
+        [-17.00, 45.00],
+        [-17.00, 47.00],
+        [-17.00, 49.00],
+        [-17.00, 123.00],
+        [-17.00, 125.00],
+        [-17.00, 127.00],
+        [-17.00, 129.00],
+        [-17.00, 131.00],
+        [-17.00, 133.00],
+        [-17.00, 135.00],
+        [-17.00, 137.00],
+        [-17.00, 139.00],
+        [-17.00, 141.00],
+        [-17.00, 143.00],
+        [-17.00, 145.00],
+        [-15.00, -75.00],
+        [-15.00, -73.00],
+        [-15.00, -71.00],
+        [-15.00, -69.00],
+        [-15.00, -67.00],
+        [-15.00, -65.00],
+        [-15.00, -63.00],
+        [-15.00, -61.00],
+        [-15.00, -59.00],
+        [-15.00, -57.00],
+        [-15.00, -55.00],
+        [-15.00, -53.00],
+        [-15.00, -51.00],
+        [-15.00, -49.00],
+        [-15.00, -47.00],
+        [-15.00, -45.00],
+        [-15.00, -43.00],
+        [-15.00, -41.00],
+        [-15.00, -39.00],
+        [-15.00, 13.00],
+        [-15.00, 15.00],
+        [-15.00, 17.00],
+        [-15.00, 19.00],
+        [-15.00, 21.00],
+        [-15.00, 23.00],
+        [-15.00, 25.00],
+        [-15.00, 27.00],
+        [-15.00, 29.00],
+        [-15.00, 31.00],
+        [-15.00, 33.00],
+        [-15.00, 35.00],
+        [-15.00, 37.00],
+        [-15.00, 39.00],
+        [-15.00, 49.00],
+        [-15.00, 127.00],
+        [-15.00, 129.00],
+        [-15.00, 131.00],
+        [-15.00, 133.00],
+        [-15.00, 135.00],
+        [-15.00, 143.00],
+        [-15.00, 145.00],
+        [-15.00, 167.00],
+        [-13.00, -75.00],
+        [-13.00, -73.00],
+        [-13.00, -71.00],
+        [-13.00, -69.00],
+        [-13.00, -67.00],
+        [-13.00, -65.00],
+        [-13.00, -63.00],
+        [-13.00, -61.00],
+        [-13.00, -59.00],
+        [-13.00, -57.00],
+        [-13.00, -55.00],
+        [-13.00, -53.00],
+        [-13.00, -51.00],
+        [-13.00, -49.00],
+        [-13.00, -47.00],
+        [-13.00, -45.00],
+        [-13.00, -43.00],
+        [-13.00, -41.00],
+        [-13.00, -39.00],
+        [-13.00, 13.00],
+        [-13.00, 15.00],
+        [-13.00, 17.00],
+        [-13.00, 19.00],
+        [-13.00, 21.00],
+        [-13.00, 23.00],
+        [-13.00, 25.00],
+        [-13.00, 27.00],
+        [-13.00, 29.00],
+        [-13.00, 31.00],
+        [-13.00, 33.00],
+        [-13.00, 35.00],
+        [-13.00, 37.00],
+        [-13.00, 39.00],
+        [-13.00, 49.00],
+        [-13.00, 131.00],
+        [-13.00, 133.00],
+        [-13.00, 135.00],
+        [-13.00, 143.00],
+        [-11.00, -77.00],
+        [-11.00, -75.00],
+        [-11.00, -73.00],
+        [-11.00, -71.00],
+        [-11.00, -69.00],
+        [-11.00, -67.00],
+        [-11.00, -65.00],
+        [-11.00, -63.00],
+        [-11.00, -61.00],
+        [-11.00, -59.00],
+        [-11.00, -57.00],
+        [-11.00, -55.00],
+        [-11.00, -53.00],
+        [-11.00, -51.00],
+        [-11.00, -49.00],
+        [-11.00, -47.00],
+        [-11.00, -45.00],
+        [-11.00, -43.00],
+        [-11.00, -41.00],
+        [-11.00, -39.00],
+        [-11.00, 15.00],
+        [-11.00, 17.00],
+        [-11.00, 19.00],
+        [-11.00, 21.00],
+        [-11.00, 23.00],
+        [-11.00, 25.00],
+        [-11.00, 27.00],
+        [-11.00, 29.00],
+        [-11.00, 31.00],
+        [-11.00, 33.00],
+        [-11.00, 35.00],
+        [-11.00, 37.00],
+        [-11.00, 39.00],
+        [-9.00, -77.00],
+        [-9.00, -75.00],
+        [-9.00, -73.00],
+        [-9.00, -71.00],
+        [-9.00, -69.00],
+        [-9.00, -67.00],
+        [-9.00, -65.00],
+        [-9.00, -63.00],
+        [-9.00, -61.00],
+        [-9.00, -59.00],
+        [-9.00, -57.00],
+        [-9.00, -55.00],
+        [-9.00, -53.00],
+        [-9.00, -51.00],
+        [-9.00, -49.00],
+        [-9.00, -47.00],
+        [-9.00, -45.00],
+        [-9.00, -43.00],
+        [-9.00, -41.00],
+        [-9.00, -39.00],
+        [-9.00, -37.00],
+        [-9.00, 15.00],
+        [-9.00, 17.00],
+        [-9.00, 19.00],
+        [-9.00, 21.00],
+        [-9.00, 23.00],
+        [-9.00, 25.00],
+        [-9.00, 27.00],
+        [-9.00, 29.00],
+        [-9.00, 31.00],
+        [-9.00, 33.00],
+        [-9.00, 35.00],
+        [-9.00, 37.00],
+        [-9.00, 39.00],
+        [-9.00, 117.00],
+        [-9.00, 125.00],
+        [-9.00, 141.00],
+        [-9.00, 143.00],
+        [-9.00, 147.00],
+        [-9.00, 161.00],
+        [-7.00, -79.00],
+        [-7.00, -77.00],
+        [-7.00, -75.00],
+        [-7.00, -73.00],
+        [-7.00, -71.00],
+        [-7.00, -69.00],
+        [-7.00, -67.00],
+        [-7.00, -65.00],
+        [-7.00, -63.00],
+        [-7.00, -61.00],
+        [-7.00, -59.00],
+        [-7.00, -57.00],
+        [-7.00, -55.00],
+        [-7.00, -53.00],
+        [-7.00, -51.00],
+        [-7.00, -49.00],
+        [-7.00, -47.00],
+        [-7.00, -45.00],
+        [-7.00, -43.00],
+        [-7.00, -41.00],
+        [-7.00, -39.00],
+        [-7.00, -37.00],
+        [-7.00, -35.00],
+        [-7.00, 13.00],
+        [-7.00, 15.00],
+        [-7.00, 17.00],
+        [-7.00, 19.00],
+        [-7.00, 21.00],
+        [-7.00, 23.00],
+        [-7.00, 25.00],
+        [-7.00, 27.00],
+        [-7.00, 29.00],
+        [-7.00, 31.00],
+        [-7.00, 33.00],
+        [-7.00, 35.00],
+        [-7.00, 37.00],
+        [-7.00, 39.00],
+        [-7.00, 107.00],
+        [-7.00, 109.00],
+        [-7.00, 111.00],
+        [-7.00, 113.00],
+        [-7.00, 139.00],
+        [-7.00, 141.00],
+        [-7.00, 143.00],
+        [-7.00, 145.00],
+        [-7.00, 157.00],
+        [-5.00, -81.00],
+        [-5.00, -79.00],
+        [-5.00, -77.00],
+        [-5.00, -75.00],
+        [-5.00, -73.00],
+        [-5.00, -71.00],
+        [-5.00, -69.00],
+        [-5.00, -67.00],
+        [-5.00, -65.00],
+        [-5.00, -63.00],
+        [-5.00, -61.00],
+        [-5.00, -59.00],
+        [-5.00, -57.00],
+        [-5.00, -55.00],
+        [-5.00, -53.00],
+        [-5.00, -51.00],
+        [-5.00, -49.00],
+        [-5.00, -47.00],
+        [-5.00, -45.00],
+        [-5.00, -43.00],
+        [-5.00, -41.00],
+        [-5.00, -39.00],
+        [-5.00, -37.00],
+        [-5.00, 13.00],
+        [-5.00, 15.00],
+        [-5.00, 17.00],
+        [-5.00, 19.00],
+        [-5.00, 21.00],
+        [-5.00, 23.00],
+        [-5.00, 25.00],
+        [-5.00, 27.00],
+        [-5.00, 29.00],
+        [-5.00, 31.00],
+        [-5.00, 33.00],
+        [-5.00, 35.00],
+        [-5.00, 37.00],
+        [-5.00, 39.00],
+        [-5.00, 105.00],
+        [-5.00, 139.00],
+        [-5.00, 141.00],
+        [-5.00, 143.00],
+        [-5.00, 145.00],
+        [-3.00, -79.00],
+        [-3.00, -77.00],
+        [-3.00, -75.00],
+        [-3.00, -73.00],
+        [-3.00, -71.00],
+        [-3.00, -69.00],
+        [-3.00, -67.00],
+        [-3.00, -65.00],
+        [-3.00, -63.00],
+        [-3.00, -61.00],
+        [-3.00, -59.00],
+        [-3.00, -57.00],
+        [-3.00, -55.00],
+        [-3.00, -53.00],
+        [-3.00, -51.00],
+        [-3.00, -49.00],
+        [-3.00, -47.00],
+        [-3.00, -45.00],
+        [-3.00, -43.00],
+        [-3.00, -41.00],
+        [-3.00, 11.00],
+        [-3.00, 13.00],
+        [-3.00, 15.00],
+        [-3.00, 17.00],
+        [-3.00, 19.00],
+        [-3.00, 21.00],
+        [-3.00, 23.00],
+        [-3.00, 25.00],
+        [-3.00, 27.00],
+        [-3.00, 29.00],
+        [-3.00, 31.00],
+        [-3.00, 33.00],
+        [-3.00, 35.00],
+        [-3.00, 37.00],
+        [-3.00, 39.00],
+        [-3.00, 103.00],
+        [-3.00, 105.00],
+        [-3.00, 111.00],
+        [-3.00, 113.00],
+        [-3.00, 115.00],
+        [-3.00, 119.00],
+        [-3.00, 129.00],
+        [-3.00, 133.00],
+        [-3.00, 137.00],
+        [-3.00, 139.00],
+        [-3.00, 141.00],
+        [-1.00, -79.00],
+        [-1.00, -77.00],
+        [-1.00, -75.00],
+        [-1.00, -73.00],
+        [-1.00, -71.00],
+        [-1.00, -69.00],
+        [-1.00, -67.00],
+        [-1.00, -65.00],
+        [-1.00, -63.00],
+        [-1.00, -61.00],
+        [-1.00, -59.00],
+        [-1.00, -57.00],
+        [-1.00, -55.00],
+        [-1.00, -53.00],
+        [-1.00, -49.00],
+        [-1.00, -47.00],
+        [-1.00, 9.00],
+        [-1.00, 11.00],
+        [-1.00, 13.00],
+        [-1.00, 15.00],
+        [-1.00, 17.00],
+        [-1.00, 19.00],
+        [-1.00, 21.00],
+        [-1.00, 23.00],
+        [-1.00, 25.00],
+        [-1.00, 27.00],
+        [-1.00, 29.00],
+        [-1.00, 31.00],
+        [-1.00, 33.00],
+        [-1.00, 35.00],
+        [-1.00, 37.00],
+        [-1.00, 39.00],
+        [-1.00, 41.00],
+        [-1.00, 101.00],
+        [-1.00, 103.00],
+        [-1.00, 111.00],
+        [-1.00, 113.00],
+        [-1.00, 115.00],
+        [-1.00, 117.00],
+        [-1.00, 131.00],
+        [-1.00, 133.00],
+        [1.00, -79.00],
+        [1.00, -77.00],
+        [1.00, -75.00],
+        [1.00, -73.00],
+        [1.00, -71.00],
+        [1.00, -69.00],
+        [1.00, -67.00],
+        [1.00, -65.00],
+        [1.00, -63.00],
+        [1.00, -61.00],
+        [1.00, -59.00],
+        [1.00, -57.00],
+        [1.00, -55.00],
+        [1.00, -53.00],
+        [1.00, -51.00],
+        [1.00, 11.00],
+        [1.00, 13.00],
+        [1.00, 15.00],
+        [1.00, 17.00],
+        [1.00, 19.00],
+        [1.00, 21.00],
+        [1.00, 23.00],
+        [1.00, 25.00],
+        [1.00, 27.00],
+        [1.00, 29.00],
+        [1.00, 31.00],
+        [1.00, 33.00],
+        [1.00, 35.00],
+        [1.00, 37.00],
+        [1.00, 39.00],
+        [1.00, 41.00],
+        [1.00, 43.00],
+        [1.00, 99.00],
+        [1.00, 101.00],
+        [1.00, 103.00],
+        [1.00, 109.00],
+        [1.00, 111.00],
+        [1.00, 113.00],
+        [1.00, 115.00],
+        [1.00, 117.00],
+        [1.00, 121.00],
+        [3.00, -77.00],
+        [3.00, -75.00],
+        [3.00, -73.00],
+        [3.00, -71.00],
+        [3.00, -69.00],
+        [3.00, -67.00],
+        [3.00, -65.00],
+        [3.00, -63.00],
+        [3.00, -61.00],
+        [3.00, -59.00],
+        [3.00, -57.00],
+        [3.00, -55.00],
+        [3.00, -53.00],
+        [3.00, -51.00],
+        [3.00, 11.00],
+        [3.00, 13.00],
+        [3.00, 15.00],
+        [3.00, 17.00],
+        [3.00, 19.00],
+        [3.00, 21.00],
+        [3.00, 23.00],
+        [3.00, 25.00],
+        [3.00, 27.00],
+        [3.00, 29.00],
+        [3.00, 31.00],
+        [3.00, 33.00],
+        [3.00, 35.00],
+        [3.00, 37.00],
+        [3.00, 39.00],
+        [3.00, 41.00],
+        [3.00, 43.00],
+        [3.00, 45.00],
+        [3.00, 99.00],
+        [3.00, 103.00],
+        [3.00, 113.00],
+        [3.00, 115.00],
+        [3.00, 117.00],
+        [5.00, -77.00],
+        [5.00, -75.00],
+        [5.00, -73.00],
+        [5.00, -71.00],
+        [5.00, -69.00],
+        [5.00, -67.00],
+        [5.00, -65.00],
+        [5.00, -63.00],
+        [5.00, -61.00],
+        [5.00, -59.00],
+        [5.00, -57.00],
+        [5.00, -55.00],
+        [5.00, -53.00],
+        [5.00, -9.00],
+        [5.00, -7.00],
+        [5.00, 7.00],
+        [5.00, 9.00],
+        [5.00, 11.00],
+        [5.00, 13.00],
+        [5.00, 15.00],
+        [5.00, 17.00],
+        [5.00, 19.00],
+        [5.00, 21.00],
+        [5.00, 23.00],
+        [5.00, 25.00],
+        [5.00, 27.00],
+        [5.00, 29.00],
+        [5.00, 31.00],
+        [5.00, 33.00],
+        [5.00, 35.00],
+        [5.00, 37.00],
+        [5.00, 39.00],
+        [5.00, 41.00],
+        [5.00, 43.00],
+        [5.00, 45.00],
+        [5.00, 47.00],
+        [5.00, 97.00],
+        [5.00, 101.00],
+        [5.00, 103.00],
+        [5.00, 115.00],
+        [5.00, 117.00],
+        [7.00, -77.00],
+        [7.00, -75.00],
+        [7.00, -73.00],
+        [7.00, -71.00],
+        [7.00, -69.00],
+        [7.00, -67.00],
+        [7.00, -65.00],
+        [7.00, -63.00],
+        [7.00, -61.00],
+        [7.00, -59.00],
+        [7.00, -11.00],
+        [7.00, -9.00],
+        [7.00, -7.00],
+        [7.00, -5.00],
+        [7.00, -3.00],
+        [7.00, -1.00],
+        [7.00, 1.00],
+        [7.00, 3.00],
+        [7.00, 5.00],
+        [7.00, 7.00],
+        [7.00, 9.00],
+        [7.00, 11.00],
+        [7.00, 13.00],
+        [7.00, 15.00],
+        [7.00, 17.00],
+        [7.00, 19.00],
+        [7.00, 21.00],
+        [7.00, 23.00],
+        [7.00, 25.00],
+        [7.00, 27.00],
+        [7.00, 29.00],
+        [7.00, 31.00],
+        [7.00, 33.00],
+        [7.00, 35.00],
+        [7.00, 37.00],
+        [7.00, 39.00],
+        [7.00, 41.00],
+        [7.00, 43.00],
+        [7.00, 45.00],
+        [7.00, 47.00],
+        [7.00, 49.00],
+        [7.00, 81.00],
+        [7.00, 125.00],
+        [9.00, -83.00],
+        [9.00, -79.00],
+        [9.00, -75.00],
+        [9.00, -73.00],
+        [9.00, -71.00],
+        [9.00, -69.00],
+        [9.00, -67.00],
+        [9.00, -65.00],
+        [9.00, -63.00],
+        [9.00, -61.00],
+        [9.00, -13.00],
+        [9.00, -11.00],
+        [9.00, -9.00],
+        [9.00, -7.00],
+        [9.00, -5.00],
+        [9.00, -3.00],
+        [9.00, -1.00],
+        [9.00, 1.00],
+        [9.00, 3.00],
+        [9.00, 5.00],
+        [9.00, 7.00],
+        [9.00, 9.00],
+        [9.00, 11.00],
+        [9.00, 13.00],
+        [9.00, 15.00],
+        [9.00, 17.00],
+        [9.00, 19.00],
+        [9.00, 21.00],
+        [9.00, 23.00],
+        [9.00, 25.00],
+        [9.00, 27.00],
+        [9.00, 29.00],
+        [9.00, 31.00],
+        [9.00, 33.00],
+        [9.00, 35.00],
+        [9.00, 37.00],
+        [9.00, 39.00],
+        [9.00, 41.00],
+        [9.00, 43.00],
+        [9.00, 45.00],
+        [9.00, 47.00],
+        [9.00, 49.00],
+        [9.00, 77.00],
+        [9.00, 99.00],
+        [9.00, 105.00],
+        [11.00, -85.00],
+        [11.00, -73.00],
+        [11.00, -71.00],
+        [11.00, -69.00],
+        [11.00, -15.00],
+        [11.00, -13.00],
+        [11.00, -11.00],
+        [11.00, -9.00],
+        [11.00, -7.00],
+        [11.00, -5.00],
+        [11.00, -3.00],
+        [11.00, -1.00],
+        [11.00, 1.00],
+        [11.00, 3.00],
+        [11.00, 5.00],
+        [11.00, 7.00],
+        [11.00, 9.00],
+        [11.00, 11.00],
+        [11.00, 13.00],
+        [11.00, 15.00],
+        [11.00, 17.00],
+        [11.00, 19.00],
+        [11.00, 21.00],
+        [11.00, 23.00],
+        [11.00, 25.00],
+        [11.00, 27.00],
+        [11.00, 29.00],
+        [11.00, 31.00],
+        [11.00, 33.00],
+        [11.00, 35.00],
+        [11.00, 37.00],
+        [11.00, 39.00],
+        [11.00, 41.00],
+        [11.00, 43.00],
+        [11.00, 49.00],
+        [11.00, 51.00],
+        [11.00, 77.00],
+        [11.00, 79.00],
+        [11.00, 99.00],
+        [11.00, 105.00],
+        [11.00, 107.00],
+        [11.00, 125.00],
+        [13.00, -87.00],
+        [13.00, -85.00],
+        [13.00, -15.00],
+        [13.00, -13.00],
+        [13.00, -11.00],
+        [13.00, -9.00],
+        [13.00, -7.00],
+        [13.00, -5.00],
+        [13.00, -3.00],
+        [13.00, -1.00],
+        [13.00, 1.00],
+        [13.00, 3.00],
+        [13.00, 5.00],
+        [13.00, 7.00],
+        [13.00, 9.00],
+        [13.00, 11.00],
+        [13.00, 13.00],
+        [13.00, 15.00],
+        [13.00, 17.00],
+        [13.00, 19.00],
+        [13.00, 21.00],
+        [13.00, 23.00],
+        [13.00, 25.00],
+        [13.00, 27.00],
+        [13.00, 29.00],
+        [13.00, 31.00],
+        [13.00, 33.00],
+        [13.00, 35.00],
+        [13.00, 37.00],
+        [13.00, 39.00],
+        [13.00, 41.00],
+        [13.00, 45.00],
+        [13.00, 75.00],
+        [13.00, 77.00],
+        [13.00, 79.00],
+        [13.00, 99.00],
+        [13.00, 101.00],
+        [13.00, 103.00],
+        [13.00, 105.00],
+        [13.00, 107.00],
+        [13.00, 109.00],
+        [13.00, 121.00],
+        [15.00, -91.00],
+        [15.00, -89.00],
+        [15.00, -87.00],
+        [15.00, -85.00],
+        [15.00, -17.00],
+        [15.00, -15.00],
+        [15.00, -13.00],
+        [15.00, -11.00],
+        [15.00, -9.00],
+        [15.00, -7.00],
+        [15.00, -5.00],
+        [15.00, -3.00],
+        [15.00, -1.00],
+        [15.00, 1.00],
+        [15.00, 3.00],
+        [15.00, 5.00],
+        [15.00, 7.00],
+        [15.00, 9.00],
+        [15.00, 11.00],
+        [15.00, 13.00],
+        [15.00, 15.00],
+        [15.00, 17.00],
+        [15.00, 19.00],
+        [15.00, 21.00],
+        [15.00, 23.00],
+        [15.00, 25.00],
+        [15.00, 27.00],
+        [15.00, 29.00],
+        [15.00, 31.00],
+        [15.00, 33.00],
+        [15.00, 35.00],
+        [15.00, 37.00],
+        [15.00, 39.00],
+        [15.00, 43.00],
+        [15.00, 45.00],
+        [15.00, 47.00],
+        [15.00, 49.00],
+        [15.00, 75.00],
+        [15.00, 77.00],
+        [15.00, 79.00],
+        [15.00, 99.00],
+        [15.00, 101.00],
+        [15.00, 103.00],
+        [15.00, 105.00],
+        [15.00, 107.00],
+        [15.00, 121.00],
+        [17.00, -99.00],
+        [17.00, -97.00],
+        [17.00, -95.00],
+        [17.00, -93.00],
+        [17.00, -91.00],
+        [17.00, -89.00],
+        [17.00, -15.00],
+        [17.00, -13.00],
+        [17.00, -11.00],
+        [17.00, -9.00],
+        [17.00, -7.00],
+        [17.00, -5.00],
+        [17.00, -3.00],
+        [17.00, -1.00],
+        [17.00, 1.00],
+        [17.00, 3.00],
+        [17.00, 5.00],
+        [17.00, 7.00],
+        [17.00, 9.00],
+        [17.00, 11.00],
+        [17.00, 13.00],
+        [17.00, 15.00],
+        [17.00, 17.00],
+        [17.00, 19.00],
+        [17.00, 21.00],
+        [17.00, 23.00],
+        [17.00, 25.00],
+        [17.00, 27.00],
+        [17.00, 29.00],
+        [17.00, 31.00],
+        [17.00, 33.00],
+        [17.00, 35.00],
+        [17.00, 37.00],
+        [17.00, 39.00],
+        [17.00, 43.00],
+        [17.00, 45.00],
+        [17.00, 47.00],
+        [17.00, 49.00],
+        [17.00, 51.00],
+        [17.00, 53.00],
+        [17.00, 75.00],
+        [17.00, 77.00],
+        [17.00, 79.00],
+        [17.00, 81.00],
+        [17.00, 95.00],
+        [17.00, 99.00],
+        [17.00, 101.00],
+        [17.00, 103.00],
+        [17.00, 105.00],
+        [17.00, 107.00],
+        [17.00, 121.00],
+        [19.00, -103.00],
+        [19.00, -101.00],
+        [19.00, -99.00],
+        [19.00, -97.00],
+        [19.00, -91.00],
+        [19.00, -89.00],
+        [19.00, -71.00],
+        [19.00, -69.00],
+        [19.00, -15.00],
+        [19.00, -13.00],
+        [19.00, -11.00],
+        [19.00, -9.00],
+        [19.00, -7.00],
+        [19.00, -5.00],
+        [19.00, -3.00],
+        [19.00, -1.00],
+        [19.00, 1.00],
+        [19.00, 3.00],
+        [19.00, 5.00],
+        [19.00, 7.00],
+        [19.00, 9.00],
+        [19.00, 11.00],
+        [19.00, 13.00],
+        [19.00, 15.00],
+        [19.00, 17.00],
+        [19.00, 19.00],
+        [19.00, 21.00],
+        [19.00, 23.00],
+        [19.00, 25.00],
+        [19.00, 27.00],
+        [19.00, 29.00],
+        [19.00, 31.00],
+        [19.00, 33.00],
+        [19.00, 35.00],
+        [19.00, 37.00],
+        [19.00, 43.00],
+        [19.00, 45.00],
+        [19.00, 47.00],
+        [19.00, 49.00],
+        [19.00, 51.00],
+        [19.00, 53.00],
+        [19.00, 55.00],
+        [19.00, 57.00],
+        [19.00, 75.00],
+        [19.00, 77.00],
+        [19.00, 79.00],
+        [19.00, 81.00],
+        [19.00, 83.00],
+        [19.00, 95.00],
+        [19.00, 97.00],
+        [19.00, 99.00],
+        [19.00, 101.00],
+        [19.00, 103.00],
+        [19.00, 105.00],
+        [19.00, 109.00],
+        [21.00, -105.00],
+        [21.00, -103.00],
+        [21.00, -101.00],
+        [21.00, -99.00],
+        [21.00, -89.00],
+        [21.00, -87.00],
+        [21.00, -77.00],
+        [21.00, -15.00],
+        [21.00, -13.00],
+        [21.00, -11.00],
+        [21.00, -9.00],
+        [21.00, -7.00],
+        [21.00, -5.00],
+        [21.00, -3.00],
+        [21.00, -1.00],
+        [21.00, 1.00],
+        [21.00, 3.00],
+        [21.00, 5.00],
+        [21.00, 7.00],
+        [21.00, 9.00],
+        [21.00, 11.00],
+        [21.00, 13.00],
+        [21.00, 15.00],
+        [21.00, 17.00],
+        [21.00, 19.00],
+        [21.00, 21.00],
+        [21.00, 23.00],
+        [21.00, 25.00],
+        [21.00, 27.00],
+        [21.00, 29.00],
+        [21.00, 31.00],
+        [21.00, 33.00],
+        [21.00, 35.00],
+        [21.00, 37.00],
+        [21.00, 41.00],
+        [21.00, 43.00],
+        [21.00, 45.00],
+        [21.00, 47.00],
+        [21.00, 49.00],
+        [21.00, 51.00],
+        [21.00, 53.00],
+        [21.00, 55.00],
+        [21.00, 57.00],
+        [21.00, 71.00],
+        [21.00, 73.00],
+        [21.00, 75.00],
+        [21.00, 77.00],
+        [21.00, 79.00],
+        [21.00, 81.00],
+        [21.00, 83.00],
+        [21.00, 85.00],
+        [21.00, 93.00],
+        [21.00, 95.00],
+        [21.00, 97.00],
+        [21.00, 99.00],
+        [21.00, 101.00],
+        [21.00, 103.00],
+        [21.00, 105.00],
+        [21.00, 107.00],
+        [23.00, -105.00],
+        [23.00, -103.00],
+        [23.00, -101.00],
+        [23.00, -99.00],
+        [23.00, -83.00],
+        [23.00, -81.00],
+        [23.00, -15.00],
+        [23.00, -13.00],
+        [23.00, -11.00],
+        [23.00, -9.00],
+        [23.00, -7.00],
+        [23.00, -5.00],
+        [23.00, -3.00],
+        [23.00, -1.00],
+        [23.00, 1.00],
+        [23.00, 3.00],
+        [23.00, 5.00],
+        [23.00, 7.00],
+        [23.00, 9.00],
+        [23.00, 11.00],
+        [23.00, 13.00],
+        [23.00, 15.00],
+        [23.00, 17.00],
+        [23.00, 19.00],
+        [23.00, 21.00],
+        [23.00, 23.00],
+        [23.00, 25.00],
+        [23.00, 27.00],
+        [23.00, 29.00],
+        [23.00, 31.00],
+        [23.00, 33.00],
+        [23.00, 35.00],
+        [23.00, 39.00],
+        [23.00, 41.00],
+        [23.00, 43.00],
+        [23.00, 45.00],
+        [23.00, 47.00],
+        [23.00, 49.00],
+        [23.00, 51.00],
+        [23.00, 53.00],
+        [23.00, 55.00],
+        [23.00, 57.00],
+        [23.00, 59.00],
+        [23.00, 69.00],
+        [23.00, 71.00],
+        [23.00, 73.00],
+        [23.00, 75.00],
+        [23.00, 77.00],
+        [23.00, 79.00],
+        [23.00, 81.00],
+        [23.00, 83.00],
+        [23.00, 85.00],
+        [23.00, 87.00],
+        [23.00, 89.00],
+        [23.00, 91.00],
+        [23.00, 93.00],
+        [23.00, 95.00],
+        [23.00, 97.00],
+        [23.00, 99.00],
+        [23.00, 101.00],
+        [23.00, 103.00],
+        [23.00, 105.00],
+        [23.00, 107.00],
+        [23.00, 109.00],
+        [23.00, 111.00],
+        [23.00, 113.00],
+        [23.00, 115.00],
+        [23.00, 121.00],
+        [25.00, -111.00],
+        [25.00, -107.00],
+        [25.00, -105.00],
+        [25.00, -103.00],
+        [25.00, -101.00],
+        [25.00, -99.00],
+        [25.00, -13.00],
+        [25.00, -11.00],
+        [25.00, -9.00],
+        [25.00, -7.00],
+        [25.00, -5.00],
+        [25.00, -3.00],
+        [25.00, -1.00],
+        [25.00, 1.00],
+        [25.00, 3.00],
+        [25.00, 5.00],
+        [25.00, 7.00],
+        [25.00, 9.00],
+        [25.00, 11.00],
+        [25.00, 13.00],
+        [25.00, 15.00],
+        [25.00, 17.00],
+        [25.00, 19.00],
+        [25.00, 21.00],
+        [25.00, 23.00],
+        [25.00, 25.00],
+        [25.00, 27.00],
+        [25.00, 29.00],
+        [25.00, 31.00],
+        [25.00, 33.00],
+        [25.00, 39.00],
+        [25.00, 41.00],
+        [25.00, 43.00],
+        [25.00, 45.00],
+        [25.00, 47.00],
+        [25.00, 49.00],
+        [25.00, 51.00],
+        [25.00, 67.00],
+        [25.00, 69.00],
+        [25.00, 71.00],
+        [25.00, 73.00],
+        [25.00, 75.00],
+        [25.00, 77.00],
+        [25.00, 79.00],
+        [25.00, 81.00],
+        [25.00, 83.00],
+        [25.00, 85.00],
+        [25.00, 87.00],
+        [25.00, 89.00],
+        [25.00, 91.00],
+        [25.00, 93.00],
+        [25.00, 95.00],
+        [25.00, 97.00],
+        [25.00, 99.00],
+        [25.00, 101.00],
+        [25.00, 103.00],
+        [25.00, 105.00],
+        [25.00, 107.00],
+        [25.00, 109.00],
+        [25.00, 111.00],
+        [25.00, 113.00],
+        [25.00, 115.00],
+        [25.00, 117.00],
+        [27.00, -113.00],
+        [27.00, -109.00],
+        [27.00, -107.00],
+        [27.00, -105.00],
+        [27.00, -103.00],
+        [27.00, -101.00],
+        [27.00, -99.00],
+        [27.00, -81.00],
+        [27.00, -13.00],
+        [27.00, -11.00],
+        [27.00, -9.00],
+        [27.00, -7.00],
+        [27.00, -5.00],
+        [27.00, -3.00],
+        [27.00, -1.00],
+        [27.00, 1.00],
+        [27.00, 3.00],
+        [27.00, 5.00],
+        [27.00, 7.00],
+        [27.00, 9.00],
+        [27.00, 11.00],
+        [27.00, 13.00],
+        [27.00, 15.00],
+        [27.00, 17.00],
+        [27.00, 19.00],
+        [27.00, 21.00],
+        [27.00, 23.00],
+        [27.00, 25.00],
+        [27.00, 27.00],
+        [27.00, 29.00],
+        [27.00, 31.00],
+        [27.00, 33.00],
+        [27.00, 37.00],
+        [27.00, 39.00],
+        [27.00, 41.00],
+        [27.00, 43.00],
+        [27.00, 45.00],
+        [27.00, 47.00],
+        [27.00, 49.00],
+        [27.00, 55.00],
+        [27.00, 57.00],
+        [27.00, 59.00],
+        [27.00, 61.00],
+        [27.00, 63.00],
+        [27.00, 65.00],
+        [27.00, 67.00],
+        [27.00, 69.00],
+        [27.00, 71.00],
+        [27.00, 73.00],
+        [27.00, 75.00],
+        [27.00, 77.00],
+        [27.00, 79.00],
+        [27.00, 81.00],
+        [27.00, 83.00],
+        [27.00, 85.00],
+        [27.00, 87.00],
+        [27.00, 89.00],
+        [27.00, 91.00],
+        [27.00, 93.00],
+        [27.00, 95.00],
+        [27.00, 97.00],
+        [27.00, 99.00],
+        [27.00, 101.00],
+        [27.00, 103.00],
+        [27.00, 105.00],
+        [27.00, 107.00],
+        [27.00, 109.00],
+        [27.00, 111.00],
+        [27.00, 113.00],
+        [27.00, 115.00],
+        [27.00, 117.00],
+        [27.00, 119.00],
+        [29.00, -111.00],
+        [29.00, -109.00],
+        [29.00, -107.00],
+        [29.00, -105.00],
+        [29.00, -103.00],
+        [29.00, -101.00],
+        [29.00, -99.00],
+        [29.00, -97.00],
+        [29.00, -81.00],
+        [29.00, -9.00],
+        [29.00, -7.00],
+        [29.00, -5.00],
+        [29.00, -3.00],
+        [29.00, -1.00],
+        [29.00, 1.00],
+        [29.00, 3.00],
+        [29.00, 5.00],
+        [29.00, 7.00],
+        [29.00, 9.00],
+        [29.00, 11.00],
+        [29.00, 13.00],
+        [29.00, 15.00],
+        [29.00, 17.00],
+        [29.00, 19.00],
+        [29.00, 21.00],
+        [29.00, 23.00],
+        [29.00, 25.00],
+        [29.00, 27.00],
+        [29.00, 29.00],
+        [29.00, 31.00],
+        [29.00, 35.00],
+        [29.00, 37.00],
+        [29.00, 39.00],
+        [29.00, 41.00],
+        [29.00, 43.00],
+        [29.00, 45.00],
+        [29.00, 47.00],
+        [29.00, 51.00],
+        [29.00, 53.00],
+        [29.00, 55.00],
+        [29.00, 57.00],
+        [29.00, 59.00],
+        [29.00, 61.00],
+        [29.00, 63.00],
+        [29.00, 65.00],
+        [29.00, 67.00],
+        [29.00, 69.00],
+        [29.00, 71.00],
+        [29.00, 73.00],
+        [29.00, 75.00],
+        [29.00, 77.00],
+        [29.00, 79.00],
+        [29.00, 81.00],
+        [29.00, 83.00],
+        [29.00, 85.00],
+        [29.00, 87.00],
+        [29.00, 89.00],
+        [29.00, 91.00],
+        [29.00, 93.00],
+        [29.00, 95.00],
+        [29.00, 97.00],
+        [29.00, 99.00],
+        [29.00, 101.00],
+        [29.00, 103.00],
+        [29.00, 105.00],
+        [29.00, 107.00],
+        [29.00, 109.00],
+        [29.00, 111.00],
+        [29.00, 113.00],
+        [29.00, 115.00],
+        [29.00, 117.00],
+        [29.00, 119.00],
+        [29.00, 121.00],
+        [31.00, -115.00],
+        [31.00, -113.00],
+        [31.00, -111.00],
+        [31.00, -109.00],
+        [31.00, -107.00],
+        [31.00, -105.00],
+        [31.00, -103.00],
+        [31.00, -101.00],
+        [31.00, -99.00],
+        [31.00, -97.00],
+        [31.00, -95.00],
+        [31.00, -93.00],
+        [31.00, -91.00],
+        [31.00, -89.00],
+        [31.00, -87.00],
+        [31.00, -85.00],
+        [31.00, -83.00],
+        [31.00, -9.00],
+        [31.00, -7.00],
+        [31.00, -5.00],
+        [31.00, -3.00],
+        [31.00, -1.00],
+        [31.00, 1.00],
+        [31.00, 3.00],
+        [31.00, 5.00],
+        [31.00, 7.00],
+        [31.00, 9.00],
+        [31.00, 11.00],
+        [31.00, 13.00],
+        [31.00, 15.00],
+        [31.00, 17.00],
+        [31.00, 21.00],
+        [31.00, 23.00],
+        [31.00, 25.00],
+        [31.00, 27.00],
+        [31.00, 31.00],
+        [31.00, 33.00],
+        [31.00, 35.00],
+        [31.00, 37.00],
+        [31.00, 39.00],
+        [31.00, 41.00],
+        [31.00, 43.00],
+        [31.00, 45.00],
+        [31.00, 47.00],
+        [31.00, 49.00],
+        [31.00, 51.00],
+        [31.00, 53.00],
+        [31.00, 55.00],
+        [31.00, 57.00],
+        [31.00, 59.00],
+        [31.00, 61.00],
+        [31.00, 63.00],
+        [31.00, 65.00],
+        [31.00, 67.00],
+        [31.00, 69.00],
+        [31.00, 71.00],
+        [31.00, 73.00],
+        [31.00, 75.00],
+        [31.00, 77.00],
+        [31.00, 79.00],
+        [31.00, 81.00],
+        [31.00, 83.00],
+        [31.00, 85.00],
+        [31.00, 87.00],
+        [31.00, 89.00],
+        [31.00, 91.00],
+        [31.00, 93.00],
+        [31.00, 95.00],
+        [31.00, 97.00],
+        [31.00, 99.00],
+        [31.00, 101.00],
+        [31.00, 103.00],
+        [31.00, 105.00],
+        [31.00, 107.00],
+        [31.00, 109.00],
+        [31.00, 111.00],
+        [31.00, 113.00],
+        [31.00, 115.00],
+        [31.00, 117.00],
+        [31.00, 119.00],
+        [31.00, 121.00],
+        [33.00, -117.00],
+        [33.00, -115.00],
+        [33.00, -113.00],
+        [33.00, -111.00],
+        [33.00, -109.00],
+        [33.00, -107.00],
+        [33.00, -105.00],
+        [33.00, -103.00],
+        [33.00, -101.00],
+        [33.00, -99.00],
+        [33.00, -97.00],
+        [33.00, -95.00],
+        [33.00, -93.00],
+        [33.00, -91.00],
+        [33.00, -89.00],
+        [33.00, -87.00],
+        [33.00, -85.00],
+        [33.00, -83.00],
+        [33.00, -81.00],
+        [33.00, -7.00],
+        [33.00, -5.00],
+        [33.00, -3.00],
+        [33.00, -1.00],
+        [33.00, 1.00],
+        [33.00, 3.00],
+        [33.00, 5.00],
+        [33.00, 7.00],
+        [33.00, 9.00],
+        [33.00, 11.00],
+        [33.00, 37.00],
+        [33.00, 39.00],
+        [33.00, 41.00],
+        [33.00, 43.00],
+        [33.00, 45.00],
+        [33.00, 47.00],
+        [33.00, 49.00],
+        [33.00, 51.00],
+        [33.00, 53.00],
+        [33.00, 55.00],
+        [33.00, 57.00],
+        [33.00, 59.00],
+        [33.00, 61.00],
+        [33.00, 63.00],
+        [33.00, 65.00],
+        [33.00, 67.00],
+        [33.00, 69.00],
+        [33.00, 71.00],
+        [33.00, 73.00],
+        [33.00, 75.00],
+        [33.00, 77.00],
+        [33.00, 79.00],
+        [33.00, 81.00],
+        [33.00, 83.00],
+        [33.00, 85.00],
+        [33.00, 87.00],
+        [33.00, 89.00],
+        [33.00, 91.00],
+        [33.00, 93.00],
+        [33.00, 95.00],
+        [33.00, 97.00],
+        [33.00, 99.00],
+        [33.00, 101.00],
+        [33.00, 103.00],
+        [33.00, 105.00],
+        [33.00, 107.00],
+        [33.00, 109.00],
+        [33.00, 111.00],
+        [33.00, 113.00],
+        [33.00, 115.00],
+        [33.00, 117.00],
+        [33.00, 119.00],
+        [33.00, 131.00],
+        [33.00, 133.00],
+        [35.00, -119.00],
+        [35.00, -117.00],
+        [35.00, -115.00],
+        [35.00, -113.00],
+        [35.00, -111.00],
+        [35.00, -109.00],
+        [35.00, -107.00],
+        [35.00, -105.00],
+        [35.00, -103.00],
+        [35.00, -101.00],
+        [35.00, -99.00],
+        [35.00, -97.00],
+        [35.00, -95.00],
+        [35.00, -93.00],
+        [35.00, -91.00],
+        [35.00, -89.00],
+        [35.00, -87.00],
+        [35.00, -85.00],
+        [35.00, -83.00],
+        [35.00, -81.00],
+        [35.00, -79.00],
+        [35.00, -77.00],
+        [35.00, -5.00],
+        [35.00, -3.00],
+        [35.00, -1.00],
+        [35.00, 1.00],
+        [35.00, 3.00],
+        [35.00, 5.00],
+        [35.00, 7.00],
+        [35.00, 9.00],
+        [35.00, 25.00],
+        [35.00, 33.00],
+        [35.00, 37.00],
+        [35.00, 39.00],
+        [35.00, 41.00],
+        [35.00, 43.00],
+        [35.00, 45.00],
+        [35.00, 47.00],
+        [35.00, 49.00],
+        [35.00, 51.00],
+        [35.00, 53.00],
+        [35.00, 55.00],
+        [35.00, 57.00],
+        [35.00, 59.00],
+        [35.00, 61.00],
+        [35.00, 63.00],
+        [35.00, 65.00],
+        [35.00, 67.00],
+        [35.00, 69.00],
+        [35.00, 71.00],
+        [35.00, 73.00],
+        [35.00, 75.00],
+        [35.00, 77.00],
+        [35.00, 79.00],
+        [35.00, 81.00],
+        [35.00, 83.00],
+        [35.00, 85.00],
+        [35.00, 87.00],
+        [35.00, 89.00],
+        [35.00, 91.00],
+        [35.00, 93.00],
+        [35.00, 95.00],
+        [35.00, 97.00],
+        [35.00, 99.00],
+        [35.00, 101.00],
+        [35.00, 103.00],
+        [35.00, 105.00],
+        [35.00, 107.00],
+        [35.00, 109.00],
+        [35.00, 111.00],
+        [35.00, 113.00],
+        [35.00, 115.00],
+        [35.00, 117.00],
+        [35.00, 119.00],
+        [35.00, 127.00],
+        [35.00, 133.00],
+        [35.00, 135.00],
+        [35.00, 137.00],
+        [35.00, 139.00],
+        [37.00, -121.00],
+        [37.00, -119.00],
+        [37.00, -117.00],
+        [37.00, -115.00],
+        [37.00, -113.00],
+        [37.00, -111.00],
+        [37.00, -109.00],
+        [37.00, -107.00],
+        [37.00, -105.00],
+        [37.00, -103.00],
+        [37.00, -101.00],
+        [37.00, -99.00],
+        [37.00, -97.00],
+        [37.00, -95.00],
+        [37.00, -93.00],
+        [37.00, -91.00],
+        [37.00, -89.00],
+        [37.00, -87.00],
+        [37.00, -85.00],
+        [37.00, -83.00],
+        [37.00, -81.00],
+        [37.00, -79.00],
+        [37.00, -77.00],
+        [37.00, -5.00],
+        [37.00, -3.00],
+        [37.00, 9.00],
+        [37.00, 11.00],
+        [37.00, 15.00],
+        [37.00, 23.00],
+        [37.00, 27.00],
+        [37.00, 29.00],
+        [37.00, 31.00],
+        [37.00, 33.00],
+        [37.00, 35.00],
+        [37.00, 37.00],
+        [37.00, 39.00],
+        [37.00, 41.00],
+        [37.00, 43.00],
+        [37.00, 45.00],
+        [37.00, 47.00],
+        [37.00, 49.00],
+        [37.00, 51.00],
+        [37.00, 53.00],
+        [37.00, 55.00],
+        [37.00, 57.00],
+        [37.00, 59.00],
+        [37.00, 61.00],
+        [37.00, 63.00],
+        [37.00, 65.00],
+        [37.00, 67.00],
+        [37.00, 69.00],
+        [37.00, 71.00],
+        [37.00, 73.00],
+        [37.00, 75.00],
+        [37.00, 77.00],
+        [37.00, 79.00],
+        [37.00, 81.00],
+        [37.00, 83.00],
+        [37.00, 85.00],
+        [37.00, 87.00],
+        [37.00, 89.00],
+        [37.00, 91.00],
+        [37.00, 93.00],
+        [37.00, 95.00],
+        [37.00, 97.00],
+        [37.00, 99.00],
+        [37.00, 101.00],
+        [37.00, 103.00],
+        [37.00, 105.00],
+        [37.00, 107.00],
+        [37.00, 109.00],
+        [37.00, 111.00],
+        [37.00, 113.00],
+        [37.00, 115.00],
+        [37.00, 117.00],
+        [37.00, 119.00],
+        [37.00, 121.00],
+        [37.00, 127.00],
+        [37.00, 129.00],
+        [37.00, 137.00],
+        [37.00, 139.00],
+        [39.00, -123.00],
+        [39.00, -121.00],
+        [39.00, -119.00],
+        [39.00, -117.00],
+        [39.00, -115.00],
+        [39.00, -113.00],
+        [39.00, -111.00],
+        [39.00, -109.00],
+        [39.00, -107.00],
+        [39.00, -105.00],
+        [39.00, -103.00],
+        [39.00, -101.00],
+        [39.00, -99.00],
+        [39.00, -97.00],
+        [39.00, -95.00],
+        [39.00, -93.00],
+        [39.00, -91.00],
+        [39.00, -89.00],
+        [39.00, -87.00],
+        [39.00, -85.00],
+        [39.00, -83.00],
+        [39.00, -81.00],
+        [39.00, -79.00],
+        [39.00, -77.00],
+        [39.00, -9.00],
+        [39.00, -7.00],
+        [39.00, -5.00],
+        [39.00, -3.00],
+        [39.00, -1.00],
+        [39.00, 9.00],
+        [39.00, 17.00],
+        [39.00, 23.00],
+        [39.00, 27.00],
+        [39.00, 29.00],
+        [39.00, 31.00],
+        [39.00, 33.00],
+        [39.00, 35.00],
+        [39.00, 37.00],
+        [39.00, 39.00],
+        [39.00, 41.00],
+        [39.00, 43.00],
+        [39.00, 45.00],
+        [39.00, 47.00],
+        [39.00, 49.00],
+        [39.00, 51.00],
+        [39.00, 53.00],
+        [39.00, 55.00],
+        [39.00, 57.00],
+        [39.00, 59.00],
+        [39.00, 61.00],
+        [39.00, 63.00],
+        [39.00, 65.00],
+        [39.00, 67.00],
+        [39.00, 69.00],
+        [39.00, 71.00],
+        [39.00, 73.00],
+        [39.00, 75.00],
+        [39.00, 77.00],
+        [39.00, 79.00],
+        [39.00, 81.00],
+        [39.00, 83.00],
+        [39.00, 85.00],
+        [39.00, 87.00],
+        [39.00, 89.00],
+        [39.00, 91.00],
+        [39.00, 93.00],
+        [39.00, 95.00],
+        [39.00, 97.00],
+        [39.00, 99.00],
+        [39.00, 101.00],
+        [39.00, 103.00],
+        [39.00, 105.00],
+        [39.00, 107.00],
+        [39.00, 109.00],
+        [39.00, 111.00],
+        [39.00, 113.00],
+        [39.00, 115.00],
+        [39.00, 117.00],
+        [39.00, 127.00],
+        [39.00, 141.00],
+        [41.00, -123.00],
+        [41.00, -121.00],
+        [41.00, -119.00],
+        [41.00, -117.00],
+        [41.00, -115.00],
+        [41.00, -113.00],
+        [41.00, -111.00],
+        [41.00, -109.00],
+        [41.00, -107.00],
+        [41.00, -105.00],
+        [41.00, -103.00],
+        [41.00, -101.00],
+        [41.00, -99.00],
+        [41.00, -97.00],
+        [41.00, -95.00],
+        [41.00, -93.00],
+        [41.00, -91.00],
+        [41.00, -89.00],
+        [41.00, -87.00],
+        [41.00, -85.00],
+        [41.00, -83.00],
+        [41.00, -81.00],
+        [41.00, -79.00],
+        [41.00, -77.00],
+        [41.00, -75.00],
+        [41.00, -7.00],
+        [41.00, -5.00],
+        [41.00, -3.00],
+        [41.00, -1.00],
+        [41.00, 9.00],
+        [41.00, 15.00],
+        [41.00, 17.00],
+        [41.00, 21.00],
+        [41.00, 23.00],
+        [41.00, 25.00],
+        [41.00, 27.00],
+        [41.00, 31.00],
+        [41.00, 33.00],
+        [41.00, 35.00],
+        [41.00, 37.00],
+        [41.00, 39.00],
+        [41.00, 41.00],
+        [41.00, 43.00],
+        [41.00, 45.00],
+        [41.00, 47.00],
+        [41.00, 49.00],
+        [41.00, 51.00],
+        [41.00, 53.00],
+        [41.00, 55.00],
+        [41.00, 57.00],
+        [41.00, 59.00],
+        [41.00, 61.00],
+        [41.00, 63.00],
+        [41.00, 65.00],
+        [41.00, 67.00],
+        [41.00, 69.00],
+        [41.00, 71.00],
+        [41.00, 73.00],
+        [41.00, 75.00],
+        [41.00, 77.00],
+        [41.00, 79.00],
+        [41.00, 81.00],
+        [41.00, 83.00],
+        [41.00, 85.00],
+        [41.00, 87.00],
+        [41.00, 89.00],
+        [41.00, 91.00],
+        [41.00, 93.00],
+        [41.00, 95.00],
+        [41.00, 97.00],
+        [41.00, 99.00],
+        [41.00, 101.00],
+        [41.00, 103.00],
+        [41.00, 105.00],
+        [41.00, 107.00],
+        [41.00, 109.00],
+        [41.00, 111.00],
+        [41.00, 113.00],
+        [41.00, 115.00],
+        [41.00, 117.00],
+        [41.00, 119.00],
+        [41.00, 121.00],
+        [41.00, 123.00],
+        [41.00, 125.00],
+        [41.00, 127.00],
+        [41.00, 129.00],
+        [43.00, -123.00],
+        [43.00, -121.00],
+        [43.00, -119.00],
+        [43.00, -117.00],
+        [43.00, -115.00],
+        [43.00, -113.00],
+        [43.00, -111.00],
+        [43.00, -109.00],
+        [43.00, -107.00],
+        [43.00, -105.00],
+        [43.00, -103.00],
+        [43.00, -101.00],
+        [43.00, -99.00],
+        [43.00, -97.00],
+        [43.00, -95.00],
+        [43.00, -93.00],
+        [43.00, -91.00],
+        [43.00, -89.00],
+        [43.00, -87.00],
+        [43.00, -85.00],
+        [43.00, -83.00],
+        [43.00, -81.00],
+        [43.00, -79.00],
+        [43.00, -77.00],
+        [43.00, -75.00],
+        [43.00, -73.00],
+        [43.00, -71.00],
+        [43.00, -9.00],
+        [43.00, -7.00],
+        [43.00, -5.00],
+        [43.00, -3.00],
+        [43.00, -1.00],
+        [43.00, 1.00],
+        [43.00, 3.00],
+        [43.00, 11.00],
+        [43.00, 13.00],
+        [43.00, 19.00],
+        [43.00, 21.00],
+        [43.00, 23.00],
+        [43.00, 25.00],
+        [43.00, 27.00],
+        [43.00, 41.00],
+        [43.00, 43.00],
+        [43.00, 45.00],
+        [43.00, 47.00],
+        [43.00, 49.00],
+        [43.00, 51.00],
+        [43.00, 53.00],
+        [43.00, 55.00],
+        [43.00, 57.00],
+        [43.00, 59.00],
+        [43.00, 61.00],
+        [43.00, 63.00],
+        [43.00, 65.00],
+        [43.00, 67.00],
+        [43.00, 69.00],
+        [43.00, 71.00],
+        [43.00, 73.00],
+        [43.00, 75.00],
+        [43.00, 77.00],
+        [43.00, 79.00],
+        [43.00, 81.00],
+        [43.00, 83.00],
+        [43.00, 85.00],
+        [43.00, 87.00],
+        [43.00, 89.00],
+        [43.00, 91.00],
+        [43.00, 93.00],
+        [43.00, 95.00],
+        [43.00, 97.00],
+        [43.00, 99.00],
+        [43.00, 101.00],
+        [43.00, 103.00],
+        [43.00, 105.00],
+        [43.00, 107.00],
+        [43.00, 109.00],
+        [43.00, 111.00],
+        [43.00, 113.00],
+        [43.00, 115.00],
+        [43.00, 117.00],
+        [43.00, 119.00],
+        [43.00, 121.00],
+        [43.00, 123.00],
+        [43.00, 125.00],
+        [43.00, 127.00],
+        [43.00, 129.00],
+        [43.00, 131.00],
+        [43.00, 133.00],
+        [43.00, 141.00],
+        [43.00, 143.00],
+        [43.00, 145.00],
+        [45.00, -123.00],
+        [45.00, -121.00],
+        [45.00, -119.00],
+        [45.00, -117.00],
+        [45.00, -115.00],
+        [45.00, -113.00],
+        [45.00, -111.00],
+        [45.00, -109.00],
+        [45.00, -107.00],
+        [45.00, -105.00],
+        [45.00, -103.00],
+        [45.00, -101.00],
+        [45.00, -99.00],
+        [45.00, -97.00],
+        [45.00, -95.00],
+        [45.00, -93.00],
+        [45.00, -91.00],
+        [45.00, -89.00],
+        [45.00, -87.00],
+        [45.00, -85.00],
+        [45.00, -83.00],
+        [45.00, -81.00],
+        [45.00, -79.00],
+        [45.00, -77.00],
+        [45.00, -75.00],
+        [45.00, -73.00],
+        [45.00, -71.00],
+        [45.00, -69.00],
+        [45.00, -65.00],
+        [45.00, -63.00],
+        [45.00, -1.00],
+        [45.00, 1.00],
+        [45.00, 3.00],
+        [45.00, 5.00],
+        [45.00, 7.00],
+        [45.00, 9.00],
+        [45.00, 11.00],
+        [45.00, 15.00],
+        [45.00, 17.00],
+        [45.00, 19.00],
+        [45.00, 21.00],
+        [45.00, 23.00],
+        [45.00, 25.00],
+        [45.00, 27.00],
+        [45.00, 35.00],
+        [45.00, 39.00],
+        [45.00, 41.00],
+        [45.00, 43.00],
+        [45.00, 45.00],
+        [45.00, 47.00],
+        [45.00, 49.00],
+        [45.00, 51.00],
+        [45.00, 53.00],
+        [45.00, 55.00],
+        [45.00, 57.00],
+        [45.00, 59.00],
+        [45.00, 61.00],
+        [45.00, 63.00],
+        [45.00, 65.00],
+        [45.00, 67.00],
+        [45.00, 69.00],
+        [45.00, 71.00],
+        [45.00, 73.00],
+        [45.00, 75.00],
+        [45.00, 77.00],
+        [45.00, 79.00],
+        [45.00, 81.00],
+        [45.00, 83.00],
+        [45.00, 85.00],
+        [45.00, 87.00],
+        [45.00, 89.00],
+        [45.00, 91.00],
+        [45.00, 93.00],
+        [45.00, 95.00],
+        [45.00, 97.00],
+        [45.00, 99.00],
+        [45.00, 101.00],
+        [45.00, 103.00],
+        [45.00, 105.00],
+        [45.00, 107.00],
+        [45.00, 109.00],
+        [45.00, 111.00],
+        [45.00, 113.00],
+        [45.00, 115.00],
+        [45.00, 117.00],
+        [45.00, 119.00],
+        [45.00, 121.00],
+        [45.00, 123.00],
+        [45.00, 125.00],
+        [45.00, 127.00],
+        [45.00, 129.00],
+        [45.00, 131.00],
+        [45.00, 133.00],
+        [45.00, 135.00],
+        [47.00, -123.00],
+        [47.00, -121.00],
+        [47.00, -119.00],
+        [47.00, -117.00],
+        [47.00, -115.00],
+        [47.00, -113.00],
+        [47.00, -111.00],
+        [47.00, -109.00],
+        [47.00, -107.00],
+        [47.00, -105.00],
+        [47.00, -103.00],
+        [47.00, -101.00],
+        [47.00, -99.00],
+        [47.00, -97.00],
+        [47.00, -95.00],
+        [47.00, -93.00],
+        [47.00, -91.00],
+        [47.00, -89.00],
+        [47.00, -87.00],
+        [47.00, -85.00],
+        [47.00, -83.00],
+        [47.00, -81.00],
+        [47.00, -79.00],
+        [47.00, -77.00],
+        [47.00, -75.00],
+        [47.00, -73.00],
+        [47.00, -71.00],
+        [47.00, -69.00],
+        [47.00, -67.00],
+        [47.00, -65.00],
+        [47.00, -53.00],
+        [47.00, -1.00],
+        [47.00, 1.00],
+        [47.00, 3.00],
+        [47.00, 5.00],
+        [47.00, 7.00],
+        [47.00, 9.00],
+        [47.00, 11.00],
+        [47.00, 13.00],
+        [47.00, 15.00],
+        [47.00, 17.00],
+        [47.00, 19.00],
+        [47.00, 21.00],
+        [47.00, 23.00],
+        [47.00, 25.00],
+        [47.00, 27.00],
+        [47.00, 29.00],
+        [47.00, 31.00],
+        [47.00, 33.00],
+        [47.00, 35.00],
+        [47.00, 37.00],
+        [47.00, 41.00],
+        [47.00, 43.00],
+        [47.00, 45.00],
+        [47.00, 47.00],
+        [47.00, 49.00],
+        [47.00, 51.00],
+        [47.00, 53.00],
+        [47.00, 55.00],
+        [47.00, 57.00],
+        [47.00, 59.00],
+        [47.00, 61.00],
+        [47.00, 63.00],
+        [47.00, 65.00],
+        [47.00, 67.00],
+        [47.00, 69.00],
+        [47.00, 71.00],
+        [47.00, 73.00],
+        [47.00, 75.00],
+        [47.00, 77.00],
+        [47.00, 79.00],
+        [47.00, 81.00],
+        [47.00, 83.00],
+        [47.00, 85.00],
+        [47.00, 87.00],
+        [47.00, 89.00],
+        [47.00, 91.00],
+        [47.00, 93.00],
+        [47.00, 95.00],
+        [47.00, 97.00],
+        [47.00, 99.00],
+        [47.00, 101.00],
+        [47.00, 103.00],
+        [47.00, 105.00],
+        [47.00, 107.00],
+        [47.00, 109.00],
+        [47.00, 111.00],
+        [47.00, 113.00],
+        [47.00, 115.00],
+        [47.00, 117.00],
+        [47.00, 119.00],
+        [47.00, 121.00],
+        [47.00, 123.00],
+        [47.00, 125.00],
+        [47.00, 127.00],
+        [47.00, 129.00],
+        [47.00, 131.00],
+        [47.00, 133.00],
+        [47.00, 135.00],
+        [47.00, 137.00],
+        [47.00, 143.00],
+        [49.00, -125.00],
+        [49.00, -121.00],
+        [49.00, -119.00],
+        [49.00, -117.00],
+        [49.00, -115.00],
+        [49.00, -113.00],
+        [49.00, -111.00],
+        [49.00, -109.00],
+        [49.00, -107.00],
+        [49.00, -105.00],
+        [49.00, -103.00],
+        [49.00, -101.00],
+        [49.00, -99.00],
+        [49.00, -97.00],
+        [49.00, -95.00],
+        [49.00, -93.00],
+        [49.00, -91.00],
+        [49.00, -89.00],
+        [49.00, -87.00],
+        [49.00, -85.00],
+        [49.00, -83.00],
+        [49.00, -81.00],
+        [49.00, -79.00],
+        [49.00, -77.00],
+        [49.00, -75.00],
+        [49.00, -73.00],
+        [49.00, -71.00],
+        [49.00, -69.00],
+        [49.00, -65.00],
+        [49.00, -57.00],
+        [49.00, -55.00],
+        [49.00, -1.00],
+        [49.00, 1.00],
+        [49.00, 3.00],
+        [49.00, 5.00],
+        [49.00, 7.00],
+        [49.00, 9.00],
+        [49.00, 11.00],
+        [49.00, 13.00],
+        [49.00, 15.00],
+        [49.00, 17.00],
+        [49.00, 19.00],
+        [49.00, 21.00],
+        [49.00, 23.00],
+        [49.00, 25.00],
+        [49.00, 27.00],
+        [49.00, 29.00],
+        [49.00, 31.00],
+        [49.00, 33.00],
+        [49.00, 35.00],
+        [49.00, 37.00],
+        [49.00, 39.00],
+        [49.00, 41.00],
+        [49.00, 43.00],
+        [49.00, 45.00],
+        [49.00, 47.00],
+        [49.00, 49.00],
+        [49.00, 51.00],
+        [49.00, 53.00],
+        [49.00, 55.00],
+        [49.00, 57.00],
+        [49.00, 59.00],
+        [49.00, 61.00],
+        [49.00, 63.00],
+        [49.00, 65.00],
+        [49.00, 67.00],
+        [49.00, 69.00],
+        [49.00, 71.00],
+        [49.00, 73.00],
+        [49.00, 75.00],
+        [49.00, 77.00],
+        [49.00, 79.00],
+        [49.00, 81.00],
+        [49.00, 83.00],
+        [49.00, 85.00],
+        [49.00, 87.00],
+        [49.00, 89.00],
+        [49.00, 91.00],
+        [49.00, 93.00],
+        [49.00, 95.00],
+        [49.00, 97.00],
+        [49.00, 99.00],
+        [49.00, 101.00],
+        [49.00, 103.00],
+        [49.00, 105.00],
+        [49.00, 107.00],
+        [49.00, 109.00],
+        [49.00, 111.00],
+        [49.00, 113.00],
+        [49.00, 115.00],
+        [49.00, 117.00],
+        [49.00, 119.00],
+        [49.00, 121.00],
+        [49.00, 123.00],
+        [49.00, 125.00],
+        [49.00, 127.00],
+        [49.00, 129.00],
+        [49.00, 131.00],
+        [49.00, 133.00],
+        [49.00, 135.00],
+        [49.00, 137.00],
+        [49.00, 139.00],
+        [51.00, -127.00],
+        [51.00, -125.00],
+        [51.00, -123.00],
+        [51.00, -121.00],
+        [51.00, -119.00],
+        [51.00, -117.00],
+        [51.00, -115.00],
+        [51.00, -113.00],
+        [51.00, -111.00],
+        [51.00, -109.00],
+        [51.00, -107.00],
+        [51.00, -105.00],
+        [51.00, -103.00],
+        [51.00, -101.00],
+        [51.00, -99.00],
+        [51.00, -97.00],
+        [51.00, -95.00],
+        [51.00, -93.00],
+        [51.00, -91.00],
+        [51.00, -89.00],
+        [51.00, -87.00],
+        [51.00, -85.00],
+        [51.00, -83.00],
+        [51.00, -81.00],
+        [51.00, -79.00],
+        [51.00, -77.00],
+        [51.00, -75.00],
+        [51.00, -73.00],
+        [51.00, -71.00],
+        [51.00, -69.00],
+        [51.00, -67.00],
+        [51.00, -65.00],
+        [51.00, -63.00],
+        [51.00, -61.00],
+        [51.00, -59.00],
+        [51.00, -57.00],
+        [51.00, -3.00],
+        [51.00, -1.00],
+        [51.00, 3.00],
+        [51.00, 5.00],
+        [51.00, 7.00],
+        [51.00, 9.00],
+        [51.00, 11.00],
+        [51.00, 13.00],
+        [51.00, 15.00],
+        [51.00, 17.00],
+        [51.00, 19.00],
+        [51.00, 21.00],
+        [51.00, 23.00],
+        [51.00, 25.00],
+        [51.00, 27.00],
+        [51.00, 29.00],
+        [51.00, 31.00],
+        [51.00, 33.00],
+        [51.00, 35.00],
+        [51.00, 37.00],
+        [51.00, 39.00],
+        [51.00, 41.00],
+        [51.00, 43.00],
+        [51.00, 45.00],
+        [51.00, 47.00],
+        [51.00, 49.00],
+        [51.00, 51.00],
+        [51.00, 53.00],
+        [51.00, 55.00],
+        [51.00, 57.00],
+        [51.00, 59.00],
+        [51.00, 61.00],
+        [51.00, 63.00],
+        [51.00, 65.00],
+        [51.00, 67.00],
+        [51.00, 69.00],
+        [51.00, 71.00],
+        [51.00, 73.00],
+        [51.00, 75.00],
+        [51.00, 77.00],
+        [51.00, 79.00],
+        [51.00, 81.00],
+        [51.00, 83.00],
+        [51.00, 85.00],
+        [51.00, 87.00],
+        [51.00, 89.00],
+        [51.00, 91.00],
+        [51.00, 93.00],
+        [51.00, 95.00],
+        [51.00, 97.00],
+        [51.00, 99.00],
+        [51.00, 101.00],
+        [51.00, 103.00],
+        [51.00, 105.00],
+        [51.00, 107.00],
+        [51.00, 109.00],
+        [51.00, 111.00],
+        [51.00, 113.00],
+        [51.00, 115.00],
+        [51.00, 117.00],
+        [51.00, 119.00],
+        [51.00, 121.00],
+        [51.00, 123.00],
+        [51.00, 125.00],
+        [51.00, 127.00],
+        [51.00, 129.00],
+        [51.00, 131.00],
+        [51.00, 133.00],
+        [51.00, 135.00],
+        [51.00, 137.00],
+        [51.00, 139.00],
+        [51.00, 143.00],
+        [53.00, -129.00],
+        [53.00, -127.00],
+        [53.00, -125.00],
+        [53.00, -123.00],
+        [53.00, -121.00],
+        [53.00, -119.00],
+        [53.00, -117.00],
+        [53.00, -115.00],
+        [53.00, -113.00],
+        [53.00, -111.00],
+        [53.00, -109.00],
+        [53.00, -107.00],
+        [53.00, -105.00],
+        [53.00, -103.00],
+        [53.00, -101.00],
+        [53.00, -99.00],
+        [53.00, -97.00],
+        [53.00, -95.00],
+        [53.00, -93.00],
+        [53.00, -91.00],
+        [53.00, -89.00],
+        [53.00, -87.00],
+        [53.00, -85.00],
+        [53.00, -83.00],
+        [53.00, -81.00],
+        [53.00, -77.00],
+        [53.00, -75.00],
+        [53.00, -73.00],
+        [53.00, -71.00],
+        [53.00, -69.00],
+        [53.00, -67.00],
+        [53.00, -65.00],
+        [53.00, -63.00],
+        [53.00, -61.00],
+        [53.00, -59.00],
+        [53.00, -57.00],
+        [53.00, -9.00],
+        [53.00, -7.00],
+        [53.00, -3.00],
+        [53.00, -1.00],
+        [53.00, 7.00],
+        [53.00, 9.00],
+        [53.00, 11.00],
+        [53.00, 13.00],
+        [53.00, 15.00],
+        [53.00, 17.00],
+        [53.00, 19.00],
+        [53.00, 21.00],
+        [53.00, 23.00],
+        [53.00, 25.00],
+        [53.00, 27.00],
+        [53.00, 29.00],
+        [53.00, 31.00],
+        [53.00, 33.00],
+        [53.00, 35.00],
+        [53.00, 37.00],
+        [53.00, 39.00],
+        [53.00, 41.00],
+        [53.00, 43.00],
+        [53.00, 45.00],
+        [53.00, 47.00],
+        [53.00, 49.00],
+        [53.00, 51.00],
+        [53.00, 53.00],
+        [53.00, 55.00],
+        [53.00, 57.00],
+        [53.00, 59.00],
+        [53.00, 61.00],
+        [53.00, 63.00],
+        [53.00, 65.00],
+        [53.00, 67.00],
+        [53.00, 69.00],
+        [53.00, 71.00],
+        [53.00, 73.00],
+        [53.00, 75.00],
+        [53.00, 77.00],
+        [53.00, 79.00],
+        [53.00, 81.00],
+        [53.00, 83.00],
+        [53.00, 85.00],
+        [53.00, 87.00],
+        [53.00, 89.00],
+        [53.00, 91.00],
+        [53.00, 93.00],
+        [53.00, 95.00],
+        [53.00, 97.00],
+        [53.00, 99.00],
+        [53.00, 101.00],
+        [53.00, 103.00],
+        [53.00, 105.00],
+        [53.00, 107.00],
+        [53.00, 109.00],
+        [53.00, 111.00],
+        [53.00, 113.00],
+        [53.00, 115.00],
+        [53.00, 117.00],
+        [53.00, 119.00],
+        [53.00, 121.00],
+        [53.00, 123.00],
+        [53.00, 125.00],
+        [53.00, 127.00],
+        [53.00, 129.00],
+        [53.00, 131.00],
+        [53.00, 133.00],
+        [53.00, 135.00],
+        [53.00, 137.00],
+        [53.00, 139.00],
+        [53.00, 143.00],
+        [53.00, 157.00],
+        [55.00, -133.00],
+        [55.00, -131.00],
+        [55.00, -129.00],
+        [55.00, -127.00],
+        [55.00, -125.00],
+        [55.00, -123.00],
+        [55.00, -121.00],
+        [55.00, -119.00],
+        [55.00, -117.00],
+        [55.00, -115.00],
+        [55.00, -113.00],
+        [55.00, -111.00],
+        [55.00, -109.00],
+        [55.00, -107.00],
+        [55.00, -105.00],
+        [55.00, -103.00],
+        [55.00, -101.00],
+        [55.00, -99.00],
+        [55.00, -97.00],
+        [55.00, -95.00],
+        [55.00, -93.00],
+        [55.00, -91.00],
+        [55.00, -89.00],
+        [55.00, -87.00],
+        [55.00, -85.00],
+        [55.00, -83.00],
+        [55.00, -77.00],
+        [55.00, -75.00],
+        [55.00, -73.00],
+        [55.00, -71.00],
+        [55.00, -69.00],
+        [55.00, -67.00],
+        [55.00, -65.00],
+        [55.00, -63.00],
+        [55.00, -61.00],
+        [55.00, -59.00],
+        [55.00, -7.00],
+        [55.00, -5.00],
+        [55.00, -3.00],
+        [55.00, 9.00],
+        [55.00, 15.00],
+        [55.00, 23.00],
+        [55.00, 25.00],
+        [55.00, 27.00],
+        [55.00, 29.00],
+        [55.00, 31.00],
+        [55.00, 33.00],
+        [55.00, 35.00],
+        [55.00, 37.00],
+        [55.00, 39.00],
+        [55.00, 41.00],
+        [55.00, 43.00],
+        [55.00, 45.00],
+        [55.00, 47.00],
+        [55.00, 49.00],
+        [55.00, 51.00],
+        [55.00, 53.00],
+        [55.00, 55.00],
+        [55.00, 57.00],
+        [55.00, 59.00],
+        [55.00, 61.00],
+        [55.00, 63.00],
+        [55.00, 65.00],
+        [55.00, 67.00],
+        [55.00, 69.00],
+        [55.00, 71.00],
+        [55.00, 73.00],
+        [55.00, 75.00],
+        [55.00, 77.00],
+        [55.00, 79.00],
+        [55.00, 81.00],
+        [55.00, 83.00],
+        [55.00, 85.00],
+        [55.00, 87.00],
+        [55.00, 89.00],
+        [55.00, 91.00],
+        [55.00, 93.00],
+        [55.00, 95.00],
+        [55.00, 97.00],
+        [55.00, 99.00],
+        [55.00, 101.00],
+        [55.00, 103.00],
+        [55.00, 105.00],
+        [55.00, 107.00],
+        [55.00, 109.00],
+        [55.00, 111.00],
+        [55.00, 113.00],
+        [55.00, 115.00],
+        [55.00, 117.00],
+        [55.00, 119.00],
+        [55.00, 121.00],
+        [55.00, 123.00],
+        [55.00, 125.00],
+        [55.00, 127.00],
+        [55.00, 129.00],
+        [55.00, 131.00],
+        [55.00, 133.00],
+        [55.00, 135.00],
+        [55.00, 137.00],
+        [55.00, 157.00],
+        [55.00, 159.00],
+        [55.00, 161.00],
+        [57.00, -157.00],
+        [57.00, -135.00],
+        [57.00, -131.00],
+        [57.00, -129.00],
+        [57.00, -127.00],
+        [57.00, -125.00],
+        [57.00, -123.00],
+        [57.00, -121.00],
+        [57.00, -119.00],
+        [57.00, -117.00],
+        [57.00, -115.00],
+        [57.00, -113.00],
+        [57.00, -111.00],
+        [57.00, -109.00],
+        [57.00, -107.00],
+        [57.00, -105.00],
+        [57.00, -103.00],
+        [57.00, -101.00],
+        [57.00, -99.00],
+        [57.00, -97.00],
+        [57.00, -95.00],
+        [57.00, -93.00],
+        [57.00, -91.00],
+        [57.00, -75.00],
+        [57.00, -73.00],
+        [57.00, -71.00],
+        [57.00, -69.00],
+        [57.00, -67.00],
+        [57.00, -65.00],
+        [57.00, -63.00],
+        [57.00, -5.00],
+        [57.00, -3.00],
+        [57.00, 9.00],
+        [57.00, 13.00],
+        [57.00, 15.00],
+        [57.00, 23.00],
+        [57.00, 25.00],
+        [57.00, 27.00],
+        [57.00, 29.00],
+        [57.00, 31.00],
+        [57.00, 33.00],
+        [57.00, 35.00],
+        [57.00, 37.00],
+        [57.00, 39.00],
+        [57.00, 41.00],
+        [57.00, 43.00],
+        [57.00, 45.00],
+        [57.00, 47.00],
+        [57.00, 49.00],
+        [57.00, 51.00],
+        [57.00, 53.00],
+        [57.00, 55.00],
+        [57.00, 57.00],
+        [57.00, 59.00],
+        [57.00, 61.00],
+        [57.00, 63.00],
+        [57.00, 65.00],
+        [57.00, 67.00],
+        [57.00, 69.00],
+        [57.00, 71.00],
+        [57.00, 73.00],
+        [57.00, 75.00],
+        [57.00, 77.00],
+        [57.00, 79.00],
+        [57.00, 81.00],
+        [57.00, 83.00],
+        [57.00, 85.00],
+        [57.00, 87.00],
+        [57.00, 89.00],
+        [57.00, 91.00],
+        [57.00, 93.00],
+        [57.00, 95.00],
+        [57.00, 97.00],
+        [57.00, 99.00],
+        [57.00, 101.00],
+        [57.00, 103.00],
+        [57.00, 105.00],
+        [57.00, 107.00],
+        [57.00, 109.00],
+        [57.00, 111.00],
+        [57.00, 113.00],
+        [57.00, 115.00],
+        [57.00, 117.00],
+        [57.00, 119.00],
+        [57.00, 121.00],
+        [57.00, 123.00],
+        [57.00, 125.00],
+        [57.00, 127.00],
+        [57.00, 129.00],
+        [57.00, 131.00],
+        [57.00, 133.00],
+        [57.00, 135.00],
+        [57.00, 137.00],
+        [57.00, 157.00],
+        [57.00, 159.00],
+        [57.00, 161.00],
+        [59.00, -161.00],
+        [59.00, -159.00],
+        [59.00, -157.00],
+        [59.00, -155.00],
+        [59.00, -137.00],
+        [59.00, -135.00],
+        [59.00, -133.00],
+        [59.00, -131.00],
+        [59.00, -129.00],
+        [59.00, -127.00],
+        [59.00, -125.00],
+        [59.00, -123.00],
+        [59.00, -121.00],
+        [59.00, -119.00],
+        [59.00, -117.00],
+        [59.00, -115.00],
+        [59.00, -113.00],
+        [59.00, -111.00],
+        [59.00, -109.00],
+        [59.00, -107.00],
+        [59.00, -105.00],
+        [59.00, -103.00],
+        [59.00, -101.00],
+        [59.00, -99.00],
+        [59.00, -97.00],
+        [59.00, -95.00],
+        [59.00, -77.00],
+        [59.00, -75.00],
+        [59.00, -73.00],
+        [59.00, -71.00],
+        [59.00, -65.00],
+        [59.00, -3.00],
+        [59.00, 7.00],
+        [59.00, 9.00],
+        [59.00, 13.00],
+        [59.00, 15.00],
+        [59.00, 17.00],
+        [59.00, 25.00],
+        [59.00, 27.00],
+        [59.00, 29.00],
+        [59.00, 31.00],
+        [59.00, 33.00],
+        [59.00, 35.00],
+        [59.00, 37.00],
+        [59.00, 39.00],
+        [59.00, 41.00],
+        [59.00, 43.00],
+        [59.00, 45.00],
+        [59.00, 47.00],
+        [59.00, 49.00],
+        [59.00, 51.00],
+        [59.00, 53.00],
+        [59.00, 55.00],
+        [59.00, 57.00],
+        [59.00, 59.00],
+        [59.00, 61.00],
+        [59.00, 63.00],
+        [59.00, 65.00],
+        [59.00, 67.00],
+        [59.00, 69.00],
+        [59.00, 71.00],
+        [59.00, 73.00],
+        [59.00, 75.00],
+        [59.00, 77.00],
+        [59.00, 79.00],
+        [59.00, 81.00],
+        [59.00, 83.00],
+        [59.00, 85.00],
+        [59.00, 87.00],
+        [59.00, 89.00],
+        [59.00, 91.00],
+        [59.00, 93.00],
+        [59.00, 95.00],
+        [59.00, 97.00],
+        [59.00, 99.00],
+        [59.00, 101.00],
+        [59.00, 103.00],
+        [59.00, 105.00],
+        [59.00, 107.00],
+        [59.00, 109.00],
+        [59.00, 111.00],
+        [59.00, 113.00],
+        [59.00, 115.00],
+        [59.00, 117.00],
+        [59.00, 119.00],
+        [59.00, 121.00],
+        [59.00, 123.00],
+        [59.00, 125.00],
+        [59.00, 127.00],
+        [59.00, 129.00],
+        [59.00, 131.00],
+        [59.00, 133.00],
+        [59.00, 135.00],
+        [59.00, 137.00],
+        [59.00, 139.00],
+        [59.00, 141.00],
+        [59.00, 161.00],
+        [59.00, 163.00],
+        [61.00, -165.00],
+        [61.00, -163.00],
+        [61.00, -161.00],
+        [61.00, -159.00],
+        [61.00, -157.00],
+        [61.00, -155.00],
+        [61.00, -153.00],
+        [61.00, -149.00],
+        [61.00, -145.00],
+        [61.00, -143.00],
+        [61.00, -141.00],
+        [61.00, -139.00],
+        [61.00, -137.00],
+        [61.00, -135.00],
+        [61.00, -133.00],
+        [61.00, -131.00],
+        [61.00, -129.00],
+        [61.00, -127.00],
+        [61.00, -125.00],
+        [61.00, -123.00],
+        [61.00, -121.00],
+        [61.00, -119.00],
+        [61.00, -117.00],
+        [61.00, -115.00],
+        [61.00, -113.00],
+        [61.00, -111.00],
+        [61.00, -109.00],
+        [61.00, -107.00],
+        [61.00, -105.00],
+        [61.00, -103.00],
+        [61.00, -101.00],
+        [61.00, -99.00],
+        [61.00, -97.00],
+        [61.00, -95.00],
+        [61.00, -77.00],
+        [61.00, -75.00],
+        [61.00, -73.00],
+        [61.00, -71.00],
+        [61.00, -47.00],
+        [61.00, -45.00],
+        [61.00, -43.00],
+        [61.00, 7.00],
+        [61.00, 9.00],
+        [61.00, 11.00],
+        [61.00, 13.00],
+        [61.00, 15.00],
+        [61.00, 17.00],
+        [61.00, 23.00],
+        [61.00, 25.00],
+        [61.00, 27.00],
+        [61.00, 29.00],
+        [61.00, 31.00],
+        [61.00, 33.00],
+        [61.00, 35.00],
+        [61.00, 37.00],
+        [61.00, 39.00],
+        [61.00, 41.00],
+        [61.00, 43.00],
+        [61.00, 45.00],
+        [61.00, 47.00],
+        [61.00, 49.00],
+        [61.00, 51.00],
+        [61.00, 53.00],
+        [61.00, 55.00],
+        [61.00, 57.00],
+        [61.00, 59.00],
+        [61.00, 61.00],
+        [61.00, 63.00],
+        [61.00, 65.00],
+        [61.00, 67.00],
+        [61.00, 69.00],
+        [61.00, 71.00],
+        [61.00, 73.00],
+        [61.00, 75.00],
+        [61.00, 77.00],
+        [61.00, 79.00],
+        [61.00, 81.00],
+        [61.00, 83.00],
+        [61.00, 85.00],
+        [61.00, 87.00],
+        [61.00, 89.00],
+        [61.00, 91.00],
+        [61.00, 93.00],
+        [61.00, 95.00],
+        [61.00, 97.00],
+        [61.00, 99.00],
+        [61.00, 101.00],
+        [61.00, 103.00],
+        [61.00, 105.00],
+        [61.00, 107.00],
+        [61.00, 109.00],
+        [61.00, 111.00],
+        [61.00, 113.00],
+        [61.00, 115.00],
+        [61.00, 117.00],
+        [61.00, 119.00],
+        [61.00, 121.00],
+        [61.00, 123.00],
+        [61.00, 125.00],
+        [61.00, 127.00],
+        [61.00, 129.00],
+        [61.00, 131.00],
+        [61.00, 133.00],
+        [61.00, 135.00],
+        [61.00, 137.00],
+        [61.00, 139.00],
+        [61.00, 141.00],
+        [61.00, 143.00],
+        [61.00, 145.00],
+        [61.00, 147.00],
+        [61.00, 149.00],
+        [61.00, 151.00],
+        [61.00, 153.00],
+        [61.00, 155.00],
+        [61.00, 161.00],
+        [61.00, 165.00],
+        [61.00, 167.00],
+        [61.00, 169.00],
+        [61.00, 171.00],
+        [63.00, -163.00],
+        [63.00, -161.00],
+        [63.00, -159.00],
+        [63.00, -157.00],
+        [63.00, -155.00],
+        [63.00, -153.00],
+        [63.00, -151.00],
+        [63.00, -149.00],
+        [63.00, -147.00],
+        [63.00, -145.00],
+        [63.00, -143.00],
+        [63.00, -141.00],
+        [63.00, -139.00],
+        [63.00, -137.00],
+        [63.00, -135.00],
+        [63.00, -133.00],
+        [63.00, -131.00],
+        [63.00, -129.00],
+        [63.00, -127.00],
+        [63.00, -125.00],
+        [63.00, -123.00],
+        [63.00, -121.00],
+        [63.00, -119.00],
+        [63.00, -117.00],
+        [63.00, -115.00],
+        [63.00, -113.00],
+        [63.00, -111.00],
+        [63.00, -109.00],
+        [63.00, -107.00],
+        [63.00, -105.00],
+        [63.00, -103.00],
+        [63.00, -101.00],
+        [63.00, -99.00],
+        [63.00, -97.00],
+        [63.00, -95.00],
+        [63.00, -93.00],
+        [63.00, -91.00],
+        [63.00, -71.00],
+        [63.00, -69.00],
+        [63.00, -65.00],
+        [63.00, -49.00],
+        [63.00, -47.00],
+        [63.00, -45.00],
+        [63.00, -43.00],
+        [63.00, 9.00],
+        [63.00, 11.00],
+        [63.00, 13.00],
+        [63.00, 15.00],
+        [63.00, 17.00],
+        [63.00, 23.00],
+        [63.00, 25.00],
+        [63.00, 27.00],
+        [63.00, 29.00],
+        [63.00, 31.00],
+        [63.00, 33.00],
+        [63.00, 35.00],
+        [63.00, 37.00],
+        [63.00, 39.00],
+        [63.00, 41.00],
+        [63.00, 43.00],
+        [63.00, 45.00],
+        [63.00, 47.00],
+        [63.00, 49.00],
+        [63.00, 51.00],
+        [63.00, 53.00],
+        [63.00, 55.00],
+        [63.00, 57.00],
+        [63.00, 59.00],
+        [63.00, 61.00],
+        [63.00, 63.00],
+        [63.00, 65.00],
+        [63.00, 67.00],
+        [63.00, 69.00],
+        [63.00, 71.00],
+        [63.00, 73.00],
+        [63.00, 75.00],
+        [63.00, 77.00],
+        [63.00, 79.00],
+        [63.00, 81.00],
+        [63.00, 83.00],
+        [63.00, 85.00],
+        [63.00, 87.00],
+        [63.00, 89.00],
+        [63.00, 91.00],
+        [63.00, 93.00],
+        [63.00, 95.00],
+        [63.00, 97.00],
+        [63.00, 99.00],
+        [63.00, 101.00],
+        [63.00, 103.00],
+        [63.00, 105.00],
+        [63.00, 107.00],
+        [63.00, 109.00],
+        [63.00, 111.00],
+        [63.00, 113.00],
+        [63.00, 115.00],
+        [63.00, 117.00],
+        [63.00, 119.00],
+        [63.00, 121.00],
+        [63.00, 123.00],
+        [63.00, 125.00],
+        [63.00, 127.00],
+        [63.00, 129.00],
+        [63.00, 131.00],
+        [63.00, 133.00],
+        [63.00, 135.00],
+        [63.00, 137.00],
+        [63.00, 139.00],
+        [63.00, 141.00],
+        [63.00, 143.00],
+        [63.00, 145.00],
+        [63.00, 147.00],
+        [63.00, 149.00],
+        [63.00, 151.00],
+        [63.00, 153.00],
+        [63.00, 155.00],
+        [63.00, 157.00],
+        [63.00, 159.00],
+        [63.00, 161.00],
+        [63.00, 163.00],
+        [63.00, 165.00],
+        [63.00, 167.00],
+        [63.00, 169.00],
+        [63.00, 171.00],
+        [63.00, 173.00],
+        [63.00, 175.00],
+        [63.00, 177.00],
+        [63.00, 179.00],
+        [65.00, -175.00],
+        [65.00, -173.00],
+        [65.00, -165.00],
+        [65.00, -163.00],
+        [65.00, -161.00],
+        [65.00, -159.00],
+        [65.00, -157.00],
+        [65.00, -155.00],
+        [65.00, -153.00],
+        [65.00, -151.00],
+        [65.00, -149.00],
+        [65.00, -147.00],
+        [65.00, -145.00],
+        [65.00, -143.00],
+        [65.00, -141.00],
+        [65.00, -139.00],
+        [65.00, -137.00],
+        [65.00, -135.00],
+        [65.00, -133.00],
+        [65.00, -131.00],
+        [65.00, -129.00],
+        [65.00, -127.00],
+        [65.00, -125.00],
+        [65.00, -123.00],
+        [65.00, -121.00],
+        [65.00, -119.00],
+        [65.00, -117.00],
+        [65.00, -115.00],
+        [65.00, -113.00],
+        [65.00, -111.00],
+        [65.00, -109.00],
+        [65.00, -107.00],
+        [65.00, -105.00],
+        [65.00, -103.00],
+        [65.00, -101.00],
+        [65.00, -99.00],
+        [65.00, -97.00],
+        [65.00, -95.00],
+        [65.00, -93.00],
+        [65.00, -91.00],
+        [65.00, -89.00],
+        [65.00, -85.00],
+        [65.00, -77.00],
+        [65.00, -75.00],
+        [65.00, -73.00],
+        [65.00, -71.00],
+        [65.00, -69.00],
+        [65.00, -67.00],
+        [65.00, -51.00],
+        [65.00, -49.00],
+        [65.00, -47.00],
+        [65.00, -45.00],
+        [65.00, -43.00],
+        [65.00, -41.00],
+        [65.00, -23.00],
+        [65.00, -21.00],
+        [65.00, -19.00],
+        [65.00, -17.00],
+        [65.00, -15.00],
+        [65.00, 13.00],
+        [65.00, 15.00],
+        [65.00, 17.00],
+        [65.00, 19.00],
+        [65.00, 21.00],
+        [65.00, 27.00],
+        [65.00, 29.00],
+        [65.00, 31.00],
+        [65.00, 33.00],
+        [65.00, 37.00],
+        [65.00, 41.00],
+        [65.00, 43.00],
+        [65.00, 45.00],
+        [65.00, 47.00],
+        [65.00, 49.00],
+        [65.00, 51.00],
+        [65.00, 53.00],
+        [65.00, 55.00],
+        [65.00, 57.00],
+        [65.00, 59.00],
+        [65.00, 61.00],
+        [65.00, 63.00],
+        [65.00, 65.00],
+        [65.00, 67.00],
+        [65.00, 69.00],
+        [65.00, 71.00],
+        [65.00, 73.00],
+        [65.00, 75.00],
+        [65.00, 77.00],
+        [65.00, 79.00],
+        [65.00, 81.00],
+        [65.00, 83.00],
+        [65.00, 85.00],
+        [65.00, 87.00],
+        [65.00, 89.00],
+        [65.00, 91.00],
+        [65.00, 93.00],
+        [65.00, 95.00],
+        [65.00, 97.00],
+        [65.00, 99.00],
+        [65.00, 101.00],
+        [65.00, 103.00],
+        [65.00, 105.00],
+        [65.00, 107.00],
+        [65.00, 109.00],
+        [65.00, 111.00],
+        [65.00, 113.00],
+        [65.00, 115.00],
+        [65.00, 117.00],
+        [65.00, 119.00],
+        [65.00, 121.00],
+        [65.00, 123.00],
+        [65.00, 125.00],
+        [65.00, 127.00],
+        [65.00, 129.00],
+        [65.00, 131.00],
+        [65.00, 133.00],
+        [65.00, 135.00],
+        [65.00, 137.00],
+        [65.00, 139.00],
+        [65.00, 141.00],
+        [65.00, 143.00],
+        [65.00, 145.00],
+        [65.00, 147.00],
+        [65.00, 149.00],
+        [65.00, 151.00],
+        [65.00, 153.00],
+        [65.00, 155.00],
+        [65.00, 157.00],
+        [65.00, 159.00],
+        [65.00, 161.00],
+        [65.00, 163.00],
+        [65.00, 165.00],
+        [65.00, 167.00],
+        [65.00, 169.00],
+        [65.00, 171.00],
+        [65.00, 173.00],
+        [65.00, 175.00],
+        [65.00, 177.00],
+        [65.00, 179.00],
+        [67.00, -179.00],
+        [67.00, -177.00],
+        [67.00, -175.00],
+        [67.00, -173.00],
+        [67.00, -161.00],
+        [67.00, -159.00],
+        [67.00, -157.00],
+        [67.00, -155.00],
+        [67.00, -153.00],
+        [67.00, -151.00],
+        [67.00, -149.00],
+        [67.00, -147.00],
+        [67.00, -145.00],
+        [67.00, -143.00],
+        [67.00, -141.00],
+        [67.00, -139.00],
+        [67.00, -137.00],
+        [67.00, -135.00],
+        [67.00, -133.00],
+        [67.00, -131.00],
+        [67.00, -129.00],
+        [67.00, -127.00],
+        [67.00, -125.00],
+        [67.00, -123.00],
+        [67.00, -121.00],
+        [67.00, -119.00],
+        [67.00, -117.00],
+        [67.00, -115.00],
+        [67.00, -113.00],
+        [67.00, -111.00],
+        [67.00, -109.00],
+        [67.00, -107.00],
+        [67.00, -105.00],
+        [67.00, -103.00],
+        [67.00, -101.00],
+        [67.00, -99.00],
+        [67.00, -97.00],
+        [67.00, -95.00],
+        [67.00, -93.00],
+        [67.00, -91.00],
+        [67.00, -89.00],
+        [67.00, -87.00],
+        [67.00, -85.00],
+        [67.00, -83.00],
+        [67.00, -71.00],
+        [67.00, -69.00],
+        [67.00, -67.00],
+        [67.00, -65.00],
+        [67.00, -53.00],
+        [67.00, -51.00],
+        [67.00, -49.00],
+        [67.00, -47.00],
+        [67.00, -45.00],
+        [67.00, -43.00],
+        [67.00, -41.00],
+        [67.00, -39.00],
+        [67.00, -37.00],
+        [67.00, -35.00],
+        [67.00, 15.00],
+        [67.00, 17.00],
+        [67.00, 19.00],
+        [67.00, 21.00],
+        [67.00, 23.00],
+        [67.00, 25.00],
+        [67.00, 27.00],
+        [67.00, 29.00],
+        [67.00, 31.00],
+        [67.00, 33.00],
+        [67.00, 35.00],
+        [67.00, 37.00],
+        [67.00, 39.00],
+        [67.00, 41.00],
+        [67.00, 45.00],
+        [67.00, 49.00],
+        [67.00, 51.00],
+        [67.00, 53.00],
+        [67.00, 55.00],
+        [67.00, 57.00],
+        [67.00, 59.00],
+        [67.00, 61.00],
+        [67.00, 63.00],
+        [67.00, 65.00],
+        [67.00, 67.00],
+        [67.00, 69.00],
+        [67.00, 71.00],
+        [67.00, 75.00],
+        [67.00, 77.00],
+        [67.00, 79.00],
+        [67.00, 81.00],
+        [67.00, 83.00],
+        [67.00, 85.00],
+        [67.00, 87.00],
+        [67.00, 89.00],
+        [67.00, 91.00],
+        [67.00, 93.00],
+        [67.00, 95.00],
+        [67.00, 97.00],
+        [67.00, 99.00],
+        [67.00, 101.00],
+        [67.00, 103.00],
+        [67.00, 105.00],
+        [67.00, 107.00],
+        [67.00, 109.00],
+        [67.00, 111.00],
+        [67.00, 113.00],
+        [67.00, 115.00],
+        [67.00, 117.00],
+        [67.00, 119.00],
+        [67.00, 121.00],
+        [67.00, 123.00],
+        [67.00, 125.00],
+        [67.00, 127.00],
+        [67.00, 129.00],
+        [67.00, 131.00],
+        [67.00, 133.00],
+        [67.00, 135.00],
+        [67.00, 137.00],
+        [67.00, 139.00],
+        [67.00, 141.00],
+        [67.00, 143.00],
+        [67.00, 145.00],
+        [67.00, 147.00],
+        [67.00, 149.00],
+        [67.00, 151.00],
+        [67.00, 153.00],
+        [67.00, 155.00],
+        [67.00, 157.00],
+        [67.00, 159.00],
+        [67.00, 161.00],
+        [67.00, 163.00],
+        [67.00, 165.00],
+        [67.00, 167.00],
+        [67.00, 169.00],
+        [67.00, 171.00],
+        [67.00, 173.00],
+        [67.00, 175.00],
+        [67.00, 177.00],
+        [67.00, 179.00],
+        [69.00, -163.00],
+        [69.00, -161.00],
+        [69.00, -159.00],
+        [69.00, -157.00],
+        [69.00, -155.00],
+        [69.00, -153.00],
+        [69.00, -151.00],
+        [69.00, -149.00],
+        [69.00, -147.00],
+        [69.00, -145.00],
+        [69.00, -143.00],
+        [69.00, -141.00],
+        [69.00, -139.00],
+        [69.00, -135.00],
+        [69.00, -133.00],
+        [69.00, -131.00],
+        [69.00, -129.00],
+        [69.00, -127.00],
+        [69.00, -125.00],
+        [69.00, -123.00],
+        [69.00, -121.00],
+        [69.00, -119.00],
+        [69.00, -113.00],
+        [69.00, -111.00],
+        [69.00, -109.00],
+        [69.00, -105.00],
+        [69.00, -103.00],
+        [69.00, -99.00],
+        [69.00, -97.00],
+        [69.00, -93.00],
+        [69.00, -91.00],
+        [69.00, -89.00],
+        [69.00, -83.00],
+        [69.00, -79.00],
+        [69.00, -75.00],
+        [69.00, -73.00],
+        [69.00, -71.00],
+        [69.00, -69.00],
+        [69.00, -51.00],
+        [69.00, -49.00],
+        [69.00, -47.00],
+        [69.00, -45.00],
+        [69.00, -43.00],
+        [69.00, -41.00],
+        [69.00, -39.00],
+        [69.00, -37.00],
+        [69.00, -35.00],
+        [69.00, -33.00],
+        [69.00, -31.00],
+        [69.00, -29.00],
+        [69.00, -27.00],
+        [69.00, 19.00],
+        [69.00, 21.00],
+        [69.00, 23.00],
+        [69.00, 25.00],
+        [69.00, 27.00],
+        [69.00, 29.00],
+        [69.00, 31.00],
+        [69.00, 33.00],
+        [69.00, 35.00],
+        [69.00, 49.00],
+        [69.00, 61.00],
+        [69.00, 63.00],
+        [69.00, 65.00],
+        [69.00, 69.00],
+        [69.00, 71.00],
+        [69.00, 77.00],
+        [69.00, 79.00],
+        [69.00, 81.00],
+        [69.00, 83.00],
+        [69.00, 85.00],
+        [69.00, 87.00],
+        [69.00, 89.00],
+        [69.00, 91.00],
+        [69.00, 93.00],
+        [69.00, 95.00],
+        [69.00, 97.00],
+        [69.00, 99.00],
+        [69.00, 101.00],
+        [69.00, 103.00],
+        [69.00, 105.00],
+        [69.00, 107.00],
+        [69.00, 109.00],
+        [69.00, 111.00],
+        [69.00, 113.00],
+        [69.00, 115.00],
+        [69.00, 117.00],
+        [69.00, 119.00],
+        [69.00, 121.00],
+        [69.00, 123.00],
+        [69.00, 125.00],
+        [69.00, 127.00],
+        [69.00, 129.00],
+        [69.00, 131.00],
+        [69.00, 133.00],
+        [69.00, 135.00],
+        [69.00, 137.00],
+        [69.00, 139.00],
+        [69.00, 141.00],
+        [69.00, 143.00],
+        [69.00, 145.00],
+        [69.00, 147.00],
+        [69.00, 149.00],
+        [69.00, 151.00],
+        [69.00, 153.00],
+        [69.00, 155.00],
+        [69.00, 157.00],
+        [69.00, 159.00],
+        [69.00, 161.00],
+        [69.00, 163.00],
+        [69.00, 165.00],
+        [69.00, 167.00],
+        [69.00, 169.00],
+        [69.00, 171.00],
+        [69.00, 173.00],
+        [69.00, 175.00],
+        [69.00, 177.00],
+        [69.00, 179.00],
+        [71.00, -179.00],
+        [71.00, -157.00],
+        [71.00, -155.00],
+        [71.00, -117.00],
+        [71.00, -115.00],
+        [71.00, -113.00],
+        [71.00, -111.00],
+        [71.00, -109.00],
+        [71.00, -107.00],
+        [71.00, -105.00],
+        [71.00, -95.00],
+        [71.00, -93.00],
+        [71.00, -89.00],
+        [71.00, -85.00],
+        [71.00, -83.00],
+        [71.00, -81.00],
+        [71.00, -79.00],
+        [71.00, -77.00],
+        [71.00, -75.00],
+        [71.00, -73.00],
+        [71.00, -71.00],
+        [71.00, -49.00],
+        [71.00, -47.00],
+        [71.00, -45.00],
+        [71.00, -43.00],
+        [71.00, -41.00],
+        [71.00, -39.00],
+        [71.00, -37.00],
+        [71.00, -35.00],
+        [71.00, -33.00],
+        [71.00, -31.00],
+        [71.00, -29.00],
+        [71.00, -27.00],
+        [71.00, -23.00],
+        [71.00, 55.00],
+        [71.00, 67.00],
+        [71.00, 69.00],
+        [71.00, 71.00],
+        [71.00, 75.00],
+        [71.00, 77.00],
+        [71.00, 79.00],
+        [71.00, 81.00],
+        [71.00, 85.00],
+        [71.00, 87.00],
+        [71.00, 89.00],
+        [71.00, 91.00],
+        [71.00, 93.00],
+        [71.00, 95.00],
+        [71.00, 97.00],
+        [71.00, 99.00],
+        [71.00, 101.00],
+        [71.00, 103.00],
+        [71.00, 105.00],
+        [71.00, 107.00],
+        [71.00, 109.00],
+        [71.00, 111.00],
+        [71.00, 113.00],
+        [71.00, 115.00],
+        [71.00, 117.00],
+        [71.00, 119.00],
+        [71.00, 121.00],
+        [71.00, 123.00],
+        [71.00, 125.00],
+        [71.00, 127.00],
+        [71.00, 129.00],
+        [71.00, 133.00],
+        [71.00, 135.00],
+        [71.00, 137.00],
+        [71.00, 139.00],
+        [71.00, 141.00],
+        [71.00, 143.00],
+        [71.00, 145.00],
+        [71.00, 147.00],
+        [71.00, 149.00],
+        [71.00, 151.00],
+        [71.00, 155.00],
+        [71.00, 157.00],
+        [71.00, 179.00],
+        [73.00, -123.00],
+        [73.00, -121.00],
+        [73.00, -119.00],
+        [73.00, -115.00],
+        [73.00, -113.00],
+        [73.00, -107.00],
+        [73.00, -99.00],
+        [73.00, -97.00],
+        [73.00, -95.00],
+        [73.00, -93.00],
+        [73.00, -89.00],
+        [73.00, -87.00],
+        [73.00, -85.00],
+        [73.00, -83.00],
+        [73.00, -81.00],
+        [73.00, -79.00],
+        [73.00, -77.00],
+        [73.00, -55.00],
+        [73.00, -53.00],
+        [73.00, -51.00],
+        [73.00, -49.00],
+        [73.00, -47.00],
+        [73.00, -45.00],
+        [73.00, -43.00],
+        [73.00, -41.00],
+        [73.00, -39.00],
+        [73.00, -37.00],
+        [73.00, -35.00],
+        [73.00, -33.00],
+        [73.00, -31.00],
+        [73.00, -29.00],
+        [73.00, -27.00],
+        [73.00, -23.00],
+        [73.00, 55.00],
+        [73.00, 79.00],
+        [73.00, 81.00],
+        [73.00, 83.00],
+        [73.00, 85.00],
+        [73.00, 87.00],
+        [73.00, 89.00],
+        [73.00, 91.00],
+        [73.00, 93.00],
+        [73.00, 95.00],
+        [73.00, 97.00],
+        [73.00, 99.00],
+        [73.00, 101.00],
+        [73.00, 103.00],
+        [73.00, 105.00],
+        [73.00, 107.00],
+        [73.00, 109.00],
+        [73.00, 111.00],
+        [73.00, 113.00],
+        [73.00, 115.00],
+        [73.00, 117.00],
+        [73.00, 119.00],
+        [73.00, 125.00],
+        [73.00, 127.00],
+        [75.00, -115.00],
+        [75.00, -111.00],
+        [75.00, -109.00],
+        [75.00, -107.00],
+        [75.00, -95.00],
+        [75.00, -91.00],
+        [75.00, -89.00],
+        [75.00, -87.00],
+        [75.00, -85.00],
+        [75.00, -83.00],
+        [75.00, -81.00],
+        [75.00, -57.00],
+        [75.00, -55.00],
+        [75.00, -53.00],
+        [75.00, -51.00],
+        [75.00, -49.00],
+        [75.00, -47.00],
+        [75.00, -45.00],
+        [75.00, -43.00],
+        [75.00, -41.00],
+        [75.00, -39.00],
+        [75.00, -37.00],
+        [75.00, -35.00],
+        [75.00, -33.00],
+        [75.00, -31.00],
+        [75.00, -29.00],
+        [75.00, -27.00],
+        [75.00, -25.00],
+        [75.00, -23.00],
+        [75.00, -21.00],
+        [75.00, 57.00],
+        [75.00, 59.00],
+        [75.00, 89.00],
+        [75.00, 91.00],
+        [75.00, 93.00],
+        [75.00, 95.00],
+        [75.00, 97.00],
+        [75.00, 99.00],
+        [75.00, 101.00],
+        [75.00, 103.00],
+        [75.00, 105.00],
+        [75.00, 107.00],
+        [75.00, 109.00],
+        [75.00, 111.00],
+        [75.00, 139.00],
+        [75.00, 141.00],
+        [75.00, 143.00],
+        [75.00, 149.00],
+        [77.00, -119.00],
+        [77.00, -117.00],
+        [77.00, -87.00],
+        [77.00, -85.00],
+        [77.00, -83.00],
+        [77.00, -81.00],
+        [77.00, -71.00],
+        [77.00, -69.00],
+        [77.00, -67.00],
+        [77.00, -65.00],
+        [77.00, -63.00],
+        [77.00, -61.00],
+        [77.00, -59.00],
+        [77.00, -57.00],
+        [77.00, -55.00],
+        [77.00, -53.00],
+        [77.00, -51.00],
+        [77.00, -49.00],
+        [77.00, -47.00],
+        [77.00, -45.00],
+        [77.00, -43.00],
+        [77.00, -41.00],
+        [77.00, -39.00],
+        [77.00, -37.00],
+        [77.00, -35.00],
+        [77.00, -33.00],
+        [77.00, -31.00],
+        [77.00, -29.00],
+        [77.00, -27.00],
+        [77.00, -25.00],
+        [77.00, -23.00],
+        [77.00, -21.00],
+        [77.00, -19.00],
+        [77.00, 17.00],
+        [77.00, 103.00],
+        [77.00, 105.00],
+        [77.00, 107.00],
+        [79.00, -103.00],
+        [79.00, -93.00],
+        [79.00, -91.00],
+        [79.00, -89.00],
+        [79.00, -87.00],
+        [79.00, -83.00],
+        [79.00, -81.00],
+        [79.00, -79.00],
+        [79.00, -77.00],
+        [79.00, -69.00],
+        [79.00, -67.00],
+        [79.00, -65.00],
+        [79.00, -63.00],
+        [79.00, -61.00],
+        [79.00, -59.00],
+        [79.00, -57.00],
+        [79.00, -55.00],
+        [79.00, -53.00],
+        [79.00, -51.00],
+        [79.00, -49.00],
+        [79.00, -47.00],
+        [79.00, -45.00],
+        [79.00, -43.00],
+        [79.00, -41.00],
+        [79.00, -39.00],
+        [79.00, -37.00],
+        [79.00, -35.00],
+        [79.00, -33.00],
+        [79.00, -31.00],
+        [79.00, -29.00],
+        [79.00, -27.00],
+        [79.00, -25.00],
+        [79.00, -23.00],
+        [79.00, -21.00],
+        [79.00, 13.00],
+        [79.00, 15.00],
+        [79.00, 17.00],
+        [79.00, 19.00],
+        [79.00, 97.00],
+        [79.00, 99.00],
+        [79.00, 103.00],
+        [81.00, -95.00],
+        [81.00, -93.00],
+        [81.00, -85.00],
+        [81.00, -83.00],
+        [81.00, -81.00],
+        [81.00, -77.00],
+        [81.00, -75.00],
+        [81.00, -73.00],
+        [81.00, -71.00],
+        [81.00, -69.00],
+        [81.00, -67.00],
+        [81.00, -63.00],
+        [81.00, -61.00],
+        [81.00, -59.00],
+        [81.00, -57.00],
+        [81.00, -55.00],
+        [81.00, -53.00],
+        [81.00, -51.00],
+        [81.00, -49.00],
+        [81.00, -47.00],
+        [81.00, -45.00],
+        [81.00, -43.00],
+        [81.00, -41.00],
+        [81.00, -39.00],
+        [81.00, -37.00],
+        [81.00, -35.00],
+        [81.00, -33.00],
+        [81.00, -31.00],
+        [81.00, -29.00],
+        [81.00, -27.00],
+        [81.00, -25.00],
+        [81.00, -23.00],
+        [81.00, -21.00],
+        [81.00, -19.00],
+        [81.00, -17.00],
+        [81.00, -15.00],
+        [81.00, 55.00],
+        [81.00, 57.00],
+        [81.00, 61.00],
+        [81.00, 65.00],
+        [81.00, 95.00],
+        [83.00, -77.00],
+        [83.00, -75.00],
+        [83.00, -73.00],
+        [83.00, -71.00],
+        [83.00, -69.00],
+        [83.00, -47.00],
+        [83.00, -45.00],
+        [83.00, -43.00],
+        [83.00, -41.00],
+        [83.00, -39.00],
+        [83.00, -37.00],
+        [83.00, -35.00],
+        [83.00, -33.00],
+        [83.00, -31.00],
+        [83.00, -29.00],
+        [83.00, -27.00]
+      ].flatMap(([lat, lon]) => [
+        // 2x2 sub-grid per sample (1° spacing) for a denser texture
+        { lat: lat - 0.5, lon: lon - 0.5 },
+        { lat: lat - 0.5, lon: lon + 0.5 },
+        { lat: lat + 0.5, lon: lon - 0.5 },
+        { lat: lat + 0.5, lon: lon + 0.5 },
+      ].filter(point => !isInsideCaspian(point.lon, point.lat)));
+
+      /* ============================================================
+         BEATS  (windows of stage progress, written once)
+         0.00–0.12  camera dives in, Europe centres
+         0.12–0.83  fly to each route, centre its coordinates, hold, card lands
+         0.88–1.00  pull back; draft pins light up
+         ============================================================ */
+      const ARRIVE = [0.16, 0.237, 0.314, 0.391, 0.468, 0.545, 0.622, 0.699, 0.776, 0.853];
+      const DRAFT_AT = 0.91;
+
+      const LON_KF = [
+        [0, -40], [0.12, 5],
+        [0.16, 18.65], [0.212, 18.65],
+        [0.237, 9.98], [0.289, 9.98],
+        [0.314, 24.11], [0.366, 24.11],
+        [0.391, 18.65], [0.443, 18.65],
+        [0.468, 13.40], [0.520, 13.40],
+        [0.545, 20.46], [0.597, 20.46],
+        [0.622, 49.85], [0.674, 49.85],
+        [0.699, 44.79], [0.751, 44.79],
+        [0.776, 5.05], [0.828, 5.05],
+        [0.853, 76.89], [1, 76.89],
+      ];
+      const LAT_KF = [
+        [0, 30], [0.12, 21],
+        [0.16, 54.35], [0.212, 54.35],
+        [0.237, 48.40], [0.289, 48.40],
+        [0.314, 56.95], [0.366, 56.95],
+        [0.391, 53.01], [0.443, 53.01],
+        [0.468, 52.52], [0.520, 52.52],
+        [0.545, 44.81], [0.597, 44.81],
+        [0.622, 40.38], [0.674, 40.38],
+        [0.699, 41.72], [0.751, 41.72],
+        [0.776, 51.74], [0.828, 51.74],
+        [0.853, 43.24], [1, 43.24],
+      ];
+      // each arrival: approach 1.0→2.0, hold the landing, ease back out for the next flight
+      const ZOOM_KF = [
+        [0, 0.55], [0.09, 1.0], [0.132, 1.0],
+        [0.16, 2.0], [0.195, 2.0], [0.228, 1.0],
+        [0.237, 2.0], [0.272, 2.0], [0.305, 1.0],
+        [0.314, 2.0], [0.349, 2.0], [0.382, 1.0],
+        [0.391, 2.0], [0.426, 2.0], [0.459, 1.0],
+        [0.468, 2.0], [0.503, 2.0], [0.536, 1.0],
+        [0.545, 2.0], [0.580, 2.0], [0.613, 1.0],
+        [0.622, 2.0], [0.657, 2.0], [0.690, 1.0],
+        [0.699, 2.0], [0.734, 2.0], [0.767, 1.0],
+        [0.776, 2.0], [0.811, 2.0], [0.844, 1.0],
+        [0.853, 2.0], [0.888, 2.0], [0.925, 1.0], [1, 0.88],
+      ];
+
+      function kf(list, p) {
+        let i = 0;
+        while (i < list.length - 2 && p > list[i + 1][0]) i++;
+        const [p0, v0] = list[i];
+        const [p1, v1] = list[i + 1];
+        return lerp(v0, v1, smoothstep(range(p, p0, p1)));
+      }
+
+      /* ============================================================
+         DOM + CANVAS
+         ============================================================ */
+      const stage = document.getElementById('film');
+      const pin = document.getElementById('stagePin');
+      const canvas = document.getElementById('globe');
+      const ctx = canvas.getContext('2d');
+      const filmBar = document.getElementById('filmBar');
+      const intro = document.getElementById('intro');
+      const card = document.getElementById('stopCard');
+      const roNum = document.getElementById('roNum');
+      const roCity = document.getElementById('roCity');
+      const roCoord = document.getElementById('roCoord');
+      const readout = document.querySelector('.readout');
+
+      let W = 0, H = 0, DPR = 1;
+
+      function sizeCanvas() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = canvas.clientWidth;
+        H = canvas.clientHeight;
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      sizeCanvas();
+      new ResizeObserver(sizeCanvas).observe(canvas);
+
+      /* ============================================================
+         PROJECTION  (orthographic, centred latC/lonC)
+         ============================================================ */
+      let vc = { lonC: -40, latC: 30, R: 100, cx: 0, cy: 0 };
+
+      function project(lat, lon) {
+        const phi = lat * DEG, phi0 = vc.latC * DEG;
+        const dLam = (lon - vc.lonC) * DEG;
+        const cosPhi = Math.cos(phi), sinPhi = Math.sin(phi);
+        const sd = Math.sin(dLam), cd = Math.cos(dLam);
+        const cosC0 = Math.cos(phi0), sinC0 = Math.sin(phi0);
+        const x = cosPhi * sd;
+        const y = sinPhi * cosC0 - cosPhi * cd * sinC0;
+        const z = sinPhi * sinC0 + cosPhi * cd * cosC0;
+        return { x: vc.cx + vc.R * x, y: vc.cy - vc.R * y, z };
+      }
+
+      /* ============================================================
+         DRAW
+         ============================================================ */
+      const ACC = '224,122,95';   // accent rgb
+      const LANDRGB = '168,158,147'; // ink-muted rgb
+
+      function pathLine(pts) {
+        let pen = false;
+        ctx.beginPath();
+        for (const pt of pts) {
+          if (pt.z > 0.02) {
+            if (pen) ctx.lineTo(pt.x, pt.y);
+            else { ctx.moveTo(pt.x, pt.y); pen = true; }
+          } else pen = false;
+        }
+        ctx.stroke();
+      }
+
+      function drawGraticule() {
+        ctx.lineWidth = 1;
+        for (let lon = -180; lon < 180; lon += 30) {
+          const pts = [];
+          for (let lat = -80; lat <= 80; lat += 4) pts.push(project(lat, lon));
+          ctx.strokeStyle = `rgba(${ACC},${lon === 0 ? 0.22 : 0.10})`;
+          pathLine(pts);
+        }
+        for (const lat of [-60, -30, 0, 30, 60]) {
+          const pts = [];
+          for (let lon = -180; lon <= 180; lon += 4) pts.push(project(lat, lon));
+          ctx.strokeStyle = `rgba(${ACC},${lat === 0 ? 0.22 : 0.10})`;
+          pathLine(pts);
+        }
+      }
+
+      function drawLand(ax, ay, tintR) {
+        const s = 2;
+        for (const d of LAND) {
+          const pt = project(d.lat, d.lon);
+          if (pt.z <= 0.03) continue;
+          const depth = 0.25 + 0.75 * pt.z;
+          const near = tintR > 0 ? Math.hypot(pt.x - ax, pt.y - ay) < tintR : false;
+          if (near) {
+            ctx.fillStyle = `rgba(${ACC},${0.35 + 0.4 * depth})`;
+          } else {
+            ctx.fillStyle = `rgba(${LANDRGB},${0.10 + 0.30 * depth})`;
+          }
+          ctx.fillRect(pt.x - s / 2, pt.y - s / 2, s, s);
+        }
+      }
+
+      function drawArc(lat1, lon1, lat2, lon2, frac, alpha) {
+        if (frac <= 0) return;
+        // slerp between the two unit vectors
+        const la1 = lat1 * DEG, lo1 = lon1 * DEG, la2 = lat2 * DEG, lo2 = lon2 * DEG;
+        const p1 = { x: Math.cos(la1) * Math.cos(lo1), y: Math.sin(la1), z: Math.cos(la1) * Math.sin(lo1) };
+        const p2 = { x: Math.cos(la2) * Math.cos(lo2), y: Math.sin(la2), z: Math.cos(la2) * Math.sin(lo2) };
+        const dot = clamp(p1.x * p2.x + p1.y * p2.y + p1.z * p2.z, -1, 1);
+        const om = Math.acos(dot);
+        if (om < 0.001) return;
+        const so = Math.sin(om);
+        ctx.setLineDash([3, 6]);
+        ctx.strokeStyle = `rgba(${ACC},${alpha})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        let pen = false;
+        const N = 36;
+        for (let i = 0; i <= N; i++) {
+          const t = (i / N) * frac;
+          const s1 = Math.sin((1 - t) * om) / so, s2 = Math.sin(t * om) / so;
+          const vx = s1 * p1.x + s2 * p2.x, vy = s1 * p1.y + s2 * p2.y, vz = s1 * p1.z + s2 * p2.z;
+          const lat = Math.asin(clamp(vy, -1, 1)) / DEG;
+          const lon = Math.atan2(vz, vx) / DEG;
+          const pr = project(lat, lon);
+          if (pr.z > 0.02) {
+            if (pen) ctx.lineTo(pr.x, pr.y);
+            else { ctx.moveTo(pr.x, pr.y); pen = true; }
+          } else pen = false;
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      function drawMarker(lat, lon, { active, pending, alpha, label, coord, pulse }) {
+        const pt = project(lat, lon);
+        if (pt.z <= 0.06) return;
+        const depth = 0.3 + 0.7 * pt.z;
+        const a = alpha * depth;
+        const col = active ? `rgba(${ACC},${a})` : `rgba(${LANDRGB},${a * 0.9})`;
+        ctx.strokeStyle = col;
+        ctx.fillStyle = col;
+        ctx.lineWidth = 1;
+        // crosshair ticks
+        ctx.beginPath();
+        ctx.moveTo(pt.x - 7, pt.y); ctx.lineTo(pt.x - 3, pt.y);
+        ctx.moveTo(pt.x + 3, pt.y); ctx.lineTo(pt.x + 7, pt.y);
+        ctx.moveTo(pt.x, pt.y - 7); ctx.lineTo(pt.x, pt.y - 3);
+        ctx.moveTo(pt.x, pt.y + 3); ctx.lineTo(pt.x, pt.y + 7);
+        ctx.stroke();
+        ctx.fillRect(pt.x - 2, pt.y - 2, 4, 4);
+        if (active && pulse > 0) {
+          const r = 10 + 4 * Math.sin(pulse);
+          ctx.strokeStyle = `rgba(${ACC},${0.7 * a})`;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        if (label) {
+          ctx.font = '10px "Space Mono", monospace';
+          ctx.textBaseline = 'alphabetic';
+          const flip = pt.x > vc.cx + vc.R * 0.66;
+          ctx.textAlign = flip ? 'right' : 'left';
+          const lx = flip ? pt.x - 14 : pt.x + 14;
+          ctx.fillStyle = active ? `rgba(${ACC},${a})` : `rgba(${LANDRGB},${a})`;
+          ctx.fillText(label, lx, pt.y + 3);
+          if (coord) {
+            ctx.font = '9px "Space Mono", monospace';
+            ctx.fillStyle = `rgba(139,129,120,${a})`;
+            ctx.fillText(coord, lx, pt.y + 15);
+          }
+        }
+      }
+
+      /* ============================================================
+         CARD / READOUT SWAP  (discrete, only when index changes)
+         ============================================================ */
+      function cardHTML(d) {
+        const season = d.season ? `<span class="item-season ${d.seasonCls}">${d.season}</span>` : '';
+        const dot = d.dot ? `<span class="dot dot-${d.dot}"></span>` : '';
+        const cta = d.comingSoon
+          ? '<span class="item-season coming-soon">COMING SOON</span>'
+          : d.href
+            ? `<a class="stop-card__cta" href="${d.href}">OPEN ROUTE <span>→</span></a>`
+            : '<span class="stop-card__cta">IN PROGRESS</span>';
+        return `
+          <div class="stop-card__top">
+            <span class="stop-card__index">ROUTE ${d.index}</span>
+            <span class="stop-card__preset">${dot} ${d.preset}</span>
+          </div>
+          <div class="stop-card__meta">
+            <span class="item-tag">[${d.tag}]</span>
+            <span class="item-date">${d.date}</span>
+            ${season}
+          </div>
+          <h3 class="stop-card__title">${d.title}</h3>
+          <p class="stop-card__desc">${d.desc}</p>
+          ${cta}`;
+      }
+
+      let lastIdx = -2;
+
+      function setIdx(idx) {
+        lastIdx = idx;
+        card.innerHTML = cardHTML(idx >= 0 && idx <= 9 ? ROUTES[idx] : DRAFT);
+        if (idx < 0) {
+          roNum.innerHTML = 'ROUTE <b>—</b> / 10';
+          roCity.textContent = 'AWAITING INPUT';
+          roCoord.textContent = '44.78°N 20.51°E';
+        } else if (idx === 10) {
+          roNum.innerHTML = 'ROUTE <b>11+</b> / DRAFT';
+          roCity.textContent = 'MORE COMING';
+          roCoord.textContent = DRAFT.coord;
+        } else {
+          const r = ROUTES[idx];
+          roNum.innerHTML = idx === 9
+            ? `ROUTE <b>10</b> / 10`
+            : `ROUTE <b>0${idx + 1}</b> / 10`;
+          roCity.textContent = r.city;
+          roCoord.textContent = r.coord;
+        }
+      }
+
+      /* ============================================================
+         RENDER  (one pinned stage, beats as windows)
+         ============================================================ */
+      function render(p, t) {
+        const mobile = W < 860;
+        vc.lonC = kf(LON_KF, p);
+        vc.latC = kf(LAT_KF, p);
+        const zoom = kf(ZOOM_KF, p);
+        vc.cx = mobile ? W * 0.5 : W * 0.36;
+        vc.cy = mobile ? H * 0.46 : H * 0.47;
+        vc.R = (mobile ? Math.min(W * 0.40, H * 0.24) : Math.min(W * 0.26, H * 0.40)) * zoom;
+
+        ctx.clearRect(0, 0, W, H);
+
+        // disc
+        ctx.fillStyle = 'rgba(23,25,27,0.82)';
+        ctx.beginPath();
+        ctx.arc(vc.cx, vc.cy, vc.R, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = `rgba(${ACC},0.24)`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(${ACC},0.07)`;
+        ctx.beginPath();
+        ctx.arc(vc.cx, vc.cy, vc.R * 1.03, 0, Math.PI * 2);
+        ctx.stroke();
+
+        drawGraticule();
+
+        // active stop (for land tint + marker pulse)
+        let idx = -1;
+        if (p >= DRAFT_AT - 0.03) idx = 10;
+        else for (let i = 0; i < 10; i++) if (p >= ARRIVE[i] - 0.035) idx = i;
+
+        const pulse = reduced ? 1.6 : t * 2.4;
+        let ax = -1e4, ay = -1e4;
+        if (idx >= 0 && idx <= 9) {
+          const pt = project(ROUTES[idx].lat, ROUTES[idx].lon);
+          ax = pt.x; ay = pt.y;
+        }
+
+        drawLand(ax, ay, vc.R * 0.34);
+
+        // route arcs, drawn while flying toward the next stop
+        for (let i = 0; i < 9; i++) {
+          const f = range(p, ARRIVE[i + 1] - 0.06, ARRIVE[i + 1]);
+          if (f > 0) drawArc(ROUTES[i].lat, ROUTES[i].lon, ROUTES[i + 1].lat, ROUTES[i + 1].lon, f, 0.35);
+        }
+
+        // draft arcs in the final window
+        const draftF = range(p, DRAFT_AT, 0.96);
+        if (draftF > 0) {
+          for (const d of PENDING) drawArc(ROUTES[9].lat, ROUTES[9].lon, d.lat, d.lon, draftF, 0.22);
+        }
+
+        // markers
+        const draftA = smoothstep(range(p, DRAFT_AT - 0.02, DRAFT_AT + 0.03));
+        for (let i = 0; i < 10; i++) {
+          const active = idx === i;
+          drawMarker(ROUTES[i].lat, ROUTES[i].lon, {
+            active, pending: false, alpha: active ? 1 : 0.55,
+            label: ROUTES[i].city, coord: active ? ROUTES[i].coord : null,
+            pulse: active ? pulse : 0,
+          });
+        }
+        for (const d of PENDING) {
+          drawMarker(d.lat, d.lon, {
+            active: false, pending: true, alpha: 0.3 + 0.7 * draftA,
+            label: draftA > 0.5 ? d.city : null, coord: null, pulse: 0,
+          });
+        }
+
+        // card: fade/slide in on arrival, out toward the next
+        let op = 0;
+        if (idx === 10) {
+          op = smoothstep(range(p, DRAFT_AT, DRAFT_AT + 0.03));
+        } else if (idx >= 0) {
+          const inA = ARRIVE[idx] - 0.04, inB = ARRIVE[idx] + 0.005;
+          const outA = idx < 9 ? ARRIVE[idx + 1] - 0.04 : DRAFT_AT - 0.04;
+          const outB = idx < 9 ? ARRIVE[idx + 1] + 0.005 : DRAFT_AT + 0.005;
+          op = smoothstep(range(p, inA, inB)) * (1 - smoothstep(range(p, outA, outB)));
+        }
+        if (idx !== lastIdx) setIdx(idx);
+        card.style.opacity = op.toFixed(3);
+        const slide = (1 - op) * 26;
+        card.style.transform = mobile
+          ? `translateY(${(slide * 0.6).toFixed(1)}px)`
+          : `translateY(-50%) translateX(${slide.toFixed(1)}px)`;
+        card.style.pointerEvents = op > 0.6 ? 'auto' : 'none';
+
+        // readout, intro, progress
+        readout.style.opacity = (0.4 + 0.6 * Math.max(op, smoothstep(range(p, 0.02, 0.1)))).toFixed(3);
+        const introO = 1 - smoothstep(range(p, 0.012, 0.085));
+        intro.style.opacity = introO.toFixed(3);
+        intro.style.transform = `translateY(${(-p * 26).toFixed(1)}px)`;
+        filmBar.style.transform = `scaleX(${p.toFixed(4)})`;
+      }
+
+      /* ============================================================
+         THE LOOP  (one rAF; Lenis first, then the stage)
+         ============================================================ */
+      let lenis = null;
+      if (!reduced && window.Lenis) {
+        lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 });
+      }
+
+      function loop(time) {
+        if (lenis) lenis.raf(time);
+        const rect = stage.getBoundingClientRect();
+        const vh = window.innerHeight;
+        if (rect.bottom > 0 && rect.top < vh) {
+          const p = clamp(-rect.top / Math.max(1, rect.height - vh));
+          render(p, time / 1000);
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+
+      /* ============================================================
+         SCROLL TO TOP
+         ============================================================ */
+      const btn = document.getElementById('scrollTop');
+      btn.addEventListener('click', () => {
+        // instant jump: no rewind of the globe film
+        if (lenis) lenis.scrollTo(0, { immediate: true });
+        else window.scrollTo({ top: 0, behavior: 'auto' });
+      });
+      window.addEventListener('scroll', () => {
+        btn.classList.toggle('visible', window.scrollY > 400);
+      }, { passive: true });
+
+      /* ============================================================
+         COORDINATE LABELS ON THE GRID
+         ============================================================ */
+      const gridContainer = document.getElementById('grid-bg');
+      let gridTimer;
+
+      function buildGrid() {
+        const Wg = window.innerWidth;
+        const Hg = document.documentElement.scrollHeight;
+        const STEP = 80;
+        const cols = Math.floor(Wg / STEP);
+        const rows = Math.floor(Hg / STEP) + 2;
         const frag = document.createDocumentFragment();
-
-        // only label every 4th intersection to avoid clutter
         for (let r = 0; r <= rows; r += 4) {
           for (let c = 0; c <= cols; c += 4) {
-            const x = c * STEP;
-            const y = r * STEP;
-
-            const lat = (LAT_START + LAT_RANGE * (1 - y / H)).toFixed(2);
-            const lng = (LNG_START + LNG_RANGE * (x / W)).toFixed(2);
-
-            // alternate: show lat on horizontal bands, lng on vertical
-            const showLat = (c % 8 === 0);
-            const label = showLat ? `${lat}Â°N` : `${lng}Â°E`;
-
+            const x = c * STEP, y = r * STEP;
+            const showLng = c % 8 !== 0;
+            const label = showLng
+              ? `${(14 + 20 * (x / Wg)).toFixed(2)}°E`
+              : `${(44 + 12 * (1 - y / Hg)).toFixed(2)}°N`;
             const el = document.createElement('span');
             el.className = 'coord-label';
             el.textContent = label;
@@ -1093,138 +5504,13 @@
             frag.appendChild(el);
           }
         }
-        container.replaceChildren(frag);
+        gridContainer.replaceChildren(frag);
       }
-
-      build();
-      window.addEventListener('resize', function () {
-        clearTimeout(timer);
-        timer = setTimeout(build, 200);
+      buildGrid();
+      window.addEventListener('resize', () => {
+        clearTimeout(gridTimer);
+        gridTimer = setTimeout(buildGrid, 200);
       });
-    })();
-  </script>
-
-  <script>
-    /*  scroll-to-top visibility  */
-    (function () {
-      const btn = document.getElementById('scrollTop');
-      const toggle = document.getElementById('seasonToggle');
-
-      const reduceMotion = matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches;
-
-      // Scroll to top
-      if (btn) {
-        btn.addEventListener('click', function () {
-          window.scrollTo({
-            top: 0,
-            behavior: reduceMotion ? 'auto' : 'smooth'
-          });
-        });
-      }
-
-      // Seasonal effects toggle
-      const effects = window.seasonalEffects;
-
-      if (toggle && effects && effects.root) {
-        toggle.addEventListener('click', function () {
-          const paused = effects.root.classList.toggle('se-paused');
-
-          toggle.classList.toggle('is-paused', paused);
-
-          toggle.setAttribute('aria-pressed', String(paused));
-
-          toggle.setAttribute(
-            'aria-label',
-            paused
-              ? 'Attiva effetti stagionali'
-              : 'Disattiva effetti stagionali'
-          );
-
-          toggle.title = paused
-            ? 'Attiva effetti stagionali'
-            : 'Disattiva effetti stagionali';
-
-          // Pause icon / Play icon
-          toggle.innerHTML = paused
-            ? `<svg viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round">
-             <path d="m8 5 12 7-12 7V5z"/>
-           </svg>`
-            : `<svg viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round">
-             <rect x="6" y="4" width="4" height="16" rx="1"/>
-             <rect x="14" y="4" width="4" height="16" rx="1"/>
-           </svg>`;
-        });
-      } else if (toggle) {
-        toggle.style.display = 'none';
-      }
-
-      // Visibility
-      function updateButtons() {
-        const visible = window.scrollY > 400;
-
-        if (btn) btn.classList.toggle('visible', visible);
-        if (toggle) toggle.classList.toggle('visible', visible);
-      }
-
-      window.addEventListener('scroll', updateButtons, {
-        passive: true
-      });
-
-      updateButtons();
-    })();
-  </script>
-
-  <script>
-    /*  contrast QA (dev aid, per DESIGN.md 3.6)  */
-    (function () {
-      const root = getComputedStyle(document.documentElement);
-      const tok = name => root.getPropertyValue(name).trim();
-      function toRGB(value) {
-        value = value.replace(/\s+/g, '');
-        if (value.startsWith('#')) {
-          const n = parseInt(value.slice(1), 16);
-          return [n >> 16 & 255, n >> 8 & 255, n & 255];
-        }
-        const m = value.match(/rgba?\((\d+),(\d+),(\d+)/);
-        return m ? [+m[1], +m[2], +m[3]] : [0, 0, 0];
-      }
-      function lum(rgb) {
-        const [r, g, b] = rgb.map(c => {
-          c /= 255;
-          return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4);
-        });
-        return .2126 * r + .7152 * g + .0722 * b;
-      }
-      function ratio(fg, bg) {
-        const a = lum(toRGB(fg)), b = lum(toRGB(bg));
-        const [hi, lo] = a > b ? [a, b] : [b, a];
-        return (hi + .05) / (lo + .05);
-      }
-      const pairs = [
-        ['--ink', '--bg'],
-        ['--ink-muted', '--bg'],
-        ['--ink-faint', '--bg'],
-        ['--accent', '--bg'],
-        ['--ink', '--bg-elevated'],
-        ['--ink-muted', '--bg-elevated'],
-        ['--ink-faint', '--bg-elevated'],
-        ['--bg', '--accent']
-      ];
-      const rows = pairs.map(([fg, bg]) => {
-        const r = ratio(tok(fg), tok(bg));
-        const verdict = r >= 4.5 ? 'PASS' : (r >= 3 ? 'WARN (large/UI)' : 'FAIL');
-        return `${fg.replace('--', '')} / ${bg.replace('--', '')}`.padEnd(24) +
-          `${r.toFixed(1)}:1   ${verdict}`;
-      });
-      const fails = rows.filter(r => r.includes('FAIL')).length;
-      console.log('CONTRAST QA\n' + 'â”€'.repeat(40) + '\n' + rows.join('\n') +
-        `\n\nResult: ${fails} failure${fails === 1 ? '' : 's'}`);
     })();
   </script>
 </body>

@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="JANDASSS.ROUTE” operational field notes and urban routes for independent travel. Baltic coast, Upper Swabia, Latvia, Poland and Berlin.">
+  <meta name="theme-color" content="#111315">
+  <meta name="color-scheme" content="dark">
+  <title>JANDASSS.ROUTE” Field Notes & Urban Routes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    /* -----RESET -----*/
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* -----TOKENS -----*/
+    :root {
+      /* surfaces */
+      --bg: #111315;
+      --bg-elevated: #17191B;
+
+      /* text */
+      --ink: #F2F1EE;
+      --ink-muted: #A89E93;
+      --ink-faint: #8B8178;
+
+      /* accent */
+      --accent: #E07A5F;
+
+      /* lines & separators */
+      --line: rgba(242, 241, 238, .10);
+      --line-accent: rgba(224, 122, 95, .30);
+
+      /* coordinate grid */
+      --grid-line: rgba(224, 122, 95, .05);
+      --grid-coord: rgba(224, 122, 95, .16);
+
+      /* focus */
+      --focus: #F2F1EE;
+
+      /* route tones (preset dots) */
+      --tone-gold: #C8924A;
+      --tone-rust: #E07A5F;
+      --tone-moss: #52B788;
+      --tone-violet: #A084E8;
+      --tone-ochre: #E5A93C;
+
+      /* type */
+      --font-mono: 'Space Mono', monospace;
+      --font-body: 'Inter', sans-serif;
+
+      /* season tones */
+      --season-autumn: ;
+      --season-winter: ;
+      --season-spring: ;
+      --season-summer: ;
+    }
+
+    /* -----BASE -----*/
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    /* -----SKIP LINK -----*/
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 200;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-accent);
+      padding: 10px 14px;
+      text-decoration: none;
+      transform: translateY(-250%);
+    }
+
+    .skip-link:focus-visible {
+      transform: translateY(0);
+    }
+
+    /* -----COORDINATE GRID BACKGROUND -----*/
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* vertical lines */
+    .grid-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(90deg,
+          var(--grid-line) 0px,
+          var(--grid-line) 1px,
+          transparent 1px,
+          transparent 80px);
+    }
+
+    /* horizontal lines */
+    .grid-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(0deg,
+          var(--grid-line) 0px,
+          var(--grid-line) 1px,
+          transparent 1px,
+          transparent 80px);
+    }
+
+    /* coordinate labels generated via JS */
+    .coord-label {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 400;
+      color: var(--grid-coord);
+      letter-spacing: .08em;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* -----LAYOUT -----*/
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* -----HEADER -----*/
+    header {
+      padding-top: clamp(56px, 9vw, 104px);
+      padding-bottom: 52px;
+    }
+
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 28px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+      opacity: .6;
+    }
+
+    .masthead-coord {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    .header-logo {
+      font-family: var(--font-mono);
+      font-size: clamp(40px, 7.5vw, 84px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      line-height: .98;
+      color: var(--ink);
+      margin-bottom: 28px;
+      max-width: 10ch;
+    }
+
+    .header-logo span {
+      color: var(--accent);
+    }
+
+    .masthead-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+      gap: 32px;
+      align-items: end;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-accent);
+    }
+
+    .header-bio {
+      font-family: var(--font-body);
+      font-size: clamp(15px, 2vw, 17px);
+      line-height: 1.75;
+      color: var(--ink-muted);
+      max-width: 34ch;
+    }
+
+    /* colophon strip */
+    .masthead-meta {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px 16px;
+      margin: 0;
+    }
+
+    .masthead-meta div {
+      display: contents;
+    }
+
+    .masthead-meta dt {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .masthead-meta dd {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-align: right;
+      border-bottom: 1px dotted var(--line);
+      padding-bottom: 6px;
+    }
+
+    /* -----DIVIDER -----*/
+    .divider-accent {
+      width: 48px;
+      height: 1px;
+      background: var(--accent);
+      opacity: .5;
+      margin: 48px 0;
+    }
+
+    /* -----SECTION LABEL -----*/
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* -----ITINERARY LIST -----*/
+    .itinerary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .itinerary-item {
+      display: block;
+      text-decoration: none;
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .itinerary-item:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .itinerary-item:hover .item-title {
+      color: var(--accent);
+    }
+
+    .itinerary-item:hover .item-arrow {
+      transform: translateX(4px);
+      color: var(--accent);
+    }
+
+    /* featured: current season lead */
+    .item-lead {
+      border-top-color: var(--line-accent);
+    }
+
+    .item-lead .item-index {
+      color: var(--accent);
+    }
+
+    .item-lead .item-title {
+      font-size: clamp(19px, 3.2vw, 28px);
+    }
+
+    .item-inner {
+      display: grid;
+      grid-template-columns: 2rem 1fr auto;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .item-index {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--ink-faint);
+      padding-top: 2px;
+    }
+
+    .item-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .item-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--line-accent);
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .item-date {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: .08em;
+      color: var(--ink-muted);
+    }
+
+    .item-season {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border: 1px solid currentColor;
+      white-space: nowrap;
+      background: transparent;
+    }
+
+    .item-season.autumn {
+      color: var(--season-autumn);
+    }
+
+    .item-season.winter {
+      color: var(--season-winter);
+    }
+
+    .item-season.spring {
+      color: var(--season-spring);
+    }
+
+    .item-season.summer {
+      color: var(--season-summer);
+    }
+
+    .item-title {
+      font-family: var(--font-mono);
+      font-size: clamp(17px, 2.8vw, 24px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      line-height: 1.15;
+      color: var(--ink);
+      transition: color .15s;
+      margin-bottom: 10px;
+    }
+
+    .item-desc {
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 440px;
+    }
+
+    .item-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .item-arrow {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--ink-faint);
+      transition: transform .2s, color .15s;
+      margin-top: 4px;
+    }
+
+    .item-preset {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    /* preset tone dots */
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .dot-gold {
+      background: var(--tone-gold);
+    }
+
+    .dot-rust {
+      background: var(--tone-rust);
+    }
+
+    .dot-moss {
+      background: var(--tone-moss);
+    }
+
+    .dot-violet {
+      background: var(--tone-violet);
+    }
+
+    .dot-ochre {
+      background: var(--tone-ochre);
+    }
+
+    .dot-sky {
+      background: #1BA7C8;
+    }
+
+    /* quiet placeholder */
+    .item-soon {
+      cursor: default;
+      opacity: .5;
+    }
+
+    /* -----SOCIAL LINKS -----*/
+    .social-section {
+      padding-bottom: 72px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color .15s;
+    }
+
+    .social-link:hover {
+      color: var(--accent);
+    }
+
+    .social-link::before {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    /* -----FOOTER -----*/
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .footer-note {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .08em;
+      color: var(--ink-faint);
+    }
+
+    /* -----RESPONSIVE -----*/
+    @media (max-width: 540px) {
+      .masthead-top {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .masthead-coord {
+        text-align: left;
+      }
+
+      .masthead-bottom {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .header-bio {
+        max-width: none;
+      }
+
+      .masthead-meta dd {
+        text-align: left;
+      }
+
+      .item-inner {
+        grid-template-columns: 1.6rem 1fr;
+      }
+
+      .item-right {
+        display: none;
+      }
+
+      .item-desc {
+        display: none;
+      }
+
+      .itinerary-item {
+        padding: 22px 0;
+      }
+
+      .social-links {
+        gap: 16px;
+      }
+    }
+
+    /* -----REDUCED MOTION -----*/
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    /* -----SCROLL TO TOP -----*/
+    .scroll-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 100;
+      width: 52px;
+      height: 52px;
+      background: var(--accent);
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s, transform .25s;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, .4);
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .scroll-top:hover {
+      transform: translateY(-3px);
+    }
+
+    .scroll-top svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 540px) {
+      .scroll-top {
+        bottom: 20px;
+        right: 20px;
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    button:not(:disabled):hover {
+      outline: 3px solid rgba(255, 255, 255, 0.85);
+      outline-offset: 0px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#routes">Skip to route index</a>
+
+  <!-- coordinate grid background -->
+  <div class="grid-bg" id="grid-bg" aria-hidden="true"></div>
+
+  <div class="page">
+
+    <!-- ── HEADER ── -->
+    <header>
+      <div class="masthead-top">
+        <div class="header-eyebrow">JANDASSS.ROUTE</div>
+        <div class="masthead-coord">44.78°N 20.51°E<br>41.77°N 4481°E</div>
+      </div>
+      <h1 class="header-logo">[JR]<br><span>Field</span><br>Notes</h1>
+      <div class="masthead-bottom">
+        <p class="header-bio">
+          Operational guides for independent travel.
+          No clutter. Just data, coordinates and places.
+        </p>
+        <dl class="masthead-meta">
+          <div>
+            <dt>Index</dt>
+            <dd>06 routes / Ꝏ pending</dd>
+          </div>
+          <div>
+            <dt>Seasons</dt>
+            <dd>All year round</dd>
+          </div>
+          <div>
+            <dt>Terrain</dt>
+            <dd>Coast · City · Concrete</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <!-- ── ITINERARIES ── -->
+    <main id="routes">
+      <div class="section-label">// Itineraries</div>
+      <nav class="itinerary-list" aria-label="Itinerary list">
+
+        <!-- BALTIC COAST -->
+
+        <a class="itinerary-item item-lead" href="Poland - September/index.html">
+          <div class="item-inner">
+            <span class="item-index">01</span>
+            <div>
+              <div class="item-meta">
+                <span class="item-tag">[INDUSTRIAL · COASTAL]</span>
+                <span class="item-date">SEP 11–15, 2026</span>
+                <span class="item-season autumn">AUTUMN</span>
+              </div>
+              <div class="item-title">BALTIC COAST:<br>GDAŃSK &amp; SURROUNDINGS</div>
+              <div class="item-desc">
+                Stocznia · ECS · Falowiec · Słowiński dunes ·
+                Stutthof memorial · Sopot pier.
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="item-arrow">→</span>
+              <span class="item-preset">
+                <span class="dot dot-gold"></span>
+                WITNESS
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- GERMANY COAST -->
+
+        <a class="itinerary-item" href="Germany - October/index.html">
+          <div class="item-inner">
+            <span class="item-index">02</span>
+            <div>
+              <div class="item-meta">
+                <span class="item-tag">[UPPER SWABIAN · AUTUMN]</span>
+                <span class="item-date">SEP 11–15, 2026</span>
+                <span class="item-season autumn">AUTUMN</span>
+              </div>
+              <div class="item-title">UPPER SWABIAN:<br>BAROQUE roadtrip</div>
+              <div class="item-desc">
+                Allgäu · Memmingen · Ulm · Blaubeuren · Bodensee · Kneipp Garten.
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="item-arrow">→</span>
+              <span class="item-preset">
+                <span class="dot dot-rust"></span>
+                TRACE
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- LATVIA -->
+
+        <a class="itinerary-item" href="Latvia - October/index.html">
+          <div class="item-inner">
+            <span class="item-index">03</span>
+            <div>
+              <div class="item-meta">
+                <span class="item-tag">[AMBER LATVIA · AUTUMN]</span>
+                <span class="item-date">SEP 11–15, 2026</span>
+                <span class="item-season autumn">AUTUMN</span>
+              </div>
+              <div class="item-title">AMBER LATVIA:<br>AMBER & CONCRETE</div>
+              <div class="item-desc">
+                Riga · Sigulda · Rundäle Palace · Jūrmala · Pirts sauna
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="item-arrow">→</span>
+              <span class="item-preset">
+                <span class="dot dot-moss"></span>
+                WITNESS
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- POLSKA: NOC ŚWIĘTYCH -->
+        <a class="itinerary-item" href="Poland - November/index.html">
+          <div class="item-inner">
+            <span class="item-index">04</span>
+            <div>
+              <div class="item-meta">
+                <span class="item-tag">[URBAN · AUTUMN]</span>
+                <span class="item-date">OCT 31 – NOV 3, 2025</span>
+                <span class="item-season autumn">AUTUMN</span>
+              </div>
+              <div class="item-title">POLSKA:<br>NOC ŚWIĘTYCH</div>
+              <div class="item-desc">
+                Poznań · Bydgoszcz · Toruń — All Saints' Night at
+                Cmentarz Starofarny, mill islands, Backsteingotik.
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="item-arrow">→</span>
+              <span class="item-preset">
+                <span class="dot dot-violet"></span>
+                REMEMBER
+              </span>
+            </div>
+          </div>
+        </a>
+
+
+        <!--DDR BERLIN-->
+        <a class="itinerary-item" href="Germany - November/index.html">
+          <div class="item-inner">
+            <span class="item-index">05</span>
+            <div>
+              <div class="item-meta">
+                <span class="item-tag">[URBAN · BRUTALISM]</span>
+                <span class="item-date">NOV 2025 · FRI–MON</span>
+                <span class="item-season autumn">AUTUMN</span>
+              </div>
+              <div class="item-title">BERLIN:<br>BETON BRUT</div>
+              <div class="item-desc">
+                Karl-Marx-Allee · Stasi Museum · Mäusebunker · Marzahn ·
+                Treptower Park — four days tracing the DDR in concrete.
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="item-arrow">→</span>
+              <span class="item-preset">
+                <span class="dot dot-moss"></span>
+                TRACE
+              </span>
+            </div>
+          </div>
+        </a>
+
+
+        <!-- BEOGRAD NYE -->
+        <a class="itinerary-item" href="Serbia - New Years eve/index.html" target="_blank" rel="noopener">
+          <div class="item-inner">
+            <span class="item-index">06</span>
+            <div>
+              <div class="item-meta">
+                <span class="item-tag">[BRUTALISM · NYE]</span>
+                <span class="item-date">DEC 30, 2025 – JAN 2, 2026</span>
+                <span class="item-season winter">WINTER</span>
+              </div>
+              <div class="item-title">BEOGRAD:<br>NEW YEAR'S EVE</div>
+              <div class="item-desc">
+                Novi Beograd · Genex Tower · Eastern City Gate ·
+                Zemun · Sava Promenada fireworks at midnight.
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="item-arrow">→</span>
+              <span class="item-preset">
+                <span class="dot dot-violet"></span>
+                ENCOUNTER
+              </span>
+            </div>
+          </div>
+        </a>
+
+
+        <!-- AZERBAIGIAN
+      <a class="itinerary-item" 
+          href="Azerbaigian - February/index.html" 
+          target="_blank" 
+          rel="noopener">
+              <div class="item-inner">
+          <span class="item-index">07</span>
+          <div>
+            <div class="item-meta">
+              <span class="item-tag">[SILK ROAD · CAUCASUS]</span>
+              <span class="item-date">JAN 29 · FEB 3, 2027</span>
+              <span class="item-season winter">WINTER</span>
+            </div>
+            <div class="item-title">AZERBAIGIAN: FIRE & SILK ROAD</div>
+            <div class="item-desc">
+              Novi Beograd · Genex Tower · Eastern City Gate ·
+              Zemun · Sava Promenada fireworks at midnight.
+            </div>
+          </div>
+          <div class="item-right">
+            <span class="item-arrow">→</span>
+            <span class="item-preset">
+              <span class="dot dot-gold"></span>
+              RETRACE
+            </span>
+          </div>
+        </div>
+       -->
+
+        <!-- GEORGIA: SOVIET TRACES & CAUCASUS
+        <a class="itinerary-item" href="Georgia - April/index.html" target="_blank" rel="noopener">
+          <div class="item-inner">
+            <span class="item-index">08</span>
+            <div>
+              <div class="item-meta">
+                <span class="item-tag">[SOVIET · CAUCASUS]</span>
+                <span class="item-date">APR 8–15, 2027</span>
+                <span class="item-season spring">SPRING</span>
+              </div>
+              <div class="item-title">GEORGIA:<br>SOVIET TRACES &amp; CAUCASUS</div>
+              <div class="item-desc">
+                Tbilisi · Didgori · Kakheti · Gudauri – eight days reading the
+                Soviet city in concrete, mosaic and monument, with the Caucasus
+                a day trip away.
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="item-arrow">→</span>
+              <span class="item-preset">
+                <span class="dot dot-ochre"></span>
+                READ
+              </span>
+            </div>
+          </div>
+        </a>
+         -->
+
+        <!-- TEXEL: WIND, E-BIKE & NORTH SEA
+        <a class="itinerary-item"
+          href="Holland - June/index.html"
+          target="_blank" rel="noopener">
+          <div class="item-inner">
+            <span class="item-index">09</span>
+            <div>
+              <div class="item-meta">
+                <span class="item-tag">[ISLAND · NORTH SEA]</span>
+                <span class="item-date">MAY 29 – JUN 2, 2027</span>
+                <span class="item-season spring">SPRING</span>
+              </div>
+              <div class="item-title">TEXEL:<br>WIND, E-BIKE &amp; NORTH SEA</div>
+              <div class="item-desc">
+                Amsterdam · Alkmaar · Den Helder · Texel — five days car-free,
+                three of them on the island by e-bike, with a red lighthouse
+                at the end of the road.
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="item-arrow">→</span>
+              <span class="item-preset">
+                <span class="dot" style="background:#E4513F;"></span>
+                CYCLE
+              </span>
+            </div>
+          </div>
+        </a>
+          -->
+
+        <!-- KAZAKHSTAN & KYRGYZSTAN – temporarily hidden, uncomment to show
+        <a class="itinerary-item" href="Kazakistan & Kirghizistan - September/index.html" target="_blank"
+          rel="noopener">
+          <div class="item-inner">
+            <span class="item-index">10</span>
+            <div>
+              <div class="item-meta">
+                <span class="item-tag">[OVERWRITTEN · STEPPE]</span>
+                <span class="item-date">SEP 16–26, 2027</span>
+                <span class="item-season autumn">AUTUMN</span>
+              </div>
+              <div class="item-title">KAZAKHSTAN &amp;<br>KYRGYZSTAN: STEPPE → SUMMITS</div>
+              <div class="item-desc">
+                Astana · Baikonur · Almaty · Bishkek — eleven days across two countries, reading a
+                nation rebuilt over its Soviet layers: from a Shuttle that never came home to
+                Bishkek's mosaic country.
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="item-arrow">→</span>
+              <span class="item-preset"><span class="dot dot-sky"></span>LAYERS</span>
+            </div>
+          </div>
+        </a>
+        -->
+        <!-- PLACEHOLDER – more coming -->
+        <div class="itinerary-item item-soon">
+          <div class="item-inner">
+            <span class="item-index">06</span>
+            <div>
+              <div class="item-meta">
+                <span class="item-tag">[COMING SOON]</span>
+              </div>
+              <div class="item-title">NEXT ROUTE<br>IN PROGRESS</div>
+            </div>
+            <div class="item-right">
+              <span class="item-arrow">–</span>
+            </div>
+          </div>
+        </div>
+
+      </nav>
+    </main>
+
+    <div class="divider-accent"></div>
+
+    <!--  SOCIAL  -->
+    <section class="social-section" aria-label="Social links">
+      <div class="section-label">// Follow</div>
+      <div class="social-links">
+        <a class="social-link" href="https://instagram.com/jandasss.route" target="_blank" rel="noopener">
+          Instagram
+        </a>
+        <a class="social-link" href="https://tiktok.com/@jandasss.route" target="_blank" rel="noopener">
+          TikTok
+        </a>
+      </div>
+    </section>
+
+    <!--  FOOTER  -->
+    <footer>
+      <div class="footer-inner">
+        <span class="footer-brand">JANDASSS.ROUTE</span>
+        <span class="footer-note">Urban routes &amp; architectural memory</span>
+      </div>
+    </footer>
+    <!-- SCROLL TO TOP -->
+    <button class="scroll-top" id="scrollTop" aria-label="Back to top">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 15V5M10 5L5 10M10 5L15 10" stroke="var(--bg)" stroke-width="2" stroke-linecap="square" />
+      </svg>
+    </button>
+  </div><!-- /page -->
+
+  <script>
+    /*  coordinate labels on grid intersections  */
+    (function () {
+      const container = document.getElementById('grid-bg');
+      if (!container) return;
+
+      const STEP = 80; // must match CSS grid spacing
+      const LAT_RANGE = 12; // degrees latitude shown
+      const LNG_RANGE = 20; // degrees longitude shown
+      const LAT_START = 44.0; // roughly Belgrade–GdaÅ„sk band â€” Preset 02 Warm/Sunny/Heritage
+      const LNG_START = 14.0;
+      let timer;
+
+      function build() {
+        const W = window.innerWidth;
+        const H = document.documentElement.scrollHeight;
+        const cols = Math.floor(W / STEP);
+        const rows = Math.floor(H / STEP) + 2;
+        const frag = document.createDocumentFragment();
+
+        // only label every 4th intersection to avoid clutter
+        for (let r = 0; r <= rows; r += 4) {
+          for (let c = 0; c <= cols; c += 4) {
+            const x = c * STEP;
+            const y = r * STEP;
+
+            const lat = (LAT_START + LAT_RANGE * (1 - y / H)).toFixed(2);
+            const lng = (LNG_START + LNG_RANGE * (x / W)).toFixed(2);
+
+            // alternate: show lat on horizontal bands, lng on vertical
+            const showLat = (c % 8 === 0);
+            const label = showLat ? `${lat}Â°N` : `${lng}Â°E`;
+
+            const el = document.createElement('span');
+            el.className = 'coord-label';
+            el.textContent = label;
+            el.style.left = (x + 3) + 'px';
+            el.style.top = (y + 3) + 'px';
+            frag.appendChild(el);
+          }
+        }
+        container.replaceChildren(frag);
+      }
+
+      build();
+      window.addEventListener('resize', function () {
+        clearTimeout(timer);
+        timer = setTimeout(build, 200);
+      });
+    })();
+  </script>
+
+  <script>
+    /*  scroll-to-top visibility  */
+    (function () {
+      const btn = document.getElementById('scrollTop');
+      const toggle = document.getElementById('seasonToggle');
+
+      const reduceMotion = matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+
+      // Scroll to top
+      if (btn) {
+        btn.addEventListener('click', function () {
+          window.scrollTo({
+            top: 0,
+            behavior: reduceMotion ? 'auto' : 'smooth'
+          });
+        });
+      }
+
+      // Seasonal effects toggle
+      const effects = window.seasonalEffects;
+
+      if (toggle && effects && effects.root) {
+        toggle.addEventListener('click', function () {
+          const paused = effects.root.classList.toggle('se-paused');
+
+          toggle.classList.toggle('is-paused', paused);
+
+          toggle.setAttribute('aria-pressed', String(paused));
+
+          toggle.setAttribute(
+            'aria-label',
+            paused
+              ? 'Attiva effetti stagionali'
+              : 'Disattiva effetti stagionali'
+          );
+
+          toggle.title = paused
+            ? 'Attiva effetti stagionali'
+            : 'Disattiva effetti stagionali';
+
+          // Pause icon / Play icon
+          toggle.innerHTML = paused
+            ? `<svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+             <path d="m8 5 12 7-12 7V5z"/>
+           </svg>`
+            : `<svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+             <rect x="6" y="4" width="4" height="16" rx="1"/>
+             <rect x="14" y="4" width="4" height="16" rx="1"/>
+           </svg>`;
+        });
+      } else if (toggle) {
+        toggle.style.display = 'none';
+      }
+
+      // Visibility
+      function updateButtons() {
+        const visible = window.scrollY > 400;
+
+        if (btn) btn.classList.toggle('visible', visible);
+        if (toggle) toggle.classList.toggle('visible', visible);
+      }
+
+      window.addEventListener('scroll', updateButtons, {
+        passive: true
+      });
+
+      updateButtons();
+    })();
+  </script>
+
+  <script>
+    /*  contrast QA (dev aid, per DESIGN.md 3.6)  */
+    (function () {
+      const root = getComputedStyle(document.documentElement);
+      const tok = name => root.getPropertyValue(name).trim();
+      function toRGB(value) {
+        value = value.replace(/\s+/g, '');
+        if (value.startsWith('#')) {
+          const n = parseInt(value.slice(1), 16);
+          return [n >> 16 & 255, n >> 8 & 255, n & 255];
+        }
+        const m = value.match(/rgba?\((\d+),(\d+),(\d+)/);
+        return m ? [+m[1], +m[2], +m[3]] : [0, 0, 0];
+      }
+      function lum(rgb) {
+        const [r, g, b] = rgb.map(c => {
+          c /= 255;
+          return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4);
+        });
+        return .2126 * r + .7152 * g + .0722 * b;
+      }
+      function ratio(fg, bg) {
+        const a = lum(toRGB(fg)), b = lum(toRGB(bg));
+        const [hi, lo] = a > b ? [a, b] : [b, a];
+        return (hi + .05) / (lo + .05);
+      }
+      const pairs = [
+        ['--ink', '--bg'],
+        ['--ink-muted', '--bg'],
+        ['--ink-faint', '--bg'],
+        ['--accent', '--bg'],
+        ['--ink', '--bg-elevated'],
+        ['--ink-muted', '--bg-elevated'],
+        ['--ink-faint', '--bg-elevated'],
+        ['--bg', '--accent']
+      ];
+      const rows = pairs.map(([fg, bg]) => {
+        const r = ratio(tok(fg), tok(bg));
+        const verdict = r >= 4.5 ? 'PASS' : (r >= 3 ? 'WARN (large/UI)' : 'FAIL');
+        return `${fg.replace('--', '')} / ${bg.replace('--', '')}`.padEnd(24) +
+          `${r.toFixed(1)}:1   ${verdict}`;
+      });
+      const fails = rows.filter(r => r.includes('FAIL')).length;
+      console.log('CONTRAST QA\n' + 'â”€'.repeat(40) + '\n' + rows.join('\n') +
+        `\n\nResult: ${fails} failure${fails === 1 ? '' : 's'}`);
+    })();
+  </script>
+</body>
+
+</html>
