@@ -10,8 +10,7 @@
   <meta name="color-scheme" content="dark">
   <title>JANDASSS.ROUTE — Field Notes &amp; Urban Routes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
   <style>
@@ -941,8 +940,8 @@
           <span class="idx-row__m">DEC 30, 2025 – JAN 2, 2026 · WINTER</span>
           <span class="idx-row__a">→</span>
         </a>
-        <div class="idx-row is-soon" aria-label="Route 07, coming soon">  
-                    <span class="idx-row__n">07</span>
+        <div class="idx-row is-soon" aria-label="Route 07, coming soon">
+          <span class="idx-row__n">07</span>
           <span class="idx-row__t">AZERBAIGIAN: FIRE &amp; SILK ROAD</span>
           <span class="idx-row__m">JAN 29 – FEB 3, 2027 · WINTER</span>
           <span class="idx-row__a"><span class="item-season coming-soon">COMING SOON</span></span>
@@ -954,7 +953,7 @@
           <span class="idx-row__a">→</span>
         </a> -->
         <div class="idx-row is-soon" aria-label="Route 08, coming soon">
-                    <span class="idx-row__n">08</span>
+          <span class="idx-row__n">08</span>
           <span class="idx-row__t">GEORGIA: SOVIET TRACES &amp; CAUCASUS</span>
           <span class="idx-row__m">APR 8–15, 2027 · SPRING</span>
           <span class="idx-row__a"><span class="item-season coming-soon">COMING SOON</span></span>
@@ -966,7 +965,7 @@
           <span class="idx-row__a">→</span>
         </a> -->
         <div class="idx-row is-soon" aria-label="Route 09, coming soon">
-                    <span class="idx-row__n">09</span>
+          <span class="idx-row__n">09</span>
           <span class="idx-row__t">TEXEL: WIND, E-BIKE &amp; NORTH SEA</span>
           <span class="idx-row__m">MAY 29 – JUN 2, 2027 · SPRING</span>
           <span class="idx-row__a"><span class="item-season coming-soon">COMING SOON</span></span>
@@ -978,7 +977,7 @@
           <span class="idx-row__a">→</span>
         </a> -->
         <div class="idx-row is-soon" aria-label="Route 10, coming soon">
-                    <span class="idx-row__n">10</span>
+          <span class="idx-row__n">10</span>
           <span class="idx-row__t">KAZAKHSTAN &amp; KYRGYZSTAN: STEPPE → SUMMITS</span>
           <span class="idx-row__m">SEP 16–26, 2027 · AUTUMN</span>
           <span class="idx-row__a"><span class="item-season coming-soon">COMING SOON</span></span>
@@ -5450,6 +5449,50 @@
       if (!reduced && window.Lenis) {
         lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 });
       }
+  /* ============================================================
+   SCROLL RESTORATION  (torna al punto giusto dopo "indietro")
+   ============================================================ */
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+
+      const SCROLL_KEY = 'jr-route-scroll';
+
+      function saveScroll() {
+        // Lenis espone .scroll, altrimenti usa window
+        const y = lenis ? Math.round(lenis.scroll) : Math.round(window.scrollY);
+        sessionStorage.setItem(SCROLL_KEY, String(y));
+      }
+
+      function restoreScroll() {
+        const raw = sessionStorage.getItem(SCROLL_KEY);
+        if (raw === null) return;
+        sessionStorage.removeItem(SCROLL_KEY);
+        const y = parseInt(raw, 10);
+        if (!Number.isFinite(y) || y < 0) return;
+
+        // aspetta un frame così layout + Lenis sono pronti
+        requestAnimationFrame(() => {
+          if (lenis) {
+            lenis.scrollTo(y, { immediate: true });
+          } else {
+            window.scrollTo(0, y);
+          }
+        });
+      }
+
+      // salva quando clicchi un link interno (index list + stop-card)
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href]');
+        if (!a) return;
+        const href = a.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('http') || a.target === '_blank') return;
+        // link relativi agli itinerari
+        saveScroll();
+      });
+
+      // ripristina al caricamento (dopo che Lenis è creato)
+      restoreScroll();
 
       function loop(time) {
         if (lenis) lenis.raf(time);
